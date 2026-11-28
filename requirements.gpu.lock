@@ -172,3 +172,4 @@ websockets==17.4
 xxhash==4.1.0
 yarl==1.25.1
 zstandard==0.25.0
+sentencepiece==0.2.0  # Mistral 7B v0.3: transformers 4.44 rebuilds its fast tokenizer from the slow one (DECISIONS.md M2)
