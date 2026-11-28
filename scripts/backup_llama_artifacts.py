@@ -13,7 +13,7 @@ import glob, hashlib, json, os, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 REPO = "dalyathan/concordia-scaffold-artifacts"
-# --model qwen25_7b: the same backup for Qwen (prefix qwen/, qwen_artifacts_manifest.json, its adapters, logs and records). Default: Llama.
+# --model qwen25_7b / mistral7b_v03: the same backup for Qwen / Mistral (prefix qwen/, qwen_artifacts_manifest.json, its adapters, logs and records). Default: Llama.
 MODEL = sys.argv[sys.argv.index("--model") + 1] if "--model" in sys.argv else "llama31_8b"
 TAG = {"llama31_8b": "llama", "qwen25_7b": "qwen", "mistral7b_v03": "mistral"}[MODEL]
 PROBE_DIR = "llama" if MODEL == "llama31_8b" else MODEL.split("_")[0][:4]   # where the probe scripts write (demo_out/mist for Mistral)
@@ -37,6 +37,7 @@ def untracked(paths):
 
 def collect():
   files = sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, "demo_out", "adapters_harness", MODEL + "_*", "**", "*"), recursive=True) if os.path.isfile(p))
+  files += sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, "demo_out", "adapters_harness", "_failed", MODEL + "_*", "**", "*"), recursive=True) if os.path.isfile(p))   # crashed runs (G1 Mistral)
   logs = glob.glob(os.path.join(ROOT, "logs", TAG + "_*")) + glob.glob(os.path.join(ROOT, "logs", MODEL + "_*"))
   files += untracked(sorted(os.path.relpath(p, ROOT) for p in logs if os.path.isfile(p)))
   files += untracked(sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, "runs", "haggling", MODEL, "*.json"))))

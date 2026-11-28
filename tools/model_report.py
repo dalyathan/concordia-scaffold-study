@@ -106,23 +106,29 @@ def mistral_predictions(arms, L, gem, J):
     res.append(("M10", "cheapest-label N=100 within 0.01 of always-cheapest (p 0.9)", f"{C100.mean():.3f} vs {CH.mean():.3f}", "probability only",
                 br(0.9, abs(C100.mean() - CH.mean()) <= 0.01)))
   if e:
-    fails = sum(1 for r in e.recs for x in r["cases"] if x["cid"] == "planted-nocost" and not x["planted_ok"])
+    fails = len({r["seed"] for r in e.recs for x in r["cases"] if x["cid"] == "planted-nocost" and not x["planted_ok"]})   # seeds with a failure (G1)
     res.append(("M11", "examples-100 fail planted no-cost in >= 2 of 3 seeds (p 0.7)", f"{fails} of {len(e.recs)} fail", "probability only", br(0.7, fails >= 2)))
   fg = J.get("freegen")
-  res.append(("M12", "plain free-answer agreement < 0.70 (p 0.6)", f"{fg['agreement_on_parsed']:.2f}" if fg else "-", "probability only" if fg else nt,
+  res.append(("M12", "plain free-answer agreement < 0.70 (p 0.6); agreement on parsed answers (letter-parsed and parse rate alongside)",
+              f"{fg['agreement_on_parsed']:.2f} (letter-parsed {R.f3(fg.get('agreement_on_letter_parsed'))}, parse rate {R.f3(fg.get('parse_rate'))})" if fg else "-", "probability only" if fg else nt,
               br(0.6, fg["agreement_on_parsed"] < 0.70) if fg else "-"))
-  ag = [v["agreement_on_parsed"] for k, v in J.items() if k.startswith("freegen_adapter/") and "claude_examples_n100" in k and not k.endswith("_last")]
-  res.append(("M13", "examples-100 free-answer agreement >= 0.85 every seed (p 0.7)", ", ".join(f"{v:.2f}" for v in ag) if ag else "-", "probability only" if ag else nt,
-              br(0.7, all(v >= 0.85 for v in ag)) if ag else "-"))
+  lr_c = J.get("lr_choice", {}).get("chosen")     # only the chosen lr's three main adapters (G1); exactly 3 values or not testable
+  tag = f"claude_examples_n100_lr{lr_c:.0e}_s" if lr_c is not None else None
+  ag = sorted((k, v["agreement_on_parsed"], v.get("agreement_on_letter_parsed")) for k, v in J.items()
+              if tag and k.startswith("freegen_adapter/") and tag in k and "_last" not in k)
+  ok13 = len(ag) == 3
+  res.append(("M13", "examples-100 free-answer agreement >= 0.85 every seed (p 0.7); agreement on parsed answers, letter-parsed in brackets",
+              ", ".join(f"{a:.2f} ({R.f3(b)})" for _, a, b in ag) if ag else "-", "probability only" if ok13 else f"not testable ({len(ag)} of 3 seeds)",
+              br(0.7, all(a >= 0.85 for _, a, _b in ag)) if ok13 else "-"))
   briers = [float(r[4].split()[0]) for r in res if r[4] != "-"]
   J["predictions"] = [dict(zip(("id", "statement", "observed", "verdict", "brier"), r)) for r in res]
-  J["predictions_brier_mean"] = sum(briers) / len(briers) if briers else None
+  J["predictions_brier_mean"] = sum(briers) / len(briers) if briers else None   # descriptive; the items are correlated, no calibration claim
   out = [f"## Predictions ({R.NAME.upper()}_PREDICTIONS.md), scored mechanically", "",
          "Each item by its own definition. Ranges use the Qwen precedence (UNCLEAR whenever the 95% interval contains a range edge, else HELD if the point is inside, "
          "else FAILED); every item also gets a Brier term on its stated event (lower is better; 0.25 = a coin flip at p 0.5). M1 is scored on the unprefixed train probe.", "",
          "| id | statement | observed | range verdict | Brier |", "| --- | --- | --- | --- | --- |"]
   out += [f"| {a} | {b} | {c} | {d} | {e_} |" for a, b, c, d, e_ in res]
-  out += ["", f"Mean Brier over scored items: {R.f3(J['predictions_brier_mean'])}.", ""]
+  out += ["", f"Mean Brier over scored items: {R.f3(J['predictions_brier_mean'])} (descriptive: several items move together, so this is not a calibration claim).", ""]
   return out
 
 
@@ -132,7 +138,9 @@ def main(argv):
     return R.main(argv)
   configure(model)
   rest = [a for i, a in enumerate(argv) if a != "--model" and (i == 0 or argv[i - 1] != "--model")]
-  return R.main(rest)
+  rc = R.main(rest)
+  assert R.MODEL == model and os.path.basename(R.RESULTS).startswith(NEW[model][0].upper()), "report was reconfigured"
+  return rc
 
 
 if __name__ == "__main__":

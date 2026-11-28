@@ -68,3 +68,16 @@ Total about 3.5 GPU-h, about $2.10 on the A40. The budget stop for new runs is a
 - `tools/model_report.py` (above);
 - the backup script's tag map;
 - confirm that llama_readout_probe.py and llama_freegen_check.py write to demo_out/mist/ (their `model.split("_")[0][:4]` rule gives "mist").
+
+## Changes after G1 (Sonnet + Opus, both go-with-changes; DECISIONS.md M1)
+
+1. **Crash rule: NEW_MODEL_RULES rule 12 holds.** A run that crashes or diverges is reported, not rerun. The one exception is a crash before any epoch is scored that is clearly infrastructural (pod restart, network loss, out of disk). That run may be restarted once, with its partial files moved to demo_out/adapters_harness/_failed/ (which the backup collects), and it is logged. This overrides the Qwen crash rule.
+2. **Backups during step 5 (rule 2):** after step 4, and after every step-5 run record appears, records are committed and pushed and `scripts/backup_llama_artifacts.py --model mistral7b_v03` runs. That is a polling loop on the pod, not one backup at the end.
+3. **Rule 10 in full:** free-answer regret (free answer against the forced letter's hard regret) is reported descriptively for plain and the three examples-100 adapters. The inherited report already computes it (the "free-answer regret" table).
+4. **Readout:** M1 is scored on the unprefixed train-probe mean only; the per-type floor's outcome is reported separately. If the prefix is used, the letter ids are rechecked in the prefixed context (the probe's top tokens after "(") before step 4, and the mass on space-prefixed letter pieces is reported descriptively. Step 4 scores plain tune first and stops at once if its mass is below 0.9, so a framing failure costs only the plain tune pass.
+5. **Confound stated:** Mistral has no system role, so the system sentence and each arm's note sit in the user turn. Prompt-arm effects and the plain-to-adapter gap on Mistral are not model-independent effect sizes; if a prefix is used, plain on Mistral is compared with the other models only under that label.
+6. **Scoring definitions pinned in tools/model_report.py:** M4 is scored on its own point definition (wrong-rule mean <= method mean), not R2's paired test. M11 counts seeds with a failing planted no-cost case. M13 uses the chosen lr's three main adapters and needs exactly three values, else "not testable". M12 and M13 report agreement on parsed answers with the letter-parsed agreement and parse rate alongside. The mean Brier is descriptive (the items are correlated). Tests: tests/test_model_report.py runs every M1-M13 path on real-shaped (Qwen) records, checks that the wrapper's Llama and Qwen outputs equal the frozen tool's, and that nothing outside scratch folders is written.
+7. **Reading results:** non-rejection is "not shown", not "absent". The lr rule uses select_B, never tune.
+8. **Test look:** none in this plan. A Mistral test look gets its own plan, freeze, G3 and owner go. test2 was informed by the earlier looks, so reusing it must be justified in writing.
+
+Deferred (logged): the coverage table by type x V band x grid x wording and select_B coverage (rule 11) is committed before step 5; download size (both weight formats were fetched, about 29 GB, fine on the 100 GB disk); the Gemma column uses the A10G originals, labelled.
