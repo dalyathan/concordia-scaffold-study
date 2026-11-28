@@ -22,10 +22,12 @@ backup() { HF_HUB_ENABLE_HF_TRANSFER=0 $PY scripts/backup_llama_artifacts.py --m
 
 # ---------------- A
 say "A: download check"
+$PY -c "import sentencepiece" 2>/dev/null || .venv/bin/pip install -q sentencepiece==0.2.0 || { say "STOP: sentencepiece install failed"; exit 1; }
 HF_HUB_OFFLINE=0 $PY -c "from huggingface_hub import snapshot_download as s; print(s('mistralai/Mistral-7B-Instruct-v0.3', revision='c170c708c41dac9275d15a8fff4eca08d52bab71', allow_patterns=['*.json','model-*.safetensors','tokenizer*']))" || { say "STOP: download failed"; exit 1; }
 export HF_HUB_OFFLINE=1
 $PY tools/model_checks.py --write --models $M --md /tmp/mistral_checks.md || { say "STOP: model check failed"; exit 1; }
 grep -E "letter|FAIL|NOT" /tmp/mistral_checks.md | head -20
+grep -q "NOT CHECKED\|FAIL" /tmp/mistral_checks.md && { say "STOP: model check did not pass"; exit 1; }
 if [ ! -f demo_out/mist/probe_train_noprefix.json ]; then
   $PY scripts/llama_readout_probe.py --model $M --split train_other --out probe_train_noprefix.json --threshold 0.95 || { say "STOP: probe crashed"; exit 1; }
 fi
@@ -34,6 +36,7 @@ say "unprefixed probe rule_pass=$P0"
 if [ "$P0" != "True" ] && ! grep -q '^assistant_prefix' harness/models/$M.yaml; then
   sed -i 's/^verified:/assistant_prefix: "Answer: ("   # MISTRAL_PLAN.md readout rule: the unprefixed train probe failed (demo_out\/mist\/probe_train_noprefix.json)\nverified:/' harness/models/$M.yaml
   $PY tools/model_checks.py --write --models $M --md /tmp/mistral_checks_prefix.md || { say "STOP: prefixed model check failed"; exit 1; }
+  grep -q "NOT CHECKED\|FAIL" /tmp/mistral_checks_prefix.md && { say "STOP: prefixed model check did not pass"; exit 1; }
   $PY scripts/llama_readout_probe.py --model $M --split train_other --out probe_train_prefix_answer.json --threshold 0.95 || { say "STOP: probe crashed"; exit 1; }
   P1=$($PY -c "import json; print(json.load(open('demo_out/mist/probe_train_prefix_answer.json'))['rule_pass'])")
   say "prefixed probe rule_pass=$P1"
