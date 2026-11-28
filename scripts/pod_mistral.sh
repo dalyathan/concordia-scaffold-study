@@ -22,7 +22,7 @@ backup() { HF_HUB_ENABLE_HF_TRANSFER=0 $PY scripts/backup_llama_artifacts.py --m
 
 # ---------------- A
 say "A: download check"
-$PY -c "from huggingface_hub import snapshot_download as s; print(s('mistralai/Mistral-7B-Instruct-v0.3', revision='c170c708c41dac9275d15a8fff4eca08d52bab71', allow_patterns=['*.json','model-*.safetensors','tokenizer*']))" || { say "STOP: download failed"; exit 1; }
+HF_HUB_OFFLINE=0 $PY -c "from huggingface_hub import snapshot_download as s; print(s('mistralai/Mistral-7B-Instruct-v0.3', revision='c170c708c41dac9275d15a8fff4eca08d52bab71', allow_patterns=['*.json','model-*.safetensors','tokenizer*']))" || { say "STOP: download failed"; exit 1; }
 export HF_HUB_OFFLINE=1
 $PY tools/model_checks.py --write --models $M --md /tmp/mistral_checks.md || { say "STOP: model check failed"; exit 1; }
 grep -E "letter|FAIL|NOT" /tmp/mistral_checks.md | head -20
