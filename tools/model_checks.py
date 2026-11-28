@@ -63,8 +63,9 @@ def check(spec, local_dir, user):
     suffix = gen[len(nogen):] if gen.startswith(nogen) else None
     pre = spec.assistant_prefix or ""
     rec("readout is the first assistant token after the configured prefix (prompt = conversation + assistant header + prefix)",
-        suffix is not None and len(suffix) > 0 and user[-20:] not in suffix and len(suffix) < 80 and prompt == gen + pre,
-        f"generation suffix {suffix!r}; assistant prefix {pre!r}")
+        suffix is not None and user[-20:] not in suffix and len(suffix) < 80 and prompt == gen + pre
+        and (len(suffix) > 0 or nogen.rstrip().endswith("[/INST]")),     # Mistral: no assistant header; the user turn closes with [/INST]
+        f"generation suffix {suffix!r}; assistant prefix {pre!r}; conversation ends {nogen[-12:]!r}")
     if kw.get("date_string") is not None or "date_string" in (tok.chat_template or ""):
       fixed = kw.get("date_string")
       rec("fixed date_string in the chat template (prompt does not change by day)", fixed is not None and fixed in prompt,
