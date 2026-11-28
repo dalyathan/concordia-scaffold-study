@@ -366,3 +366,4 @@ T4. Reviews: reviews/2026-11-28_G3_test3-look_{sonnet,opus}.md. Packet /tmp/gate
   - **(b) Labels** came from three fresh Claude instances, one per packet of at most 100 cases. This is logged at T2(b).
   - **(c) The lock token** is still self-asserted; the owner's pin tag is the hard control, and the go and token are logged here before the look.
   - **(d) Adapter "loaded_for" text:** it says "test2 look", because the function comes from the frozen test2 script; the record's config step says "test3 look".
+T5. **Owner go for the test3 look (2026-11-28 15:59 America/Chicago):** the owner said "for the test three look, go" after G3 (T4). It covers the one look at test3 for Qwen as frozen in demo/gen/test3_freeze_qwen25_7b.json (13 arms, code commit c4e4faa). Lock token: `G3-OWNER-GO:2026-11-28-test3`. Pin: the owner's `scorer-pin-1` (HARNESS_PIN_REF).
