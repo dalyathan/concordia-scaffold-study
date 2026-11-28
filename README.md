@@ -35,7 +35,7 @@ Root: make Gemma 2 9B a better negotiator by changing it internally, with Claude
 | D1 | What the teacher adds | With few examples, do a teacher's examples or explanations beat plain answers? | ❌ Open |
 | D2 | | Does a teacher that sees the student's internals fix it better? | ❌ Open: the novel experiment |
 | D3 | | Does teaching work on a task with no calculable answer (multi-round haggle)? | ❌ Open |
-| D4 | | Do examples Claude aims at the student's failures beat the same number of random ones? | 🟡 Not shown on Qwen 2.5 7B (test3 look, Nov 28): no-cost regret T 0.228 vs R 0.313 vs N 0.125; T−R −0.085 [−0.257, 0.073], T−N +0.103 [0.005, 0.219]. All three beat A0 and always-cheapest. G2 pending. Arm E is a follow-up |
+| D4 | | Do examples Claude aims at the student's failures beat the same number of random ones? | ✅ Answered for Qwen 2.5 7B: not shown (test3 look + G2, Nov 28). No-cost regret T 0.228, R 0.313, N 0.125; T−R −0.085 [−0.257, 0.073], seeds overlap. Random no-cost extras did best, a hypothesis for a new locked set (DECISIONS T6). Arm E is a follow-up |
 | E1 | Real behaviour | Does the fix reach written answers? | ❌ Open: first priority |
 | E2 | | Multi-round negotiation | ❌ Open |
 | E3 | | The seller role and side effects | ❌ Open |
@@ -48,7 +48,7 @@ Pruned: baking the vector into a bias (convenience, not knowledge), steering sid
 
 ## History
 
-- **2026-11-28, targeted extra examples (Qwen 2.5 7B, test3 look).** Claude picked 50 extra training cells from a failure map (arm T) against 50 random cells (R) and 50 random no-cost cells (N), 3 seeds each, frozen before the look. On 120 locked test3 cells T did not beat R by the frozen rule (interval crosses 0, seeds overlap), and random no-cost picks (N) did best of all (0.125 regret on no-cost cases vs T 0.228). Where T's own extra cells matched the test cell, T did worse (0.348 vs 0.162), a hint that Claude's picks concentrated on hard V 10-15 cells without fixing them. Harm above 0.10 on the other case types is not excluded. Prediction Brier 0.222. G2 pending.
+- **2026-11-28, targeted extra examples (Qwen 2.5 7B, test3 look).** Claude picked 50 extra training cells from a failure map (arm T) against 50 random cells (R) and 50 random no-cost cells (N), 3 seeds each, frozen before the look. On 120 locked test3 cells T did not beat R by the frozen rule (interval crosses 0, seeds overlap), and N had the lowest no-cost regret (0.125 vs T 0.228). T and N are below the old 100-cell adapters on no-cost cases, R is not shown to be. T was lowest on below-cost cases, where its rule put weight. The planted no-cost case still fails for most adapters. Harm above 0.10 on the other types is not excluded. G2 (Sonnet + Opus): partly justified; the descriptive readings were narrowed (DECISIONS T6). Prediction Brier 0.222.
 
 **Nov 20–21: the harness.** Reworked the Concordia haggling game into one buying decision with an exact best offer. Moved from CPU to one NVIDIA A10G on AWS; repeated scoring is bit-identical. Baseline on 140 cases: plain Gemma loses money in 55% of decisions.
 
