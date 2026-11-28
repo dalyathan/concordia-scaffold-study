@@ -16,9 +16,13 @@ Statistics (frozen):
   readout gate (every rule): "not concluded (readout)" if any seed of an adapter the rule uses has mean letter mass < 0.90 on its cases.
   With three seeds the seed level has 27 resampling combinations, so the two-level interval stays narrow at that level; the every-seed
   condition of H1 is there for that reason (stated in the report).
-Rules: H1 (primary, test3 no-cost cases): for T - R and for T - N: mean < 0, interval below 0, p < 0.05 and every seed's T_s - X_s mean < 0.
+Rules: H1 (primary, test3 no-cost cases): for T - R and for T - N: mean < 0, interval below 0, p < 0.05, and every T seed's no-cost mean
+  below every X seed's (worst T seed below best X seed; order-free, since T_s and X_s use different draws; G3).
   H2 (below + at-or-above pooled): upper bound of T - R and of T - N <= +0.10. H3 (no-cost): T beats always-cheapest (mean < 0, interval
-  below 0, p < 0.05), also reported for R, N, A0. Seeds are paired by seed id for the every-seed condition.
+  below 0, p < 0.05), also reported for R, N, A0, next to the always-cheapest, stated-cost rule and oracle means.
+The permutation p is two-sided and conditional on these nine adapters (it flips (V, grid) groups of seed-mean differences); the interval
+adds seed resampling but three seeds understate seed variance. The report checks every record against the freeze (expected (solver, seed)
+set, adapter weights hash, tune preflight < 1e-3, case ids) and refuses to build otherwise.
 Wording is fixed in WORDING below."""
 from __future__ import annotations
 
@@ -34,13 +38,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 B, MASS_MIN, P_MAX, H2_MARGIN = 10000, 0.90, 0.05, 0.10
 LR = {"qwen25_7b": "3e-04"}
-WORDING = {
-    "both": "examples aimed by Claude at the model's failures fix them better than the same number of random examples, and better than random examples of the failing type",
-    "R_only": "adding examples of the failing type helps; Claude's aiming was not shown to add to that",
-    "N_only": "Claude's examples beat random examples of the failing type but were not shown to beat random examples of every type",
-    "neither": "aiming the extra examples was not shown to beat random ones",
-    "not_concluded": "the targeting comparison is not concluded",
-    "H2_holds": "no large harm elsewhere", "H2_fails": "harm elsewhere not excluded",
+WORDING = {   # G3: scoped to this model and to no-cost regret
+    "both": "on Qwen 2.5 7B, 50 extra examples chosen by Claude from the model's failures reduced no-cost regret on held-out cells more than 50 random extra examples and more than 50 random no-cost examples",
+    "R_only": "on Qwen 2.5 7B, Claude's 50 extra examples reduced no-cost regret more than 50 random extra examples; they were not shown to beat 50 random no-cost examples",
+    "N_only": "on Qwen 2.5 7B, Claude's 50 extra examples reduced no-cost regret more than 50 random no-cost examples; they were not shown to beat 50 random extra examples",
+    "neither": "on Qwen 2.5 7B, Claude's choice of the 50 extra examples was not shown to reduce no-cost regret more than random choices",
+    "not_concluded": "on Qwen 2.5 7B, the targeting comparison is not concluded",
+    "H2_holds": "harm above 0.10 coins on the other case types is excluded", "H2_fails": "harm above 0.10 coins on the other case types is not excluded",
     "E_holds": "a single edit Claude chose and computed closed part of the gap without retraining", "E_fails": "a direct edit was not shown to help"}
 
 
@@ -153,7 +157,7 @@ def extras_by_seed(model, root=ROOT):
   if not os.path.exists(p):
     return {}
   d = json.load(open(p))
-  cells = {c["cell"]: c for c in json.load(open(os.path.join(ROOT, "demo", "gen", "pool3_cells.json")))["cells"]}
+  cells = {c["cell"]: c for c in json.load(open(os.path.join(root, "demo", "gen", "pool3_cells.json")))["cells"]}
   return {(k.split("_s")[0], int(k.split("_s")[1])): {(cells[c]["V"], cells[c]["grid_name"]) for c in v} for k, v in d["draws"].items()}
 
 
@@ -162,13 +166,36 @@ def h_rule(a, b, idx, every_seed):
   cond = {"mean < 0": m < 0, "interval below 0": hi < 0, "p < 0.05": p < P_MAX}
   ps = None
   if every_seed:
-    ps = per_seed(a, b, idx)
-    cond["every seed below"] = len(ps) == len(SEEDS) and all(v < 0 for v in ps.values())
+    ta = [float(a.S[i, idx].mean()) for i in range(len(a.seeds))]; xb = [float(b.S[i, idx].mean()) for i in range(len(b.seeds))]
+    ps = {"arm_seed_means": ta, "other_seed_means": xb}
+    cond["worst arm seed below best other seed"] = len(ta) == len(xb) == len(SEEDS) and max(ta) < min(xb)
   return {"mean": m, "ci": [lo, hi], "p": p, "per_seed": ps, "conditions": cond}
 
 
-def build(model, recs, root=ROOT):
+def verify(recs, freeze, cids):
+  """G3: the records are exactly the frozen look: expected (solver, seed) set, adapter weights, preflight, case ids."""
+  want = {(a["solver"], a["seed"]): a for a in freeze["arms"]}
+  got = {(r["solver"], r["seed"]): r for r in recs if r.get("model")}
+  extra = sorted(set(got) - set(want))
+  if extra:
+    raise SystemExit(f"test3 records of arms that are not frozen: {extra}")
+  for k, r in got.items():
+    a = want[k]
+    if a["adapter"] and r["solver_config"].get("adapter_weights_sha256") != a["adapter"]["weights_sha256"]:
+      raise SystemExit(f"{r['_path']}: adapter weights differ from the freeze")
+    if (r.get("config") or {}).get("preflight_tune_max_abs_prob_diff", 1.0) >= freeze["preflight"]["max_abs_prob_diff"]:
+      raise SystemExit(f"{r['_path']}: no passing tune preflight on record")
+  for r in recs:
+    if sorted(x["cid"] for x in r["cases"] if not x["planted"]) != cids:
+      raise SystemExit(f"{r['_path']}: scored other cases than the frozen test3 cases")
+  return sorted(set(want) - set(got))
+
+
+def build(model, recs, root=ROOT, freeze=None):
   sol = arm_solvers(model)
+  if freeze is not None:
+    from harness.tasks.haggling3 import Haggling3Task
+    not_run = verify(recs, freeze, sorted(c["cid"] for c in Haggling3Task().cases("test3")))
   A, missing = {}, []
   for name, s in sol.items():
     if name == "E":
@@ -184,7 +211,10 @@ def build(model, recs, root=ROOT):
          "Soft regret in coins (lower is better), forced-choice letter, five orders and two name variants per cell. Rules and wording were "
          "fixed before the look (TARGETED_PLAN.md; this file's docstring). Intervals: two-level bootstrap (arm seeds, then (V, grid) groups); "
          "with three seeds the seed level has only 27 combinations, so the interval is narrow at that level and H1 also needs every seed "
-         "to agree. Arm E is not in this look; last-epoch adapters are tune-only.", ""]
+         "to agree (worst T seed below best comparison seed). The permutation p is two-sided and conditional on these adapters. "
+         "Arm E is not in this look; last-epoch adapters are tune-only (tune numbers: DEVELOPMENT_SUMMARY in the G3 packet and the run records).", "",
+         "Composition note: T's 50 extras are about half no-cost and half below-cost cells, mostly at V 10-15; R's are a random mix; N's are all "
+         "no-cost, spread over V. So T - R mixes aiming with type and V mix, and T - N compares against twice as many no-cost extras.", ""]
   if not all(k in A for k in ("T", "R", "N")):
     out += ["**No complete look yet** (arms present: " + ", ".join(sorted(A)) + ").", ""]
     J["status"] = "incomplete"
@@ -214,8 +244,8 @@ def build(model, recs, root=ROOT):
     h["H2"] = {"mean": h2[0], "ci": [h2[1], h2[2]], "readout_ok": mass_ok([T, A[X]], OT),
                "holds": (h2[2] <= H2_MARGIN) if mass_ok([T, A[X]], OT) else None}
     res[X] = h
-    out.append(f"**T minus {X}, no-cost cases:** {fci((h['mean'], *h['ci']))}, p {h['p']:.4f}, per seed "
-               + ", ".join(f"s{s} {v:.3f}" for s, v in h["per_seed"].items()) + "; "
+    out.append(f"**T minus {X}, no-cost cases:** {fci((h['mean'], *h['ci']))}, p {h['p']:.4f}, T seed means "
+               + ", ".join(f"{v:.3f}" for v in h["per_seed"]["arm_seed_means"]) + f", {X} seed means " + ", ".join(f"{v:.3f}" for v in h["per_seed"]["other_seed_means"]) + "; "
                + "; ".join(f"{k}: {'yes' if v else 'no'}" for k, v in h["conditions"].items()) + f"; readout ok: {'yes' if h['readout_ok'] else 'no'}. "
                f"Other types (H2): {fci(h2)} (bound <= +{H2_MARGIN}: {'yes' if h2[2] <= H2_MARGIN else 'no'}; readout ok: {'yes' if h['H2']['readout_ok'] else 'no'}).")
   out.append("")
@@ -237,11 +267,26 @@ def build(model, recs, root=ROOT):
     out += ["**H3 (no-cost cases, minus always-cheapest):** " + "; ".join(f"{k} {fci((v['mean'], *v['ci']))} p {v['p']:.4f} "
             f"({'holds' if v['holds'] else ('not concluded' if v['holds'] is None else 'not shown')})" for k, v in H3.items()), ""]
   J["H3"] = H3
+  refs = {k: A[k].mean(NC) for k in ("oracle", "always-cheapest", "stated-cost rule") if k in A}
+  if "always-cheapest" in A and "stated-cost rule" in A:
+    assert np.allclose(A["always-cheapest"].S[:, NC], A["stated-cost rule"].S[:, NC]), "on no-cost cells the stated-cost rule must equal always-cheapest"
+  out += ["Reference means on no-cost cases: " + ", ".join(f"{k} {v:.3f}" for k, v in refs.items()) + ".", ""]
   wording = WORDING[key] + "; " + (WORDING["H2_holds"] if h2 else WORDING["H2_fails"] if h2 is False else "harm elsewhere not concluded")
   J["conclusion"] = {"H1": key, "H2": h2, "wording": wording}
   out += ["## Conclusion (wording fixed before the look)", "", f"**{wording}.**", "",
           "'Not shown' means the frozen test did not establish it, not that it is absent.", ""]
   out += descriptive(A, NC, model, root, J)
+  out += ["Other contrasts on no-cost cases (descriptive, two-level intervals):", "", "| contrast | difference [95%] |", "| --- | --- |"]
+  J["descriptive"]["contrasts"] = {}
+  for a_, b_ in (("N", "R"), ("N", "A0"), ("R", "A0"), ("T", "A0")):
+    if a_ in A and b_ in A:
+      d = two_level(A[a_], A[b_], NC); J["descriptive"]["contrasts"][f"{a_}-{b_}"] = d
+      out.append(f"| {a_} minus {b_} | {fci(d)} |")
+  out += ["", "Per-seed no-cost means:", "", "| arm | " + " | ".join(f"seed {s}" for s in SEEDS) + " |", "| --- |" + " --- |" * len(SEEDS)]
+  for k, a in A.items():
+    if k in FULL or k == "plain":
+      out.append(f"| {k} | " + " | ".join(f3(a.S[a.seeds.index(s), NC].mean()) if s in a.seeds else "-" for s in SEEDS) + " |")
+  out.append("")
   out += predictions(A, res, H3, J, NC, OT)
   return "\n".join(out) + "\n", J
 
@@ -297,7 +342,7 @@ def predictions(A, res, H3, J, NC, OT):
     d = T.mean(NC) - R.mean(NC); rows["Q1"] = -0.40 <= d <= 0.00
     m, lo, hi = two_level(T, R, NC); rows["Q2"] = m < 0 and hi < 0 and perm(T, R, NC) < P_MAX
     rows["Q3"] = two_level(T, R, OT)[2] <= 0.05
-  if "T" in H3:
+  if "T" in H3 and H3["T"]["holds"] is not None:      # predicted against the stated-cost rule, equal to always-cheapest on no-cost cells
     rows["Q4"] = bool(H3["T"]["holds"])
   if R and A0:
     rows["Q5"] = R.mean(NC) - A0.mean(NC) < 0
@@ -316,7 +361,11 @@ def predictions(A, res, H3, J, NC, OT):
 def main(argv=None):
   argv = sys.argv[1:] if argv is None else argv
   model = argv[argv.index("--model") + 1] if "--model" in argv else "qwen25_7b"
-  md, J = build(model, load(model))
+  freeze = json.load(open(os.path.join(ROOT, "demo", "gen", f"test3_freeze_{model}.json")))
+  bad = [f for f, h in freeze["file_sha256"].items() if hashlib.sha256(open(os.path.join(ROOT, f), "rb").read()).hexdigest() != h]
+  if bad:
+    raise SystemExit(f"frozen files changed since the freeze: {bad}")
+  md, J = build(model, load(model), freeze=freeze)
   mp, jp = os.path.join(ROOT, "TARGETED_TEST3_RESULTS.md"), os.path.join(ROOT, "demo_out", "targeted_test3_report.json")
   if "--check" in argv:
     ok = os.path.exists(mp) and open(mp).read() == md

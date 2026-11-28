@@ -60,7 +60,7 @@ def test_beats_random_but_not_no_cost_random(tmp_path, monkeypatch):
 
 def test_one_bad_seed_breaks_the_every_seed_condition(tmp_path, monkeypatch):
   _, J = look(tmp_path, monkeypatch, {"T": [(0.95, 0.95), (0.95, 0.95), (0.3, 0.95)], "R": (0.5, 0.95), "N": (0.6, 0.95), "A0": (0.4, 0.95)})
-  assert not J["H1"]["R"]["conditions"]["every seed below"] and not J["H1"]["R"]["holds"]
+  assert not J["H1"]["R"]["conditions"]["worst arm seed below best other seed"] and not J["H1"]["R"]["holds"]
 
 
 def test_harm_elsewhere_fails_h2(tmp_path, monkeypatch):
@@ -106,3 +106,21 @@ def test_descriptive_and_predictions_present(tmp_path, monkeypatch):
   md, J = look(tmp_path, monkeypatch, {"T": (0.95, 0.95), "R": (0.5, 0.95), "N": (0.7, 0.95), "A0": (0.4, 0.95)})
   assert "V 10-15" in J["descriptive"]["slices"] and "T" in J["descriptive"]["planted_nocost"]
   assert set(J["predictions"]["outcomes"]) >= {"Q1", "Q2", "Q3", "Q5", "Q6", "Q7", "Q8"}
+
+
+def test_report_verifies_records_against_the_freeze(tmp_path, monkeypatch):
+  look(tmp_path, monkeypatch, {"T": (0.95, 0.95), "R": (0.5, 0.95), "N": (0.7, 0.95), "A0": (0.4, 0.95)})
+  recs = R3.load("qwen25_7b", root=str(tmp_path))
+  sol = R3.arm_solvers("qwen25_7b")
+  arms = [{"solver": sol[k], "seed": s, "adapter": None} for k in ("T", "R", "N", "A0") for s in (0, 1, 2)]
+  fz = {"arms": arms, "preflight": {"max_abs_prob_diff": 1e-3}}
+  for r in recs:
+    r["config"]["preflight_tune_max_abs_prob_diff"] = 0.0
+  from harness.tasks.haggling3 import Haggling3Task
+  cids = sorted(c["cid"] for c in Haggling3Task().cases("test3"))
+  assert R3.verify(recs, fz, cids) == []
+  with pytest.raises(SystemExit, match="not frozen"):
+    R3.verify(recs, {**fz, "arms": arms[:-1]}, cids)
+  recs[0]["config"]["preflight_tune_max_abs_prob_diff"] = 0.5
+  with pytest.raises(SystemExit, match="preflight"):
+    R3.verify(recs, fz, cids)

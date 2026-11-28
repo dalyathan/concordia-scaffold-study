@@ -349,3 +349,20 @@ T3. Reviews: reviews/2026-11-28_G1_targeted-code-armE_{sonnet,opus}.md. Packet /
   - **(e) Oracle-label sensitivity run:** not triggered, since no-cost label agreement is 1.0 in every arm.
   - **(f) Record keys** in select3 runs keep the name `select_B` in the history; `selection_split` says which set was used.
 - **Deferred:** a tiny-model end-to-end smoke of the extras path (no model can be downloaded on this CPU machine). The first real run's own checks (training path = scoring path, epoch-0 equality with the plain select3 record, reload) act as the smoke, and the run stops on any failure. Tying the lock token to a committed G3 verdict is also deferred: the owner's pin stays the hard control, as for test2.
+
+## G3: the test3 look of the targeted experiment (2026-11-28; Sonnet + Opus; both "go-with-changes")
+
+T4. Reviews: reviews/2026-11-28_G3_test3-look_{sonnet,opus}.md. Packet /tmp/gate_G3_57402de0.
+- **(Opus, most severe) Selection set provenance, checked:** every T, R and N tune record has `training.selection_split = "select3"`. Its history scores 30 cases, and its epoch-0 check against the plain select3 record is 0.0. The text "selected on select_B" in `training.version` is a stale hard-coded label in harness/train_lora.py. The records are frozen and not edited; this entry and the freeze (which now also asserts `selection_split == "select3"`) record it.
+- **Applied:**
+  - **Freeze builder:** 0 and >1 tune records are now separate failures; the "selected" and select3 asserts are added; it needs exactly 13 arms; it refuses to rebuild once any test3 record exists; it stores HEAD. The frozen files gain harness/solver.py, harness/modelspec.py, the pool3 files and the two look and report test files.
+  - **Preflights:** all 13 tune preflights run in one pass before any test3 case is scored. A failure stops the look with no test score on record. Nobody reads test3 scores before TEST3 LOOK DONE.
+  - **H1 seed condition:** the seed-paired condition is replaced by "worst T seed below best comparison seed", which is order-free and stronger.
+  - **Wording:** scoped to Qwen 2.5 7B and no-cost regret. The R-only wording no longer claims that failing-type data helps. H2 reads "harm above 0.10 coins ... excluded / not excluded". A composition note is printed with the result. The likely outcomes are stated before the look.
+  - **Report:** it verifies every record against the freeze (the expected (solver, seed) set, adapter weights, a passing preflight, case ids) and refuses to build otherwise. It adds N-R, N-A0, R-A0 and T-A0 intervals, per-seed no-cost means for every arm, and the reference means beside H3; it asserts stated-cost rule = always-cheapest on no-cost cells. Q4 is left unscored when not concluded. extras_by_seed reads from `root`. It notes that p is two-sided and conditional on these adapters.
+  - **CLI:** `--dry` exits 1 on problems; a token without `--look` refuses. New tests cover the CLI refusals, the freeze guard and record verification.
+- **Not changed:**
+  - **(a) Tune numbers and last-epoch adapters** stay out of the test3 report; they are in the run records (the plan's descriptive list is corrected).
+  - **(b) Labels** came from three fresh Claude instances, one per packet of at most 100 cases. This is logged at T2(b).
+  - **(c) The lock token** is still self-asserted; the owner's pin tag is the hard control, and the go and token are logged here before the look.
+  - **(d) Adapter "loaded_for" text:** it says "test2 look", because the function comes from the frozen test2 script; the record's config step says "test3 look".

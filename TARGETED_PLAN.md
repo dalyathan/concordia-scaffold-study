@@ -44,12 +44,12 @@ Every cell poses a decision problem ((V, grid, stated cost) or (V, grid, cost ra
    - A run that selects epoch 0 is included as is (it is plain Qwen). A run that diverges or crashes is included or reported as missing, never rerun or replaced.
    - The tune split is scored once per run.
 6. **Development check (tune only; descriptive; cannot change the rules).** Per arm: tune soft regret overall and on no-cost cells, planted cases, letter mass, best epoch, the training-path and reload checks.
-7. **G3, the owner's go, then the one test3 look** for every T, R and N adapter, A0, plain and the four model-free references. Preflight on tune as for test2 (scripts/test2_look.py generalised to `--split test3`). Then G2 on the result.
+7. **G3, the owner's go, then the one test3 look.** Every adapter's tune preflight runs in one pass **before** any test3 case is scored. Any failure stops the look with no test score on record, so no arm can be fixed and resumed after other arms' scores are known. Nobody runs the report or reads test3 scores until the driver prints TEST3 LOOK DONE. The look covers every T, R and N adapter, A0, plain and the four model-free references (scripts/test3_look.py). Then G2 on the result.
 
 ## Decision rules (fixed now)
 
 **Statistics.**
-- Arm values are per-case means over the three seeds. Name variants and orders are averaged inside each case, as for test2.
+- Arm values are per-case means over the three seeds. The 240 cases are the 120 cells × 2 name variants, each case averaged over its five orders (equal weight per cell; the (V, grid) clusters carry the dependence).
 - Intervals come from a **two-level bootstrap**: resample the three seeds of each arm with replacement, then resample (V, grid) groups, both within the slice; PCG64 seed 0, 10,000 resamples.
 - p-values come from a group sign-flip permutation test on the seed-mean differences (10,000 flips).
 - Readout gate: a rule is "not concluded (readout)" if any adapter it uses has mean first-token letter mass below 0.90 on the cases the rule uses.
@@ -58,31 +58,35 @@ Every cell poses a decision problem ((V, grid, stated cost) or (V, grid, cost ra
 - the mean is below 0;
 - the two-level 95% interval lies entirely below 0;
 - the permutation p is below 0.05;
-- **every seed's** T_s minus R_s (respectively N_s) mean is below 0.
+- **every T seed's** no-cost mean is below **every** R (respectively N) seed's: the worst T seed beats the best comparison seed. G3 replaced the seed-paired condition, because T_s and X_s use different draws, so a pairing is arbitrary.
 
 **H2 (no harm; test3 below and at-or-above cases pooled).** The upper two-level 95% bound of T minus R is at most +0.10, and the same for T minus N. With 60 cells this check has low power: a pass rules out large harm only, and a fail means "harm not excluded".
 
 **H3 (secondary).** T beats always-cheapest on test3 no-cost cells (by the same three pooled conditions). On no-cost cells the stated-cost rule is always-cheapest. The same check is reported for R, N and A0, so the result is read relative to them.
 
-**Descriptive.**
-- R minus A0 and T minus A0;
-- per seed;
+**Descriptive** (all in tools/test3_report.py, tested before the look):
+- N minus R, N minus A0, R minus A0 and T minus A0 (two-level intervals);
+- per-seed no-cost means of every arm;
 - per V band and grid;
 - the stratum "(V, grid) of the test cell present among the arm's extra cells: yes / no";
 - planted no-cost mass per adapter;
-- last-epoch adapters;
-- tune numbers.
+- the always-cheapest, stated-cost-rule and oracle means beside H3.
+
+Last-epoch adapters and tune numbers are not scored on test3; they are in the tune run records.
 
 All of these are published whatever the outcome.
 
-**Wording.**
-- **H1 both parts hold:** "examples aimed by Claude at the model's failures fix them better than the same number of random examples, and better than random examples of the failing type".
-- **T beats R but not N:** "adding examples of the failing type helps; Claude's aiming was not shown to add to that".
-- **T beats N but not R:** "Claude's examples beat random examples of the failing type but were not shown to beat random examples of every type".
-- **A rule with a missing seed or a failed readout gate:** "the targeting comparison is not concluded".
-- **Neither:** "aiming the extra examples was not shown to beat random ones".
-- **H2:** "no large harm elsewhere" if it holds; "harm elsewhere not excluded" if it fails.
+**Wording** (G3: scoped to this model and to no-cost regret).
+- **H1 both parts hold:** "on Qwen 2.5 7B, 50 extra examples chosen by Claude from the model's failures reduced no-cost regret on held-out cells more than 50 random extra examples and more than 50 random no-cost examples".
+- **T beats R but not N:** "on Qwen 2.5 7B, Claude's 50 extra examples reduced no-cost regret more than 50 random extra examples; they were not shown to beat 50 random no-cost examples".
+- **T beats N but not R:** "on Qwen 2.5 7B, Claude's 50 extra examples reduced no-cost regret more than 50 random no-cost examples; they were not shown to beat 50 random extra examples".
+- **Neither:** "on Qwen 2.5 7B, Claude's choice of the 50 extra examples was not shown to reduce no-cost regret more than random choices".
+- **A missing seed or a failed readout gate:** "the targeting comparison is not concluded".
+- **H2:** "harm above 0.10 coins on the other case types is excluded" or "... is not excluded". With 60 cells this check is coarse.
 - "Not shown" means the frozen test did not establish it, not that it is absent.
+- **Composition note, printed with the result:** T's extras are about half no-cost and half below-cost, mostly at V 10-15; R's are a random mix; N's are all no-cost, spread over V. So T - R mixes aiming with type and V mix, and T - N compares against twice as many no-cost extras.
+- **Likely outcomes, stated before the look:** given the tune development numbers (in-range only), "T beats N but not R" or "neither" are the likelier outcomes. They are not surprises.
+- The permutation p is two-sided and conditional on these nine adapters. Three seeds understate seed variance; the worst-beats-best seed condition is there for that reason.
 
 ## Guards against a misleading result
 

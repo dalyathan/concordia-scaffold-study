@@ -43,3 +43,21 @@ def test_driver_path_and_resume(tmp_path, monkeypatch):
   md, J = R3.build("qwen25_7b", recs)
   assert "conclusion" in J
   assert set(glob.glob(os.path.join(ROOT, "runs", "haggling", "*", "*test3*.json"))) == before
+
+
+def test_cli_refusals(tmp_path, monkeypatch):
+  monkeypatch.delenv("HARNESS_PIN_REF", raising=False)
+  with pytest.raises(SystemExit, match="lock-token"):
+    t3l.main(["--model", "qwen25_7b", "--look"])
+  monkeypatch.setenv("HARNESS_PIN_REF", "x")
+  with pytest.raises(SystemExit, match="nothing to do"):
+    t3l.main(["--model", "qwen25_7b", "--lock-token", "G3-OWNER-GO:x"])
+
+
+def test_freeze_refused_once_test3_records_exist(tmp_path, monkeypatch):
+  import json
+  d = tmp_path / "runs" / "haggling" / "qwen25_7b"; d.mkdir(parents=True)
+  json.dump({"split": "test3"}, open(d / "x.json", "w"))
+  monkeypatch.setattr(t3l, "ROOT", str(tmp_path))
+  with pytest.raises(SystemExit, match="cannot be rebuilt"):
+    t3l.build_freeze("qwen25_7b")
