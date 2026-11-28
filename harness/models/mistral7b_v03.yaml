@@ -13,5 +13,6 @@ layer_module: model.layers.{i}    # relative to the HF *ForCausalLM object: lm.m
 final_norm_module: model.norm
 lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
 generation_end_tokens: [</s>]
+assistant_prefix: "Answer: ("   # MISTRAL_PLAN.md readout rule: the unprefixed train probe failed (demo_out/mist/probe_train_noprefix.json)
 verified: ['tokenizer', 'chat_template', 'num_layers', 'hidden_size']                      # tools/model_checks.py --write adds the facts it confirmed against the hub files
 notes: "Not gated (HF API, 2026-11-28). system_role false is the conservative choice (system text folded into the user turn); model_checks tests whether the template accepts a system message."
