@@ -15,7 +15,8 @@ sys.path.insert(0, ROOT)
 REPO = "dalyathan/concordia-scaffold-artifacts"
 # --model qwen25_7b: the same backup for Qwen (prefix qwen/, qwen_artifacts_manifest.json, its adapters, logs and records). Default: Llama.
 MODEL = sys.argv[sys.argv.index("--model") + 1] if "--model" in sys.argv else "llama31_8b"
-TAG = {"llama31_8b": "llama", "qwen25_7b": "qwen"}[MODEL]
+TAG = {"llama31_8b": "llama", "qwen25_7b": "qwen", "mistral7b_v03": "mistral"}[MODEL]
+PROBE_DIR = "llama" if MODEL == "llama31_8b" else MODEL.split("_")[0][:4]   # where the probe scripts write (demo_out/mist for Mistral)
 PREFIX = TAG + "/"
 MANIFEST = os.path.join(ROOT, f"{TAG}_artifacts_manifest.json")
 
@@ -39,7 +40,7 @@ def collect():
   logs = glob.glob(os.path.join(ROOT, "logs", TAG + "_*")) + glob.glob(os.path.join(ROOT, "logs", MODEL + "_*"))
   files += untracked(sorted(os.path.relpath(p, ROOT) for p in logs if os.path.isfile(p)))
   files += untracked(sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, "runs", "haggling", MODEL, "*.json"))))
-  files += untracked(sorted(os.path.relpath(p, ROOT) for p in glob.glob(os.path.join(ROOT, "demo_out", TAG, "*")) if os.path.isfile(p)))
+  files += untracked(sorted(os.path.relpath(p, ROOT) for p in set(glob.glob(os.path.join(ROOT, "demo_out", TAG, "*")) + glob.glob(os.path.join(ROOT, "demo_out", PROBE_DIR, "*"))) if os.path.isfile(p)))
   return sorted(set(files))
 
 

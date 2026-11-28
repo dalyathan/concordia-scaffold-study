@@ -3,7 +3,7 @@
 Predictions were committed alone first (MISTRAL_PREDICTIONS.md, 3e4828e). This plan follows NEW_MODEL_RULES.md. It is the Qwen plan (QWEN_PLAN.md, after its G1), with the same arms, recipe, decision rules R1-R5, stops, crash rule, prediction-scoring precedence and report, applied to Mistral. Only the differences are written out here.
 
 **Model.** `mistralai/Mistral-7B-Instruct-v0.3` at revision c170c708 (harness/models/mistral7b_v03.yaml).
-- It is a **gated repository**: the owner's Hugging Face account must accept Mistral's terms before any pod time (rule 1).
+- Access: the Hugging Face API reports the repository as **not gated** (checked 2026-11-28; its main sha is c170c708, the pinned revision), so no terms form is needed. Rule 1 still applies: the pod token's read access is checked by a download before any GPU job.
 - No final logit soft-cap, so the unchanged readout path is used, the one Llama and Qwen used.
 - The chat template has **no system role**: the system sentence is folded into the user turn, exactly as the harness does for `system_role: false`. tools/model_checks.py records whether the template accepts a system message; the config stays `false` either way.
 - The answer letters are single tokens in context (ids 29476, 29494, 29485, 29483, 29474), per the model check of 2026-11-23. The check is rerun on the pod with the pinned revision before step 4.
@@ -46,13 +46,13 @@ Every run is also scored at its last epoch on tune, as before. The budget stop f
 LLAMA_RESULTS.md and QWEN_RESULTS.md must regenerate byte-identically with the tool, and that is checked by its test.
 
 **Infrastructure before any GPU time (rules 1-5).**
-- **Tokens:** check the HF token's access to the gated Mistral repo and its write access to the artifact repo, and check that the GitHub token can push.
+- **Tokens:** check the HF token can download the Mistral repo and its write access to the artifact repo, and check that the GitHub token can push.
 - **A40 only.**
 - **Lock file:** peft is in the lock on this branch (it inherits the fix).
 - **Backups:** `scripts/backup_llama_artifacts.py --model mistral7b_v03` after step 5, under `mistral/` on the hub, then verified by download. This needs the script's tag map to include Mistral. That is a code item, since the script is not frozen.
 
 **Gates.**
-- **G1:** Sonnet alone if the estimate stays under 3 GPU-h, as it does.
+- **G1:** Sonnet + Opus, because the estimate (about 3.5 GPU-h) is above 3 GPU-h.
 - **G2:** Sonnet + Opus before any conclusion.
 - **A test look:** test2 is already used for Llama and Qwen; Mistral would get its own test plan, G3, the owner's go and the pin.
 
@@ -64,7 +64,7 @@ LLAMA_RESULTS.md and QWEN_RESULTS.md must regenerate byte-identically with the t
 
 Total about 3.5 GPU-h, about $2.10 on the A40. The budget stop for new runs is at 5 GPU-h.
 
-**Code items (CPU, before step 4; tested):**
+**Code items (CPU, before step 4; tested). Done before G1:** tools/model_report.py written (tests/test_model_report.py: the Qwen build through the wrapper hashes identical to the direct build; a Mistral build runs into a scratch folder); the backup tag map has mistral7b_v03 → mistral/ and also collects demo_out/mist/. Items:
 - `tools/model_report.py` (above);
 - the backup script's tag map;
 - confirm that llama_readout_probe.py and llama_freegen_check.py write to demo_out/mist/ (their `model.split("_")[0][:4]` rule gives "mist").
