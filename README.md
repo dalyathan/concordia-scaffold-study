@@ -35,7 +35,7 @@ Root: make Gemma 2 9B a better negotiator by changing it internally, with Claude
 | D1 | What the teacher adds | With few examples, do a teacher's examples or explanations beat plain answers? | ❌ Open |
 | D2 | | Does a teacher that sees the student's internals fix it better? | ❌ Open: the novel experiment |
 | D3 | | Does teaching work on a task with no calculable answer (multi-round haggle)? | ❌ Open |
-| D4 | | Do examples Claude aims at the student's failures beat the same number of random ones? | 🔄 Running (Nov 28, branch `targeted`): failure map done, Claude's targeting rule and the draws committed, 283 labels from fresh Claude instances (all payoff-optimal); code through G1 (go-with-changes, applied); nine Qwen training runs started. The direct-edit arm E got no-go from both reviewers and is out of this look (follow-up) |
+| D4 | | Do examples Claude aims at the student's failures beat the same number of random ones? | 🔄 Ready for the one test3 look (Nov 28, branch `targeted`): nine Qwen runs trained (select3 early stopping confirmed), adapters backed up and verified, G3 Sonnet + Opus go-with-changes applied, freeze rebuilt (13 arms); waits for the owner's go. Arm E out of this look (follow-up) |
 | E1 | Real behaviour | Does the fix reach written answers? | ❌ Open: first priority |
 | E2 | | Multi-round negotiation | ❌ Open |
 | E3 | | The seller role and side effects | ❌ Open |
