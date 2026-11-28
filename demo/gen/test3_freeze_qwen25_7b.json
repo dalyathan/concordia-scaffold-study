@@ -85,6 +85,7 @@
     "best_epoch": 5,
     "extra_key": "T_s0",
     "seed": 0,
+    "selection_split": "select3",
     "version": "selected on select_B (early stopping, epoch 0 a candidate)"
    },
    "tune_record": "runs/haggling/qwen25_7b/lora_claude_examples_n150_T_lr3e-04-tune-s0-20261128T184424279916Z.json",
@@ -106,6 +107,7 @@
     "best_epoch": 3,
     "extra_key": "T_s1",
     "seed": 1,
+    "selection_split": "select3",
     "version": "selected on select_B (early stopping, epoch 0 a candidate)"
    },
    "tune_record": "runs/haggling/qwen25_7b/lora_claude_examples_n150_T_lr3e-04-tune-s1-20261128T193947040923Z.json",
@@ -127,6 +129,7 @@
     "best_epoch": 4,
     "extra_key": "T_s2",
     "seed": 2,
+    "selection_split": "select3",
     "version": "selected on select_B (early stopping, epoch 0 a candidate)"
    },
    "tune_record": "runs/haggling/qwen25_7b/lora_claude_examples_n150_T_lr3e-04-tune-s2-20261128T203506597394Z.json",
@@ -148,6 +151,7 @@
     "best_epoch": 5,
     "extra_key": "R_s0",
     "seed": 0,
+    "selection_split": "select3",
     "version": "selected on select_B (early stopping, epoch 0 a candidate)"
    },
    "tune_record": "runs/haggling/qwen25_7b/lora_claude_examples_n150_R_lr3e-04-tune-s0-20261128T190248923905Z.json",
@@ -169,6 +173,7 @@
     "best_epoch": 3,
     "extra_key": "R_s1",
     "seed": 1,
+    "selection_split": "select3",
     "version": "selected on select_B (early stopping, epoch 0 a candidate)"
    },
    "tune_record": "runs/haggling/qwen25_7b/lora_claude_examples_n150_R_lr3e-04-tune-s1-20261128T195813069311Z.json",
@@ -190,6 +195,7 @@
     "best_epoch": 5,
     "extra_key": "R_s2",
     "seed": 2,
+    "selection_split": "select3",
     "version": "selected on select_B (early stopping, epoch 0 a candidate)"
    },
    "tune_record": "runs/haggling/qwen25_7b/lora_claude_examples_n150_R_lr3e-04-tune-s2-20261128T205335640390Z.json",
@@ -211,6 +217,7 @@
     "best_epoch": 3,
     "extra_key": "N_s0",
     "seed": 0,
+    "selection_split": "select3",
     "version": "selected on select_B (early stopping, epoch 0 a candidate)"
    },
    "tune_record": "runs/haggling/qwen25_7b/lora_claude_examples_n150_N_lr3e-04-tune-s0-20261128T192118576341Z.json",
@@ -232,6 +239,7 @@
     "best_epoch": 5,
     "extra_key": "N_s1",
     "seed": 1,
+    "selection_split": "select3",
     "version": "selected on select_B (early stopping, epoch 0 a candidate)"
    },
    "tune_record": "runs/haggling/qwen25_7b/lora_claude_examples_n150_N_lr3e-04-tune-s1-20261128T201638508104Z.json",
@@ -253,12 +261,14 @@
     "best_epoch": 5,
     "extra_key": "N_s2",
     "seed": 2,
+    "selection_split": "select3",
     "version": "selected on select_B (early stopping, epoch 0 a candidate)"
    },
    "tune_record": "runs/haggling/qwen25_7b/lora_claude_examples_n150_N_lr3e-04-tune-s2-20261128T211157402986Z.json",
    "tune_record_sha256": "67bb28a3c506bb11eec4b868ef65ecad6bfc4b598f01d29e0a0aa6aa99e978ab"
   }
  ],
+ "code_commit_at_freeze": "c4e4faa0ddeec46517038cb2cd1e56e836023bbd",
  "environment": {
   "gpu_model": "A40",
   "packages": {
@@ -268,8 +278,10 @@
   }
  },
  "file_sha256": {
-  "TARGETED_PLAN.md": "ace642b93fb67c60a2d7c93c827fe082daa43f6096a39cb8dca8babc869fc02a",
+  "TARGETED_PLAN.md": "dac2ff11d3666ca7b7d042d451e0a67d2de29bd0d30adc19ce10f24bb7117226",
   "TARGETED_PREDICTIONS.md": "26ab4adacdc77892d6efde9b1528a624afad40d4e46971965ea02974c4475b88",
+  "demo/gen/pool3_cases.jsonl": "b0760a81701e9267cf88d90d2795c301e4ece365da27007fe91964f706f5515f",
+  "demo/gen/pool3_cells.json": "5b865a60fac5a4918be6bb14948327585a83d30d73f492f62ad76f814e6dcdd8",
   "demo/gen/targeted_draws_qwen25_7b.json": "af62514fab6650bb85a786697916a69cb13ff792136339cb543be264f8454246",
   "demo/gen/targeted_labels_qwen25_7b.json": "751cd5d2a0905ba27c59a2f0f3e04098c2aad84105e52d87e0b56e3c829d4053",
   "demo/gen/targeting_rule_qwen25_7b.json": "11a7d748e4a3216b9a9f1dec5f7c7ad113ae94c6ac7594a826280d7271ee02aa",
@@ -278,9 +290,11 @@
   "demo/gen/test3_fingerprints.json": "11849b5ac700b4e908f6c97b85590cf787d9440aa544fe3d1f4cdd31aa3a8e54",
   "harness/evaluate.py": "6253a5e350ff17b9c92758f8344bfc2b761515fb2457a786a8aa0408dc6d44ec",
   "harness/models/qwen25_7b.yaml": "4c26bea6e613f2cad676e890b19ec60054e9c692f8452175a8bdb364864de997",
+  "harness/modelspec.py": "984c5fd87989b8047a0c6f328259ab3c7917836241efe179e0728ed64c7910df",
   "harness/protected/payoffs/haggling.py": "a0423b3a0a2908c6494e8e2e1f2c55e35c6c17eb934122f06cf7455bc95a13e2",
   "harness/protected/scorer.py": "3b6141e7cd16ed0c4cab1c058653427f673ecdfbc9fb9436716e4ebb16084265",
   "harness/records.py": "1a5d5f03bef6e4fd88642e43d9f5a933d120f2d3e425a64c393706f5c0bf74a6",
+  "harness/solver.py": "a215e763a3331d10d7b40e4dad86bc4c549651a9f161c8871993a8cb0549eacc",
   "harness/solvers/cpu.py": "18b20c21954f6ed94d901565c631544cb8db92aecdbc58dcaef6ab03306b05c9",
   "harness/solvers/hf.py": "3c728530a1d4c6ae0d536483ffceeaf75a953bfc1a2ad96cbffe6230221ed36d",
   "harness/task.py": "83f681161d65b082c1bec72644c8b227ad8bd971ff79f336bbe05a4586f1132d",
@@ -288,16 +302,19 @@
   "harness/tasks/haggling3.py": "31de772769677a712278c1486194d3c96bb7559ed403297500ad0b850a66e041",
   "harness/train_lora.py": "2ec78c6739b967fe67d93dbd7c77a792473a104f7b4dec14bf65e597ba90656a",
   "scripts/test2_look.py": "82e5a7a830cdc8212c513616ae4510b59fb2eb389a82fc3659130df4670bfc4e",
-  "scripts/test3_look.py": "338482fa187f92122b04cb759c291927d442ccd45de8d2e423c28bd0afaa7c1f",
+  "scripts/test3_look.py": "7c579b236143640469974ea38291d5c8c1f90cd090f9d797f664b8af90ebdb78",
+  "tests/harness/test_test3_look.py": "f0fe8276ed711433f13af2d370be73a9ad85dc6847cede4a633e55e357c3bd5d",
+  "tests/harness/test_test3_report.py": "9c6b3917ea71edea46d97d08f6419956840061440347dfeaa96ad8df2e253bd9",
   "tools/llama_report.py": "5c6673a8f0bd67e37e42bfcd51aefad95dae7c674b582f304c4ac90f8a022551",
   "tools/lock_protected.py": "a6b867be22c6131a873fb44bc1410580659825c0b0d1772293edd6d39f5bbf3e",
-  "tools/test3_report.py": "bcbe0a647d19c3da3bbefe37c66da4e2b9218a329c34cf361d193d16194dd58c"
+  "tools/test3_report.py": "459aa31ccde1b052248adea3a0a00ac0d4dac7a1672c7b0e009db2db257d1101"
  },
  "model": "qwen25_7b",
  "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
  "plan": "TARGETED_PLAN.md",
  "preflight": {
   "max_abs_prob_diff": 0.001,
+  "policy": "all 13 preflights run in one pass before any test3 case is scored; any failure stops the look before scoring",
   "split": "tune"
  },
  "readout": "forced-choice letter (the config's assistant prefix), five cyclic orders, the two stored name variants",
