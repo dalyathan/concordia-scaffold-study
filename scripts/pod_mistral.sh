@@ -18,7 +18,7 @@ push() { for f in runs/haggling/$M demo_out/mist harness/models/$M.yaml MISTRAL_
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01SjA2Ux9AEULCBSbbRXi5bL" && git pull -q --rebase origin mistral && git push -q origin mistral && say "pushed: $1"; }
-backup() { HF_HUB_OFFLINE=0 HF_HUB_ENABLE_HF_TRANSFER=0 $PY scripts/backup_llama_artifacts.py --model $M > logs/mistral_backup.out 2>&1 && say "backup ok: $(tail -1 logs/mistral_backup.out)" || say "BACKUP FAILED (see logs/mistral_backup.out)"; }
+backup() { HF_HUB_OFFLINE=0 HF_HUB_ENABLE_HF_TRANSFER=0 $PY scripts/backup_llama_artifacts.py --model $M > logs/backup-of-mistral.out 2>&1 && say "backup ok" || say "BACKUP FAILED (see logs/backup-of-mistral.out)"; }
 
 # ---------------- A
 say "A: download check"
@@ -54,6 +54,9 @@ backup
 fi
 
 # ---------------- C
+for f in runs/haggling/none/*.json; do   # step 4 rewrites the model-free references; keep the committed copy (DECISIONS.md M5)
+  git ls-files --error-unmatch "$f" >/dev/null 2>&1 || { mkdir -p demo_out/_dup_refs; mv "$f" demo_out/_dup_refs/; say "moved duplicate reference $f"; }
+done
 for d in demo_out/adapters_harness/${M}_*; do   # crash rule (MISTRAL_PLAN.md G1 item 1): a run dir with no adapter files is moved aside, logged
   [ -d "$d" ] && [ -z "$(ls -A "$d")" ] && { mkdir -p demo_out/adapters_harness/_failed; mv "$d" demo_out/adapters_harness/_failed/; say "moved empty $d to _failed/"; }
 done
