@@ -13,5 +13,6 @@ layer_module: model.layers.{i}    # relative to the HF *ForCausalLM object: lm.m
 final_norm_module: model.norm
 lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
 generation_end_tokens: [<end_of_turn>]
+assistant_prefix: "Answer: ("   # GEMMA2B_PLAN.md readout rule: the unprefixed train probe failed (demo_out/gemm/probe_train_noprefix.json)
 verified: ['tokenizer', 'chat_template', 'num_layers', 'hidden_size']                      # tools/model_checks.py --write adds the facts it confirmed against the hub files
 notes: "Same family as the 9B; fast CPU-sized sanity model."
