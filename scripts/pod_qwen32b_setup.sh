@@ -5,7 +5,7 @@
 set -euo pipefail
 [ -s /root/.hf_token ] && [ -s /root/.gh_token ] || { echo "STOP: /root/.hf_token and /root/.gh_token are needed"; exit 1; }
 G=$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)
-echo "$G" | grep -q "A100" && echo "$G" | grep -q "80GB" || { echo "STOP: GPU is '$G', the plan needs an A100 80GB (the pod of DECISIONS.md P29 is an A100 SXM4 80GB)"; exit 1; }
+echo "$G" | grep -q "A100-SXM4-80GB" || { echo "STOP: GPU is '$G', the plan needs an A100 80GB (the pod of DECISIONS.md P29 is an A100 SXM4 80GB)"; exit 1; }
 df -BG /workspace | tail -1
 cd /workspace
 git config --global credential.helper store
@@ -13,6 +13,8 @@ printf 'https://x-access-token:%s@github.com\n' "$(cat /root/.gh_token)" > /root
 git config --global user.name "claude-pod"; git config --global user.email "noreply@anthropic.com"
 [ -d concordia-scaffold-study ] || git clone -q -b qwen32b https://github.com/dalyathan/concordia-scaffold-study
 cd concordia-scaffold-study
+git fetch -q origin qwen32b && git checkout -q qwen32b && git pull -q --ff-only origin qwen32b   # the pod repo may still be on the 27B branch
+git stash list | head -1
 [ -d concordia ] || { git clone -q https://github.com/google-deepmind/concordia && git -C concordia checkout -q 3643ac0466f748b8055b61feb0b7908411f73d84; }
 # Python 3.11 as on the A40 pod (records: python 3.11.18, torch 2.4.1+cu121)
 command -v uv >/dev/null || python3 -m pip install -q --break-system-packages uv || pip install -q uv

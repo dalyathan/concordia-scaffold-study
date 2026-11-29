@@ -13,6 +13,11 @@ BR=qwen32b
 export HF_HOME=/workspace/.hf_home HF_TOKEN="$(cat /root/.hf_token)" HF_HUB_ENABLE_HF_TRANSFER=0
 export CUBLAS_WORKSPACE_CONFIG=:4096:8 HARNESS_PROVIDER=runpod HARNESS_GPU_USD_PER_HOUR=${GPU_USD:-2.22} PYTHONPATH=concordia:.
 PY=.venv/bin/python
+B=$(git rev-parse --abbrev-ref HEAD); [ "$B" = "$BR" ] || { echo "STOP: branch is $B, not $BR"; exit 1; }
+[ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "STOP: working tree not clean"; git status --short | head; exit 1; }
+t0=$(date +%s)
+qhash() { find demo_out/qwen -type f -print0 2>/dev/null | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-16; }
+HQ=$(qhash)
 say() { echo "[$(date -u +%H:%M:%S)] $*"; }
 push() { for f in runs/haggling/$M $PD harness/models/$M.yaml $RES $RJ logs/${M}_step4.jsonl; do [ -e "$f" ] && git add -A "$f"; done
          git commit -qm "qwen32b: $1
@@ -23,7 +28,7 @@ backup() { HF_HUB_OFFLINE=0 $PY scripts/backup_llama_artifacts.py --model $M > l
 
 # ---------------- A: GPU, downloads, checks, readout
 G=$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)
-echo "$G" | grep -q "A100" && echo "$G" | grep -q "80GB" || { say "STOP: GPU '$G' is not an A100 80GB (DECISIONS.md P29)"; exit 1; }
+echo "$G" | grep -q "A100-SXM4-80GB" || { say "STOP: GPU '$G' is not the A100-SXM4-80GB of the 27B run (DECISIONS.md P29)"; exit 1; }
 say "A: GPU $G; downloads"
 HF_HUB_OFFLINE=0 $PY -c "from huggingface_hub import snapshot_download as s; print(s('Qwen/Qwen2.5-32B-Instruct', revision='5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd', allow_patterns=['*.json','*.safetensors','tokenizer*','merges.txt','vocab.json']))" || { say "STOP: 32B download failed"; exit 1; }
 export HF_HUB_OFFLINE=1
@@ -31,7 +36,7 @@ $PY tools/model_checks.py --write --models $M --md /tmp/qwen32b_checks.md || { s
 grep -E "letter|FAIL|NOT" /tmp/qwen32b_checks.md | head -20
 grep -q "NOT CHECKED\|FAIL" /tmp/qwen32b_checks.md && { say "STOP: model check did not pass (letter ids must equal the stored list)"; exit 1; }
 mkdir -p $PD
-if [ ! -f $PD/memory_smoke.json ] || grep -q '"oom"' $PD/memory_smoke.json; then
+if [ ! -f $PD/memory_smoke.json ] || ! grep -q '"pass": true' $PD/memory_smoke.json; then
   $PY scripts/qwen32b_smoke.py --model $M; rc=$?
   cat $PD/memory_smoke.json 2>/dev/null
   [ $rc -eq 3 ] && { push "memory smoke: out of memory (infrastructure stop; no quantisation allowed)"; say "STOP: OOM in the memory smoke"; exit 3; }
@@ -40,6 +45,7 @@ fi
 if [ ! -f $PD/probe_train_noprefix.json ]; then
   $PY scripts/llama_readout_probe.py --model $M --split train_other --out probe_train_noprefix.json --threshold 0.95 || { say "STOP: probe crashed"; exit 1; }
 fi
+grep -q "^assistant_prefix" harness/models/$M.yaml && { say "STOP: the yaml carries a prefix before the unprefixed probe"; exit 1; }
 P0=$($PY -c "import json; print(json.load(open('$PD/probe_train_noprefix.json'))['rule_pass'])")
 say "unprefixed probe rule_pass=$P0"
 if [ "$P0" != "True" ] && ! grep -q '^assistant_prefix' harness/models/$M.yaml; then
@@ -51,6 +57,7 @@ if [ "$P0" != "True" ] && ! grep -q '^assistant_prefix' harness/models/$M.yaml; 
   say "prefixed probe rule_pass=$P1"
   [ "$P1" = "True" ] || { push "readout probe: both framings fail the rule; STOP before step 4"; exit 3; }
 fi
+[ "$(qhash)" = "$HQ" ] || { say "STOP: demo_out/qwen (the 7B readout files) changed"; exit 4; }
 push "memory smoke, model check, readout probe (QWEN32B_PLAN.md)"
 
 
@@ -89,6 +96,7 @@ wait $S5; rc=$?; say "step 5 exit $rc"; tail -5 logs/qwen32b_step5.out
 # ---------------- D: adapter free answers (dropped first under the stop), report
 $PY tools/model_report.py --model $M || say "report failed"
 LR=$($PY -c "import json; print(format(json.load(open('$RJ'))['lr_choice']['chosen'], '.0e'))" 2>/dev/null)
+[ -n "$LR" ] || say "LR empty (report failed?): adapter free-answer checks skipped"
 H=$($PY -c "
 import glob, json
 rs=[json.load(open(p)) for p in glob.glob('runs/haggling/$M/*.json')]
@@ -97,10 +105,11 @@ if $PY -c "import sys; sys.exit(0 if float('$H') < 9.0 else 1)"; then
   for s in 0 1 2; do
     A=demo_out/adapters_harness/${M}_claude_examples_n100_lr${LR}_s$s
     F=$PD/freegen_check_${M}_claude_examples_n100_lr${LR}_s$s.json
+    [ -d "$A" ] || say "adapter dir missing: $A (free-answer check skipped)"
     [ -d "$A" ] && [ ! -f "$F" ] && { $PY scripts/llama_freegen_check.py --model $M --adapter "$A" || say "free-answer check failed for $A"; }
   done
 else say "adapter free-answer checks dropped (budget stop reached: $H GPU-h)"; fi
 $PY tools/model_report.py --model $M || say "report failed"
 push "step 5 done, free-answer checks, report (tools/model_report.py)"
 backup
-say "ALL DONE"
+say "ALL DONE (pod wall-clock $(( ($(date +%s) - t0) / 60 )) min since the driver started)"

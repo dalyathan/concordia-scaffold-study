@@ -13,6 +13,6 @@ layer_module: model.layers.{i}    # relative to the HF *ForCausalLM object: lm.m
 final_norm_module: model.norm
 lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
 generation_end_tokens: [<|im_end|>]
-assistant_prefix: "Answer: ("   # QWEN32B_PLAN.md readout rule: the 7B needed it; the pod probe decides, and the driver keeps this line only if the unprefixed train probe fails
+# assistant_prefix: deliberately absent; scripts/pod_qwen32b.sh adds "Answer: (" only if the unprefixed train probe fails (QWEN32B_PLAN.md readout rule; the 7B needed it)
 verified: ['tokenizer', 'chat_template', 'num_layers', 'hidden_size']
 notes: "Qwen 2.5 32B Instruct (QWEN32B_PLAN.md). Same tokenizer and template as the 7B; about 65 GB of bf16 weights, so an 80 GB GPU; the memory smoke runs first."

@@ -63,19 +63,21 @@ def main():
   torch.cuda.reset_peak_memory_stats()
   try:
     times = []
-    for _ in range(2):
+    opt = torch.optim.AdamW([p for p in pm.parameters() if p.requires_grad], lr=1e-4)      # the trainer's optimizer state is part of the peak
+    for _ in range(3):
       torch.cuda.synchronize(); t = time.time()
-      loss = -letter_lp(ids)[0]; loss.backward()
+      loss = -letter_lp(ids)[0]; loss.backward(); opt.step(); opt.zero_grad(set_to_none=True)
       torch.cuda.synchronize(); times.append(time.time() - t)
   except torch.cuda.OutOfMemoryError as e:
-    out["oom"] = str(e)[:300]
+    out["oom"] = str(e)[:300]; out["pass"] = False
     print(json.dumps(out), flush=True); write(out); sys.exit(3)
   out["peak_gb"] = torch.cuda.max_memory_allocated() / 1e9
   out["total_gb"] = torch.cuda.get_device_properties(0).total_memory / 1e9
   out["seconds_per_fwd_bwd_longest"] = times[-1]
   out["est_train_epoch_hours_upper"] = times[-1] * len(texts) / 3600      # every example at the longest length: an upper bound
+  out["pass"] = bool(out["path_check_nats"] < 1e-2)       # the driver requires pass: true (a restart must not skip a failed smoke)
   print(json.dumps(out), flush=True); write(out)
-  if out["path_check_nats"] >= 1e-2:
+  if not out["pass"]:
     sys.exit(f"path check {out['path_check_nats']} nats >= 1e-2 (the trainer would stop on the same check)")
 
 
