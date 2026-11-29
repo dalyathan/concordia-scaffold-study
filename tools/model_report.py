@@ -25,6 +25,14 @@ def configure(model):
   R.READOUT_DIR = os.path.join(ROOT, "demo_out", rdir)
   R.qwen_predictions = mistral_predictions
   R.three_model_table = four_model_table
+  build = R.build
+  def relabelled():   # labels the frozen tool hard-codes for Qwen (G2 Mistral, DECISIONS.md M6); numbers untouched
+    body, J = build()
+    body = body.replace("**Regret of Qwen's own free answers**", f"**Regret of {name}'s own free answers**")
+    body = body.replace("## Checks added after the Qwen G2 review (descriptive; CPU, existing records)",
+                        "## Checks carried over from the Qwen G2 review (descriptive; CPU, existing records)")
+    return body, J
+  R.build = relabelled
 
 
 def four_model_table(arms, L, gem, J):

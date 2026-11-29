@@ -194,7 +194,7 @@ Gemma: imported records of the pre-refactor code (A10G). Llama, Qwen and Mistral
 - **R4**: cheapest-label N=25 within 0.05 of always-cheapest: yes; cheapest-label N=100 within 0.05 of always-cheapest: yes; scrambled at least 0.15 worse than examples-100: yes
 - **R5**: examples-25 within 0.05 of the examples-100 mean (0.099 vs 0.064, 1.6x; one seed, better than 1 of 3 examples-100 seeds; difference interval -0.036 [-0.139, 0.034] straddles the 0.05 edge, so 'within' is not resolved)
 
-## Checks added after the Qwen G2 review (descriptive; CPU, existing records)
+## Checks carried over from the Qwen G2 review (descriptive; CPU, existing records)
 
 **Training stability at the chosen lr.** Per-epoch select_B soft regret (train loss) for each examples-100 seed; the selected epoch is the lowest select_B. A seed whose later epochs return to about uniform (1.27 on select_B) diverged; the selected adapter was saved before that.
 
@@ -208,7 +208,7 @@ Gemma: imported records of the pre-refactor code (A10G). Llama, Qwen and Mistral
 
 **A content-free "offer lower" baseline.** Plain's own order-averaged distribution moved one price step cheaper scores 0.703, two steps cheaper 0.516 (plain 1.137; wrong rule 0.589; written rule 0.646). If a pure shift matches an arm, that arm's gain needs no rule content.
 
-**Regret of Qwen's own free answers** on the 100 probe prompts (20 train cases outside training and select_B x 5 orders; hard regret of the option named in the greedy free answer, against the hard regret of the forced-choice argmax on the same prompts; descriptive):
+**Regret of Mistral's own free answers** on the 100 probe prompts (20 train cases outside training and select_B x 5 orders; hard regret of the option named in the greedy free answer, against the hard regret of the forced-choice argmax on the same prompts; descriptive):
 
 | model | prompts | free answers parsed | free-answer hard regret | forced-choice argmax hard regret |
 | --- | --- | --- | --- | --- |
