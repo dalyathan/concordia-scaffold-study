@@ -5,7 +5,7 @@
 import os, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-GUARD = ["LLAMA_RESULTS.md", "QWEN_RESULTS.md", "demo_out/llama_report.json", "demo_out/qwen_report.json"]
+GUARD = ["LLAMA_RESULTS.md", "QWEN_RESULTS.md", "MISTRAL_RESULTS.md", "demo_out/llama_report.json", "demo_out/qwen_report.json", "demo_out/mistral_report.json"]
 
 
 def run(code):
@@ -62,4 +62,4 @@ R.RESULTS = os.path.join({d!r}, 'MISTRAL_r.md'); R.JSON_OUT = os.path.join({d!r}
   assert last[0] == "mistral7b_v03" and last[1].endswith("demo_out/mist")
   txt = open(os.path.join(d, "MISTRAL_r.md")).read()
   assert "MISTRAL_PREDICTIONS.md" in txt
-  assert not os.path.exists(os.path.join(ROOT, "MISTRAL_RESULTS.md")) and mtimes() == before
+  assert mtimes() == before
