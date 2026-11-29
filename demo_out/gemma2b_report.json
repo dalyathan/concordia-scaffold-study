@@ -1,0 +1,972 @@
+{
+ "R3_conditions": {
+  "3 seeds": true,
+  "every seed below plain": true,
+  "interval vs cheapest-label N=100 below 0": true,
+  "interval vs plain below 0": true,
+  "interval vs scrambled N=100 below 0": true,
+  "letter mass >= 0.97 (each adapter)": true,
+  "mean <= 0.15": true,
+  "planted 4/4 (each adapter)": false
+ },
+ "R3_planted_failures": [
+  "seed 0 planted-nocost failed at mass 0.437 (top option 2)",
+  "seed 0 planted-atabove failed at mass 0.899 (top option 0)",
+  "seed 1 planted-nocost failed at mass 0.252 (top option 3)",
+  "seed 2 planted-nocost failed at mass 0.430 (top option 2)"
+ ],
+ "R3_planted_mass": {
+  "0": {
+   "planted-atabove": 0.8987692850784593,
+   "planted-below": 0.9962450824744855,
+   "planted-high": 0.9973191908653736,
+   "planted-nocost": 0.4369478109533396
+  },
+  "1": {
+   "planted-atabove": 0.9982705550625579,
+   "planted-below": 0.9987737548738607,
+   "planted-high": 0.9985099596362499,
+   "planted-nocost": 0.2518356317149287
+  },
+  "2": {
+   "planted-atabove": 0.9994104182232415,
+   "planted-below": 0.9992482717166107,
+   "planted-high": 0.9971413995102808,
+   "planted-nocost": 0.42951613866763794
+  }
+ },
+ "R3_secondary_holds": true,
+ "budget": {
+  "gpu_hours_records": 1.9241816191540824,
+  "usd_records": 1.1545999999999998
+ },
+ "control_versions": {
+  "cheapest_label_n100": "selected",
+  "cheapest_label_n25": "selected",
+  "shuffled_claude_n100": "selected"
+ },
+ "diff/tune/ex100_minus/always-cheapest": [
+  -0.3682230421260219,
+  -0.7338696534298107,
+  -0.11112999088077039
+ ],
+ "diff/tune/ex100_minus/cheapest-label N=100": [
+  -0.36823108724290704,
+  -0.733872157033047,
+  -0.1111365681265066
+ ],
+ "diff/tune/ex100_minus/cheapest-label N=25": [
+  -0.3682351632920457,
+  -0.7338766307676077,
+  -0.11113869061024904
+ ],
+ "diff/tune/ex100_minus/examples-25": [
+  -0.04574733019146708,
+  -0.14445661830295084,
+  0.014818564126904459
+ ],
+ "diff/tune/ex100_minus/plain": [
+  -0.9757263965953604,
+  -1.1515775673654747,
+  -0.7535458237945603
+ ],
+ "diff/tune/ex100_minus/scrambled N=100": [
+  -0.7915727220208045,
+  -0.99905697837636,
+  -0.6030416898267362
+ ],
+ "diff/tune/ex100_minus/stated-cost rule": [
+  -0.15393732784030764,
+  -0.37473715173338434,
+  -0.01954216701376646
+ ],
+ "diff/tune/notes:method_original": {
+  "gap_closed": 0.5107869544892747,
+  "minus_neutral": [
+   -0.3456574032377363,
+   -0.5541082504182944,
+   -0.14270034613772484
+  ],
+  "minus_plain": [
+   -0.4197591356619705,
+   -0.5591423388741106,
+   -0.253470635017668
+  ],
+  "minus_rule": [
+   0.4020299330930821,
+   0.10873378199947034,
+   0.6289098052616308
+  ],
+  "perm_p_neutral": 0.008899110088991101,
+  "perm_p_plain": 0.0006999300069993001
+ },
+ "diff/tune/notes:method_original_minus_wrong_rule": {
+  "ci": [
+   -0.274198009876132,
+   -0.4750069351138821,
+   -0.0780907015116756
+  ],
+  "perm_p": 0.0192980701929807
+ },
+ "diff/tune/notes:neutral": {
+  "gap_closed": 0.09017123157465755,
+  "minus_neutral": null,
+  "minus_plain": [
+   -0.0741017324242343,
+   -0.20086991244526087,
+   0.08375552533573505
+  ],
+  "minus_rule": [
+   0.7476873363308184,
+   0.3259113820270002,
+   1.081366555606711
+  ],
+  "perm_p_neutral": null,
+  "perm_p_plain": 0.3414658534146585
+ },
+ "diff/tune/notes:teacher": {
+  "gap_closed": 0.4390023801317265,
+  "minus_neutral": [
+   -0.286665624725469,
+   -0.4467894305138928,
+   -0.14213139929864094
+  ],
+  "minus_plain": [
+   -0.36076735714970326,
+   -0.4735397179775221,
+   -0.22740785995755677
+  ],
+  "minus_rule": [
+   0.46102171160534944,
+   0.14092946619017482,
+   0.7079327467172788
+  ],
+  "perm_p_neutral": 0.001999800019998,
+  "perm_p_plain": 0.0013998600139986002
+ },
+ "diff/tune/notes:teacher_minus_wrong_rule": {
+  "ci": [
+   -0.2152062313638647,
+   -0.3749238410833343,
+   -0.07084504036051421
+  ],
+  "perm_p": 0.009299070092990702
+ },
+ "diff/tune/notes:wrong_rule": {
+  "gap_closed": 0.17712711365989867,
+  "minus_neutral": [
+   -0.07145939336160427,
+   -0.2667661753229286,
+   0.1247468202409586
+  ],
+  "minus_plain": [
+   -0.1455611257858386,
+   -0.2767698997068255,
+   5.555482199434665e-07
+  ],
+  "minus_rule": [
+   0.6762279429692141,
+   0.2782093413429718,
+   0.9895837429304465
+  ],
+  "perm_p_neutral": 0.5036496350364964,
+  "perm_p_plain": 0.08209179082091791
+ },
+ "diff/tune/plain_minus_rule": [
+  0.8217890687550529,
+  0.4148525829046781,
+  1.1022240460030661
+ ],
+ "diff/tune/plain_minus_uniform/all": [
+  -0.22381939685341284,
+  -0.3885529102820079,
+  -0.07133494809907295
+ ],
+ "diff/tune/plain_minus_uniform/at_or_above": [
+  -0.5315778314299106,
+  -0.7364383069806782,
+  -0.31963521477315404
+ ],
+ "diff/tune/plain_minus_uniform/below": [
+  -0.08703090706332717,
+  -0.2689191706722402,
+  0.15038783570663009
+ ],
+ "diff/tune/plain_minus_uniform/no_cost": [
+  -0.052849452067000875,
+  -0.17869727484498169,
+  0.09067158245494875
+ ],
+ "five_models/Claude's lesson (teacher paragraph)": {
+  "gemma2_2b": 0.6753074258910637,
+  "gemma2_9b_a10g": 0.39034814782993976,
+  "llama31_8b": 0.9300168978788858,
+  "mistral7b_v03": 0.8051852955566102,
+  "qwen25_7b": 1.1369831541696371
+ },
+ "five_models/always-cheapest (no model)": {
+  "gemma2_2b": 0.42857142857142855,
+  "gemma2_9b_a10g": 0.42857142857142855,
+  "llama31_8b": 0.42857142857142855,
+  "mistral7b_v03": 0.42857142857142855,
+  "qwen25_7b": 0.42857142857142855
+ },
+ "five_models/cheapest-label N=100": {
+  "gemma2_2b": 0.4285794736883136,
+  "gemma2_9b_a10g": 0.4285981932914673,
+  "llama31_8b": 0.42859917541287196,
+  "mistral7b_v03": 0.4285733074817229,
+  "qwen25_7b": 0.428595614959276
+ },
+ "five_models/cheapest-label N=25": {
+  "gemma2_2b": 0.4285835497374524,
+  "gemma2_9b_a10g": 0.4285975658383112,
+  "llama31_8b": 0.4285718620651798,
+  "mistral7b_v03": 0.4285762819749409,
+  "qwen25_7b": 0.42857546639068406
+ },
+ "five_models/examples-100, 3-seed mean": {
+  "gemma2_2b": 0.06034838644540663,
+  "gemma2_9b_a10g": 0.03206784077141945,
+  "llama31_8b": 0.047525171132721214,
+  "mistral7b_v03": 0.06361194461630831,
+  "qwen25_7b": 0.06346616094187965
+ },
+ "five_models/examples-25, seed 0": {
+  "gemma2_2b": 0.1060957166368737,
+  "gemma2_9b_a10g": 0.043012236672990006,
+  "llama31_8b": 0.08647526584170581,
+  "mistral7b_v03": 0.09919727248573451,
+  "qwen25_7b": 0.04386172467142957
+ },
+ "five_models/neutral text (control)": {
+  "gemma2_2b": 0.9619730506165328,
+  "gemma2_9b_a10g": 0.7348036718808173,
+  "llama31_8b": 1.1576610219970116,
+  "mistral7b_v03": 1.1268453991011786,
+  "qwen25_7b": 1.5903894795187774
+ },
+ "five_models/plain": {
+  "gemma2_2b": 1.0360747830407668,
+  "gemma2_9b_a10g": 0.6572416108190681,
+  "llama31_8b": 1.1842593934413141,
+  "mistral7b_v03": 1.1374915732805344,
+  "qwen25_7b": 1.6657263761591494
+ },
+ "five_models/scrambled N=100": {
+  "gemma2_2b": 0.8519211084662113,
+  "gemma2_9b_a10g": 0.6945645665043692,
+  "llama31_8b": 0.658980192370218,
+  "mistral7b_v03": 0.6711785770962129,
+  "qwen25_7b": 0.8697328045489005
+ },
+ "five_models/stated-cost rule (no model)": {
+  "gemma2_2b": 0.21428571428571427,
+  "gemma2_9b_a10g": 0.21428571428571427,
+  "llama31_8b": 0.21428571428571427,
+  "mistral7b_v03": 0.21428571428571427,
+  "qwen25_7b": 0.21428571428571427
+ },
+ "five_models/written rule (our method paragraph)": {
+  "gemma2_2b": 0.6163156473787964,
+  "gemma2_9b_a10g": 0.3688113158315839,
+  "llama31_8b": 0.7729731177218968,
+  "mistral7b_v03": 0.6460445694495232,
+  "qwen25_7b": 0.7533460699095796
+ },
+ "five_models/wrong rule (control)": {
+  "gemma2_2b": 0.8905136572549284,
+  "gemma2_9b_a10g": 0.617946518082289,
+  "llama31_8b": 0.6107217115221337,
+  "mistral7b_v03": 0.5890459720015533,
+  "qwen25_7b": 0.5150460115946844
+ },
+ "freegen": {
+  "agreement_on_letter_parsed": 0.8469387755102041,
+  "agreement_on_parsed": 0.8469387755102041,
+  "parse_rate": 0.98
+ },
+ "freegen_adapter/gemma2_2b_claude_examples_n100_lr1e-04_s0": {
+  "agreement_on_letter_parsed": 0.9591836734693877,
+  "agreement_on_parsed": 0.9591836734693877,
+  "parse_rate": 0.98
+ },
+ "freegen_adapter/gemma2_2b_claude_examples_n100_lr1e-04_s1": {
+  "agreement_on_letter_parsed": 0.9693877551020408,
+  "agreement_on_parsed": 0.9693877551020408,
+  "parse_rate": 0.98
+ },
+ "freegen_adapter/gemma2_2b_claude_examples_n100_lr1e-04_s2": {
+  "agreement_on_letter_parsed": 0.968421052631579,
+  "agreement_on_parsed": 0.968421052631579,
+  "parse_rate": 0.95
+ },
+ "gemma_planted_nocost_mass": [
+  0.19799964042716098,
+  0.28929224198679704,
+  0.5680788852396186
+ ],
+ "limitation": "harness readout parity with the stored Gemma scores passed on the A40 after the soft-cap readout fix (per case at most 3.3e-16, plain and nine stored adapters; DECISIONS.md L38-L39); the fix leaves every Llama record bit-identical",
+ "lr_choice": {
+  "chosen": 0.0001,
+  "select_B_1e-4": 0.11834510269892828,
+  "select_B_3e-4": 0.16564876840654336
+ },
+ "plain_tune_mass": 0.997816570703854,
+ "predictions": [
+  {
+   "brier": "0.562 (p 0.25, outcome yes)",
+   "id": "S1",
+   "observed": "0.6428",
+   "statement": "needs a prefix: unprefixed train-probe mass < 0.95 (p 0.25)",
+   "verdict": "probability only"
+  },
+  {
+   "brier": "0.090 (p 0.7, outcome yes)",
+   "id": "S2",
+   "observed": "1.036 [0.836, 1.204]",
+   "statement": "plain 0.8-1.6 (p 0.7)",
+   "verdict": "HELD"
+  },
+  {
+   "brier": "0.062 (p 0.75, outcome yes)",
+   "id": "S3",
+   "observed": "1.036",
+   "statement": "plain worse than Gemma 2 9B plain (0.657) by >= 0.15 (p 0.75)",
+   "verdict": "probability only"
+  },
+  {
+   "brier": "0.122 (p 0.35, outcome no)",
+   "id": "S4",
+   "observed": "plain 1.036; uniform 1.260",
+   "statement": "plain worse than uniform (p 0.35)",
+   "verdict": "probability only"
+  },
+  {
+   "brier": "0.160 (p 0.6, outcome yes)",
+   "id": "S5",
+   "observed": "-0.420 [-0.559, -0.253]",
+   "statement": "written rule lowers regret: written minus plain interval below 0 (p 0.6)",
+   "verdict": "probability only"
+  },
+  {
+   "brier": "0.250 (p 0.5, outcome no)",
+   "id": "S6",
+   "observed": "wrong 0.891; written 0.616",
+   "statement": "wrong rule <= written rule, point estimates (p 0.5)",
+   "verdict": "probability only"
+  },
+  {
+   "brier": "0.062 (p 0.75, outcome yes)",
+   "id": "S7",
+   "observed": "0.060 [0.026, 0.113]",
+   "statement": "examples-100 0.03-0.20 (p 0.75)",
+   "verdict": "UNCLEAR"
+  },
+  {
+   "brier": "0.003 (p 0.95, outcome yes)",
+   "id": "S8",
+   "observed": "0.103, 0.055, 0.023",
+   "statement": "every examples-100 seed below plain (p 0.95)",
+   "verdict": "probability only"
+  },
+  {
+   "brier": "0.062 (p 0.75, outcome yes)",
+   "id": "S9",
+   "observed": "0.060",
+   "statement": "examples-100 mean above Gemma 2 9B's 0.032 (p 0.75)",
+   "verdict": "probability only"
+  },
+  {
+   "brier": "0.010 (p 0.9, outcome yes)",
+   "id": "S10",
+   "observed": "+0.792",
+   "statement": "scrambled at least 0.15 worse than examples-100 (p 0.9)",
+   "verdict": "probability only"
+  },
+  {
+   "brier": "0.023 (p 0.85, outcome yes)",
+   "id": "S11",
+   "observed": "0.429 vs 0.429",
+   "statement": "cheapest-label N=100 within 0.01 of always-cheapest (p 0.85)",
+   "verdict": "probability only"
+  },
+  {
+   "brier": "0.062 (p 0.75, outcome yes)",
+   "id": "S12",
+   "observed": "3 of 3 fail",
+   "statement": "examples-100 fail planted no-cost in >= 2 of 3 seeds (p 0.75)",
+   "verdict": "probability only"
+  },
+  {
+   "brier": "0.250 (p 0.5, outcome yes)",
+   "id": "S13",
+   "observed": "0.106 vs 0.060",
+   "statement": "examples-25 within 0.05 of the examples-100 mean (p 0.5)",
+   "verdict": "probability only"
+  },
+  {
+   "brier": "0.423 (p 0.65, outcome no)",
+   "id": "S14",
+   "observed": "0.85 (letter-parsed 0.847, parse rate 0.980)",
+   "statement": "plain free-answer agreement < 0.70 (p 0.65); agreement on parsed answers (letter-parsed and parse rate alongside)",
+   "verdict": "probability only"
+  }
+ ],
+ "predictions_brier_mean": 0.15292857142857144,
+ "qwen_g2/freegen_regret/gemma2_2b_claude_examples_n100_lr1e-04_s0": {
+  "forced_argmax_hard_regret": 0.07,
+  "free_hard_regret": 0.06439909297052154,
+  "n_free": 98
+ },
+ "qwen_g2/freegen_regret/gemma2_2b_claude_examples_n100_lr1e-04_s1": {
+  "forced_argmax_hard_regret": 0.007777777777777779,
+  "free_hard_regret": 0.009750566893424038,
+  "n_free": 98
+ },
+ "qwen_g2/freegen_regret/gemma2_2b_claude_examples_n100_lr1e-04_s2": {
+  "forced_argmax_hard_regret": 0.010222222222222226,
+  "free_hard_regret": 0.009590643274853804,
+  "n_free": 95
+ },
+ "qwen_g2/freegen_regret/plain": {
+  "forced_argmax_hard_regret": 1.001111111111111,
+  "free_hard_regret": 1.0310657596371884,
+  "n_free": 98
+ },
+ "qwen_g2/history/s0": {
+  "0": 1.0142435776719494,
+  "1": 0.26322067117880354,
+  "2": 0.20393659914991116,
+  "3": 0.11834510269892828,
+  "4": 0.12025710708689928,
+  "5": 0.13548350188116934,
+  "last_tune": 0.11332251878557748
+ },
+ "qwen_g2/history/s1": {
+  "0": 1.0142435776719494,
+  "1": 0.23015295790162424,
+  "2": 0.09050727728795942,
+  "3": 0.07232884930550534,
+  "4": 0.05148814566888617,
+  "5": 0.049045936686387806,
+  "last_tune": 0.05469674912754394
+ },
+ "qwen_g2/history/s2": {
+  "0": 1.0142435776719494,
+  "1": 0.312257372939704,
+  "2": 0.10884434853414972,
+  "3": 0.23100854605967566,
+  "4": 0.07146596183164368,
+  "5": 0.04961968623204103,
+  "last_tune": 0.02325657766429832
+ },
+ "qwen_g2/plain_shifted_cheaper": {
+  "1": 0.6892717173984189,
+  "2": 0.5081965076230835
+ },
+ "qwen_g2/slope_written_minus_wrong": [
+  -0.011503907905303506,
+  -0.692313832050091,
+  0.3063990987542214
+ ],
+ "readout/probe_train_noprefix.json": 0.6427958458662033,
+ "readout/probe_train_prefix_answer.json": 0.9980218362808227,
+ "seen_tuples": {
+  "n_seen": 36,
+  "n_unseen": 48,
+  "soft_seen": 0.033854812968023895,
+  "soft_unseen": 0.0802185665534437
+ },
+ "signed_error/Claude's lesson (teacher paragraph)": {
+  "all": 0.30352726287194587,
+  "at_or_above": 0.15255568145668527,
+  "below": 0.814677521023343,
+  "no_cost": -0.05665141386419074,
+  "top_letter_share": 0.3608794222735136
+ },
+ "signed_error/examples-100": {
+  "all": -0.043236316683008764,
+  "at_or_above": 0.0164332621141088,
+  "below": -0.0017987458542381071,
+  "no_cost": -0.14434346630889697
+ },
+ "signed_error/neutral text (control)": {
+  "all": 0.7305296661753289,
+  "at_or_above": 0.29526074066701263,
+  "below": 1.403975028351684,
+  "no_cost": 0.49235322950728966,
+  "top_letter_share": 0.3098491379167696
+ },
+ "signed_error/plain Gemma (imported record; confounded)": {
+  "all": 0.36670297119702344,
+  "at_or_above": 0.2927483858485661,
+  "below": 0.8810513899741513,
+  "no_cost": -0.07369086223164727,
+  "top_letter_share": null
+ },
+ "signed_error/plain Gemma2B": {
+  "all": 0.7971184373012192,
+  "at_or_above": 0.5242908462739885,
+  "below": 1.375811855108964,
+  "no_cost": 0.4912526105207061,
+  "top_letter_share": 0.3680669458106084
+ },
+ "signed_error/uniform": {
+  "all": 0.8571428571428574,
+  "at_or_above": 0.9285714285714288,
+  "below": 1.3571428571428577,
+  "no_cost": 0.28571428571428603,
+  "top_letter_share": 0.2
+ },
+ "signed_error/written rule (our method paragraph)": {
+  "all": 0.2822074291378258,
+  "at_or_above": 0.2388974887330106,
+  "below": 0.6511685462111146,
+  "no_cost": -0.0434437475306478,
+  "top_letter_share": 0.33338809304085587
+ },
+ "signed_error/wrong rule (control)": {
+  "all": 0.5578465168965356,
+  "at_or_above": 0.46558186232101567,
+  "below": 1.0519430171987165,
+  "no_cost": 0.15601467116987483,
+  "top_letter_share": 0.33639564603433403
+ },
+ "step4/train/baseline:cheapest": {
+  "by_type": {
+   "at_or_above": 0.0,
+   "below": 1.25,
+   "no_cost": 0.4695555555555556
+  },
+  "ci": [
+   0.5731851851851851,
+   0.31128982631700025,
+   0.9336803560852003
+  ],
+  "hard": 0.5731851851851851,
+  "mass_mean": null,
+  "mass_min": null,
+  "planted": "1/4",
+  "record": "runs/haggling/none/baseline_cheapest-train-s0-20261127T215346678757Z.json",
+  "slope": [
+   0.02438471135306804,
+   -0.11928676499051617,
+   0.1336111605677018
+  ],
+  "soft": 0.5731851851851851,
+  "top_letter_share": null
+ },
+ "step4/train/baseline:stated_cost_rule": {
+  "by_type": {
+   "at_or_above": 0.0,
+   "below": 0.0,
+   "no_cost": 0.4695555555555556
+  },
+  "ci": [
+   0.15651851851851853,
+   0.07218608331990264,
+   0.27885838697463083
+  ],
+  "hard": 0.15651851851851853,
+  "mass_mean": null,
+  "mass_min": null,
+  "planted": "3/4",
+  "record": "runs/haggling/none/baseline_stated_cost_rule-train-s0-20261127T215346871145Z.json",
+  "slope": [
+   0.7194434993005936,
+   0.6165058145261522,
+   0.8072482659234078
+  ],
+  "soft": 0.15651851851851853,
+  "top_letter_share": null
+ },
+ "step4/train/notes:method_original": {
+  "by_type": {
+   "at_or_above": 0.38755929070819417,
+   "below": 1.0157825816051174,
+   "no_cost": 0.3960464117486061
+  },
+  "ci": [
+   0.5997960946873059,
+   0.5304640091364601,
+   0.6840900510558079
+  ],
+  "hard": 0.2754444444444445,
+  "mass_mean": 0.9960226144407085,
+  "mass_min": 0.9885470303959556,
+  "planted": "0/4",
+  "record": "runs/haggling/gemma2_2b/notes_method_original-train-s0-20261129T060332693585Z.json",
+  "slope": [
+   0.19582272376213064,
+   0.1053649327880589,
+   0.2749812496423451
+  ],
+  "soft": 0.5997960946873059,
+  "top_letter_share": 0.32229419288665984
+ },
+ "step4/train/notes:neutral": {
+  "by_type": {
+   "at_or_above": 0.4235223578411977,
+   "below": 1.7526664572700907,
+   "no_cost": 0.4576087559308851
+  },
+  "ci": [
+   0.8779325236807246,
+   0.7418504816472601,
+   1.0509905534722082
+  ],
+  "hard": 0.7807777777777777,
+  "mass_mean": 0.9964198402898004,
+  "mass_min": 0.9883278569314031,
+  "planted": "0/4",
+  "record": "runs/haggling/gemma2_2b/notes_neutral-train-s0-20261129T061111138184Z.json",
+  "slope": [
+   0.11762487626581233,
+   -0.01157712632052939,
+   0.23964556536871698
+  ],
+  "soft": 0.8779325236807246,
+  "top_letter_share": 0.30021907877557696
+ },
+ "step4/train/notes:teacher": {
+  "by_type": {
+   "at_or_above": 0.23655200579521599,
+   "below": 1.409848626358775,
+   "no_cost": 0.3552756743886987
+  },
+  "ci": [
+   0.66722543551423,
+   0.538718508245581,
+   0.8315607491475415
+  ],
+  "hard": 0.47807407407407404,
+  "mass_mean": 0.9976957700542246,
+  "mass_min": 0.9935391116504666,
+  "planted": "1/4",
+  "record": "runs/haggling/gemma2_2b/notes_teacher-train-s0-20261129T060724909733Z.json",
+  "slope": [
+   0.10215659182235566,
+   -0.00849520545884059,
+   0.19951868347556875
+  ],
+  "soft": 0.66722543551423,
+  "top_letter_share": 0.35568227410251907
+ },
+ "step4/train/notes:wrong_rule": {
+  "by_type": {
+   "at_or_above": 0.4327535826550757,
+   "below": 1.6271701598415038,
+   "no_cost": 0.37765205874731494
+  },
+  "ci": [
+   0.8125252670812981,
+   0.6740671800907121,
+   0.9771514281419008
+  ],
+  "hard": 0.6697407407407407,
+  "mass_mean": 0.9983345748370078,
+  "mass_min": 0.9942993621268643,
+  "planted": "1/4",
+  "record": "runs/haggling/gemma2_2b/notes_wrong_rule-train-s0-20261129T061417110198Z.json",
+  "slope": [
+   0.11014997327978443,
+   -0.02460254851928532,
+   0.23252528464139524
+  ],
+  "soft": 0.8125252670812981,
+  "top_letter_share": 0.3528031202218653
+ },
+ "step4/train/oracle": {
+  "by_type": {
+   "at_or_above": 0.0,
+   "below": 0.0,
+   "no_cost": 0.0
+  },
+  "ci": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "hard": 8.881784197001253e-18,
+  "mass_mean": null,
+  "mass_min": null,
+  "planted": "4/4",
+  "record": "runs/haggling/none/oracle-train-s0-20261127T215346254336Z.json",
+  "slope": null,
+  "soft": 0.0,
+  "top_letter_share": null
+ },
+ "step4/train/plain": {
+  "by_type": {
+   "at_or_above": 0.6768899337873581,
+   "below": 1.7601260313245237,
+   "no_cost": 0.4771573112486962
+  },
+  "ci": [
+   0.9713910921201925,
+   0.8759508321039674,
+   1.0844612773268814
+  ],
+  "hard": 0.8151666666666667,
+  "mass_mean": 0.99775854791518,
+  "mass_min": 0.9925352849278322,
+  "planted": "0/4",
+  "record": "runs/haggling/gemma2_2b/plain-train-s0-20261129T055440266673Z.json",
+  "slope": [
+   0.10671396895810548,
+   -0.012480837430860276,
+   0.21106022597854251
+  ],
+  "soft": 0.9713910921201925,
+  "top_letter_share": 0.3627388963561366
+ },
+ "step4/train/uniform": {
+  "by_type": {
+   "at_or_above": 1.054,
+   "below": 1.8880000000000001,
+   "no_cost": 0.6688888888888889
+  },
+  "ci": [
+   1.2036296296296294,
+   1.0407891952218955,
+   1.3808835694091035
+  ],
+  "hard": 0.5731851851851851,
+  "mass_mean": null,
+  "mass_min": null,
+  "planted": "0/4",
+  "record": "runs/haggling/none/uniform-train-s0-20261127T215346480987Z.json",
+  "slope": [
+   0.024384711353067526,
+   -0.11928676499051638,
+   0.13361116056770342
+  ],
+  "soft": 1.2036296296296294,
+  "top_letter_share": null
+ },
+ "step4/tune/baseline:cheapest": {
+  "by_type": {
+   "at_or_above": 0.0,
+   "below": 0.6428571428571429,
+   "no_cost": 0.6428571428571429
+  },
+  "ci": [
+   0.42857142857142855,
+   0.1574468085106383,
+   0.8222222222222222
+  ],
+  "hard": 0.42857142857142855,
+  "mass_mean": null,
+  "mass_min": null,
+  "planted": "1/4",
+  "record": "runs/haggling/none/baseline_cheapest-tune-s0-20261127T215346025061Z.json",
+  "slope": [
+   0.06153846153846186,
+   -0.28499259807549937,
+   0.6108890831082149
+  ],
+  "soft": 0.42857142857142855,
+  "top_letter_share": null
+ },
+ "step4/tune/baseline:stated_cost_rule": {
+  "by_type": {
+   "at_or_above": 0.0,
+   "below": 0.0,
+   "no_cost": 0.6428571428571429
+  },
+  "ci": [
+   0.21428571428571427,
+   0.05579115367077064,
+   0.481081081081081
+  ],
+  "hard": 0.21428571428571427,
+  "mass_mean": null,
+  "mass_min": null,
+  "planted": "3/4",
+  "record": "runs/haggling/none/baseline_stated_cost_rule-tune-s0-20261127T215346098541Z.json",
+  "slope": [
+   0.7600000000000001,
+   0.49517684887459806,
+   1.0000000000000002
+  ],
+  "soft": 0.21428571428571427,
+  "top_letter_share": null
+ },
+ "step4/tune/notes:method_original": {
+  "by_type": {
+   "at_or_above": 0.4904773104998597,
+   "below": 0.9279384374204306,
+   "no_cost": 0.43053119421609903
+  },
+  "ci": [
+   0.6163156473787964,
+   0.4766771910986462,
+   0.7708487656867122
+  ],
+  "hard": 0.3253968253968254,
+  "mass_mean": 0.9961886952411741,
+  "mass_min": 0.9905713195307424,
+  "planted": "0/4",
+  "record": "runs/haggling/gemma2_2b/notes_method_original-tune-s0-20261129T055815189116Z.json",
+  "slope": [
+   0.16151718889706929,
+   -0.10467256863264882,
+   0.49668649199041776
+  ],
+  "soft": 0.6163156473787964,
+  "top_letter_share": 0.33338809304085587
+ },
+ "step4/tune/notes:neutral": {
+  "by_type": {
+   "at_or_above": 0.4960122774628641,
+   "below": 1.839313279388577,
+   "no_cost": 0.5505935949981564
+  },
+  "ci": [
+   0.9619730506165328,
+   0.6989669017557643,
+   1.2300403253928942
+  ],
+  "hard": 0.8158730158730159,
+  "mass_mean": 0.9965609103245289,
+  "mass_min": 0.9899533863428128,
+  "planted": "0/4",
+  "record": "runs/haggling/gemma2_2b/notes_neutral-tune-s0-20261129T055921953631Z.json",
+  "slope": [
+   0.017152716374417877,
+   -0.22686727446614402,
+   0.47229671892700625
+  ],
+  "soft": 0.9619730506165328,
+  "top_letter_share": 0.3098491379167696
+ },
+ "step4/tune/notes:teacher": {
+  "by_type": {
+   "at_or_above": 0.300052706142682,
+   "below": 1.346658552788895,
+   "no_cost": 0.37921101874161434
+  },
+  "ci": [
+   0.6753074258910637,
+   0.5010458978829788,
+   0.8426113646526402
+  ],
+  "hard": 0.4634920634920635,
+  "mass_mean": 0.9977620565671922,
+  "mass_min": 0.9943314729290638,
+  "planted": "1/4",
+  "record": "runs/haggling/gemma2_2b/notes_teacher-tune-s0-20261129T055849031583Z.json",
+  "slope": [
+   0.053672515654004646,
+   -0.2148314750363762,
+   0.44794615650834524
+  ],
+  "soft": 0.6753074258910637,
+  "top_letter_share": 0.3608794222735136
+ },
+ "step4/tune/notes:wrong_rule": {
+  "by_type": {
+   "at_or_above": 0.6413143996782236,
+   "below": 1.679561689299797,
+   "no_cost": 0.35066488278676466
+  },
+  "ci": [
+   0.8905136572549284,
+   0.6621866605943266,
+   1.1060034833699763
+  ],
+  "hard": 0.8354497354497354,
+  "mass_mean": 0.9983933330567206,
+  "mass_min": 0.9948512762752066,
+  "planted": "1/4",
+  "record": "runs/haggling/gemma2_2b/notes_wrong_rule-tune-s0-20261129T055949080122Z.json",
+  "slope": [
+   0.1730210968023728,
+   -0.17813240085432866,
+   0.8086521177763419
+  ],
+  "soft": 0.8905136572549284,
+  "top_letter_share": 0.33639564603433403
+ },
+ "step4/tune/oracle": {
+  "by_type": {
+   "at_or_above": 0.0,
+   "below": 0.0,
+   "no_cost": 0.0
+  },
+  "ci": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "hard": 1.057355261547768e-17,
+  "mass_mean": null,
+  "mass_min": null,
+  "planted": "4/4",
+  "record": "runs/haggling/none/oracle-tune-s0-20261127T215343660006Z.json",
+  "slope": null,
+  "soft": 0.0,
+  "top_letter_share": null
+ },
+ "step4/tune/plain": {
+  "by_type": {
+   "at_or_above": 0.7969935971415181,
+   "below": 1.7843976643652444,
+   "no_cost": 0.5268330876155389
+  },
+  "ci": [
+   1.0360747830407668,
+   0.8364158147937023,
+   1.2043995243098629
+  ],
+  "hard": 0.7235449735449735,
+  "mass_mean": 0.997816570703854,
+  "mass_min": 0.9947981477732009,
+  "planted": "0/4",
+  "record": "runs/haggling/gemma2_2b/plain-tune-s0-20261129T055137185491Z.json",
+  "slope": [
+   0.07762253054181678,
+   -0.17170533310114364,
+   0.4443896274907616
+  ],
+  "soft": 1.0360747830407668,
+  "top_letter_share": 0.3680669458106084
+ },
+ "step4/tune/uniform": {
+  "by_type": {
+   "at_or_above": 1.3285714285714292,
+   "below": 1.8714285714285717,
+   "no_cost": 0.5796825396825397
+  },
+  "ci": [
+   1.2598941798941798,
+   1.057655894308943,
+   1.4471876477541372
+  ],
+  "hard": 0.42857142857142855,
+  "mass_mean": null,
+  "mass_min": null,
+  "planted": "0/4",
+  "record": "runs/haggling/none/uniform-tune-s0-20261127T215345961756Z.json",
+  "slope": [
+   0.06153846153846162,
+   -0.2849925980754991,
+   0.6108890831082154
+  ],
+  "soft": 1.2598941798941798,
+  "top_letter_share": null
+ },
+ "tune_groups": 19,
+ "verdicts": {
+  "R1": "R1 criteria met; plain Gemma2B is close to uniform guessing (plain minus uniform -0.224 [-0.389, -0.071]), so 'fails like Gemma' is not claimed: uniform guessing would meet R1 too (soft 1.036; minus rule 0.822 [0.415, 1.102]; largest type below; plain letter mass 0.9978)",
+  "R2 controls": "inert (neutral minus plain -0.074 [-0.201, 0.084]; wrong rule minus plain -0.146 [-0.277, 0.000]; the wrong rule is one short sentence, so its null is weak evidence)",
+  "R2 method_original": "helps (minus plain -0.420 [-0.559, -0.253]; minus neutral -0.346 [-0.554, -0.143]; arm letter mass 0.9962)",
+  "R2 teacher": "helps (minus plain -0.361 [-0.474, -0.227]; minus neutral -0.287 [-0.447, -0.142]; arm letter mass 0.9978)",
+  "R3": "not replicated; failed: planted 4/4 (each adapter) (seed mean 0.060; planted: seed 0 planted-nocost failed at mass 0.437 (top option 2); seed 0 planted-atabove failed at mass 0.899 (top option 0); seed 1 planted-nocost failed at mass 0.252 (top option 3); seed 2 planted-nocost failed at mass 0.430 (top option 2))",
+  "R3 note": "Gemma comparison (harness on the A40 after the readout fix, the stored Gemma examples-100 adapters): Gemma's adapters fail the same planted no-cost case (mass 0.20, 0.29, 0.57; the other planted cases pass), so the planted failure is shared with Gemma, and Llama's examples-100 adapters fail it too (mass 0.40, 0.13, 0.36), so it is not new in Gemma2B. All numbers are forced-choice letters after 'Answer: (', conditional on one training draw and label set; seeds range 0.023-0.103.",
+  "R3 secondary (without the planted condition; labelled secondary per LLAMA_PLAN.md)": "all other R3 conditions hold",
+  "R4": "cheapest-label N=25 within 0.05 of always-cheapest: yes; cheapest-label N=100 within 0.05 of always-cheapest: yes; scrambled at least 0.15 worse than examples-100: yes",
+  "R5": "examples-25 within 0.05 of the examples-100 mean (0.106 vs 0.060, 1.8x; one seed, worse than every examples-100 seed; difference interval -0.046 [-0.144, 0.015] straddles the 0.05 edge, so 'within' is not resolved)"
+ }
+}
