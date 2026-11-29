@@ -10,7 +10,8 @@ say "no-cost training finished; starting the Gemma 2B test3 look"
 git checkout -q -- llama_artifacts_manifest.json 2>/dev/null
 ls $HF_HOME/hub 2>/dev/null | grep -q gemma-2-2b-it || HF_HOME=/workspace/.cache/huggingface
 git pull -q --rebase origin gemma2b || { say "STOP: pull failed"; exit 1; }
-export HF_HOME=/workspace/.cache/huggingface HF_HUB_OFFLINE=1   # Gemma 2B was downloaded into this cache (DECISIONS O8); CUBLAS_WORKSPACE_CONFIG=:4096:8 HARNESS_PROVIDER=runpod HARNESS_GPU_USD_PER_HOUR=0.60 PYTHONPATH=concordia:.
+# Gemma 2B was downloaded into /workspace/.cache/huggingface (DECISIONS O8)
+export HF_HOME=/workspace/.cache/huggingface HF_HUB_OFFLINE=1 CUBLAS_WORKSPACE_CONFIG=:4096:8 HARNESS_PROVIDER=runpod HARNESS_GPU_USD_PER_HOUR=0.60 PYTHONPATH=concordia:.
 .venv/bin/python scripts/test3m_look.py --dry --model gemma2_2b || { say "STOP: freeze check failed"; exit 1; }
 HARNESS_PIN_REF=scorer-pin-1 .venv/bin/python scripts/test3m_look.py --look --lock-token G3-OWNER-GO:2026-11-29-overnight --model gemma2_2b; rc=$?
 say "look exit $rc"
