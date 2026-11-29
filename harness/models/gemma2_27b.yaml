@@ -1,0 +1,17 @@
+name: gemma2_27b
+hf_id: google/gemma-2-27b-it
+revision: aaf20e6b9f4c0fcf043f6fb2a2068419086d77b0   # hub main on 2026-11-29 (gated: manual Gemma licence)
+dtype: bfloat16
+attn_implementation: eager
+chat_template: gemma
+system_role: false
+answer_letters: [a, b, c, d, e]
+answer_letter_token_ids: [235250, 235268, 235260, 235258, 235249]     # filled by tools/model_checks.py --write (from the tokenizer, in the rendered prompt context)
+num_layers: 46
+hidden_size: 4608
+layer_module: model.layers.{i}    # relative to the HF *ForCausalLM object: lm.model.layers[i]
+final_norm_module: model.norm
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+generation_end_tokens: [<end_of_turn>]
+verified: []                      # tools/model_checks.py --write adds the facts it confirmed against the hub files (run on the pod)
+notes: "Gemma 2 27B (GEMMA27B_PLAN.md). Same tokenizer and template as the 2B and 9B; letter ids to be re-verified by model_checks on the pod. Needs an 80 GB GPU."
