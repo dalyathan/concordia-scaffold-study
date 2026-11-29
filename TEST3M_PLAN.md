@@ -28,3 +28,11 @@ Predictions first: TEST3M_PREDICTIONS.md. Owner's go: DECISIONS.md O1 (condition
 **GPU:** about 0.6 GPU-h for Mistral (5 adapters + plain: preflights and 240 cases x 5 orders each), about 0.3 for Gemma 2B. Same A40.
 
 **Order:** Mistral's freeze and look can run as soon as G3 is done; Gemma 2B's freeze is built only after its step 5, its tune G2 and its report are complete.
+
+## Changes after G3 (Sonnet + Opus, both go-with-changes for Mistral; DECISIONS.md O2; made before any test3 score for these models)
+
+1. **Report checks (code):** every arm must score exactly the same non-planted test3 cases as examples-100 (else the report stops); the records must be exactly the frozen (solver, seed) set with the frozen adapter weights and a passing tune preflight on record (else it stops); every case carries V, grid_name and wording; every descriptive slice is non-empty.
+2. **Readout gate, one definition:** every model arm (plain, the three examples-100 seeds, scrambled, cheapest-label) has mean letter mass >= 0.90 on all test3 cases and on its no-cost cases; if not, every rule for that model reads "not concluded".
+3. **Wording:** K2 adds "(which on these cases equals always-cheapest)"; K3 compares with "the one scrambled-label adapter" (one seed, selected on select_B; no extra seeds are trained: stated as a limitation).
+4. **Reading:** plain is close to uniform guessing on tune for both models, so K1 says little about generalisation; the descriptive contrasts of examples-100 against uniform, always-cheapest and the stated-cost rule on all cases (two-level intervals), K2 split by V band, per-seed means, and Qwen's A0 beside it are reported. A rule can fail on one seed or on the interval alone; the report lists which condition failed. No correction across the six rule tests; each sentence is scoped to one rule and one model.
+5. **Gemma 2B is not cleared by this G3.** Its freeze (chosen lr, adapter hashes, preflights) is built after its tune G2 and goes to a short G3 confirmation (Sonnet + Opus) before its look. Its trainer is harness/train_lora.py (the frozen one; Mistral's is train_lora_v2, DECISIONS.md M4); the recipe is otherwise the Qwen recipe. P4-P6 and P8 were written before Gemma 2B's tune results were complete (only its step-4 numbers and one training run were known).

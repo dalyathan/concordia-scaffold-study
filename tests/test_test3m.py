@@ -25,7 +25,12 @@ def _stand_ins(root, model="mistral7b_v03", lr="1e-04"):
     r["solver"], r["model"] = s, model
     r["config"] = {**r["config"], "plan": "TEST3M_PLAN.md"}
     json.dump(r, open(os.path.join(root, "runs", "haggling", model, os.path.basename(p)), "w"))
-  json.dump({"chosen_lr": lr}, open(os.path.join(root, "demo", "gen", f"test3m_freeze_{model}.json"), "w"))
+  arms = []
+  for q in glob.glob(os.path.join(root, "runs", "haggling", model, "*.json")):
+    r = json.load(open(q))
+    ad = {"weights_sha256": r["solver_config"].get("adapter_weights_sha256")} if r["solver"] != "plain" else None
+    arms.append({"solver": r["solver"], "seed": r["seed"], "adapter": ad})
+  json.dump({"chosen_lr": lr, "arms": arms}, open(os.path.join(root, "demo", "gen", f"test3m_freeze_{model}.json"), "w"))
 
 
 def _guard():
@@ -53,3 +58,25 @@ def test_look_script_refuses_without_token_and_pin():
   r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "test3m_look.py"), "--model", "mistral7b_v03", "--look"], cwd=ROOT,
                      capture_output=True, text=True, env={k: v for k, v in os.environ.items() if k != "HARNESS_PIN_REF"})
   assert r.returncode != 0 and "lock-token" in (r.stderr + r.stdout)
+
+
+def _report(d):
+  return subprocess.run([sys.executable, os.path.join(ROOT, "tools", "test3m_report.py"), "--root", d], capture_output=True, text=True, cwd=ROOT,
+                        env=dict(os.environ, PYTHONPATH=ROOT))
+
+
+def test_report_refuses_misaligned_cases():
+  d = tempfile.mkdtemp(); _stand_ins(d)
+  p = sorted(q for q in glob.glob(os.path.join(d, "runs", "haggling", "mistral7b_v03", "*.json")) if "shuffled" in json.load(open(q))["solver"])[0]
+  r = json.load(open(p)); r["cases"] = [x for x in r["cases"] if x["planted"]] + [x for x in r["cases"] if not x["planted"]][1:]
+  json.dump(r, open(p, "w"))
+  out = _report(d)
+  assert out.returncode != 0 and "different test3 cases" in (out.stderr + out.stdout)
+
+
+def test_report_refuses_records_not_in_the_freeze():
+  d = tempfile.mkdtemp(); _stand_ins(d)
+  fp = os.path.join(d, "demo", "gen", "test3m_freeze_mistral7b_v03.json")
+  fz = json.load(open(fp)); fz["arms"] = fz["arms"][1:]; json.dump(fz, open(fp, "w"))
+  out = _report(d)
+  assert out.returncode != 0 and "differ from the freeze" in (out.stderr + out.stdout)

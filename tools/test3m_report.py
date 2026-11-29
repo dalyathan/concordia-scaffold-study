@@ -23,10 +23,11 @@ P_MAX, MASS_MIN = 0.05, 0.90
 PRED = {"P1": 0.9, "P2": 0.65, "P3": 0.8, "P4": 0.85, "P5": 0.5, "P6": 0.7, "P7": 0.6, "P8": 0.7, "P9": 0.75, "P10": 0.6}
 WORD = {
   "K1": ("on test3, {m}'s adapters trained on Claude's 100 examples had lower regret than plain {m}", "on test3, {m}'s adapters were not shown to beat plain {m}"),
-  "K2": ("on test3's no-cost cases, {m}'s adapters beat the stated-cost rule", "on test3's no-cost cases, {m}'s adapters were not shown to beat the stated-cost rule"),
-  "K3": ("on test3, Claude's labels beat scrambled labels for {m}", "on test3, Claude's labels were not shown to beat scrambled labels for {m}"),
+  "K2": ("on test3's no-cost cases, {m}'s adapters beat the stated-cost rule (which on these cases equals always-cheapest)",
+         "on test3's no-cost cases, {m}'s adapters were not shown to beat the stated-cost rule (which on these cases equals always-cheapest)"),
+  "K3": ("on test3, {m}'s adapters trained on Claude's labels beat the one scrambled-label adapter",
+         "on test3, {m}'s adapters trained on Claude's labels were not shown to beat the one scrambled-label adapter"),
 }
-NC = lambda x: x["inputs"]["type"] == "no_cost" if "type" in x["inputs"] else None
 
 
 def ctype(x):
@@ -43,17 +44,38 @@ def arms_for(model, recs, lr):
           "always-cheapest": get("baseline:cheapest"), "uniform": get("uniform"), "oracle": get("oracle")}
 
 
-def rule(a, b, idx):
+def gate_ok(A, idx_sets):
+  """G3 (one definition): every model arm (plain, the three examples-100 seeds, scrambled, cheapest-label) has mean letter mass >= 0.90 on all
+  test3 cases and on its no-cost cases; 6 seed rows exactly, else the gate fails loudly"""
+  rows = [(k, s) for k in ("plain", "ex100", "scrambled", "cheapest-label") for s in range(A[k].M.shape[0])]
+  assert len(rows) == 6, f"readout gate expected 6 seed rows, found {len(rows)}"
+  return all(float(A[k].M[s, ix].mean()) >= MASS_MIN for k, s in rows for ix in idx_sets)
+
+
+def rule(a, b, idx, gate):
   m, lo, hi = T.two_level(a, b, idx); p = T.perm(a, b, idx)
   seeds = [float(a.S[i, idx].mean()) for i in range(len(a.seeds))]
   bmean = float(b.S[:, idx].mean())
-  gate = all(float(x.M[s, idx].mean()) >= MASS_MIN for x in (a, b) if x.recs[0].get("model") for s in range(x.M.shape[0]))
   cond = {"mean < 0": m < 0, "interval below 0": hi < 0, "p < 0.05": p < P_MAX, "every seed below the comparison": max(seeds) < bmean}
   return {"mean": m, "ci": [lo, hi], "p": p, "seed_means": seeds, "comparison_mean": bmean, "conditions": cond, "readout_ok": gate,
           "holds": gate and all(cond.values()), "concluded": gate}
 
 
 def f3(x): return "-" if x is None else f"{x:.3f}"
+
+
+def verify(recs, fz, model):
+  """G3: the records are exactly the frozen arms: one record per frozen (solver, seed), adapter weights as frozen, tune preflight < 1e-3"""
+  want = {(a["solver"], a["seed"]): a for a in fz["arms"]}
+  got = {(r["solver"], r["seed"]): r for r in recs}
+  if set(got) != set(want):
+    raise SystemExit(f"{model}: records {sorted(set(got) ^ set(want))} differ from the freeze's arms")
+  for k, a in want.items():
+    r = got[k]
+    if a["adapter"] and r["solver_config"].get("adapter_weights_sha256") != a["adapter"]["weights_sha256"]:
+      raise SystemExit(f"{model} {k}: adapter weights differ from the freeze")
+    if not (r["config"].get("preflight_tune_max_abs_prob_diff", 1) < 1e-3):
+      raise SystemExit(f"{model} {k}: no passing tune preflight on record")
 
 
 def build(root):
@@ -69,12 +91,22 @@ def build(root):
     if not recs or not os.path.exists(fzp):
       out += [f"## {name}", "", "Look not run.", ""]; J["models"][model] = None; continue
     fz = json.load(open(fzp))
+    if "arms" in fz:
+      verify(recs, fz, model)
     A = arms_for(model, recs + refs, fz["chosen_lr"])
     if any(A[k] is None for k in ("plain", "ex100", "scrambled", "stated-cost rule")) or len(A["ex100"].seeds) != 3:
       out += [f"## {name}", "", "Look incomplete: the rules are not concluded.", ""]; J["models"][model] = "incomplete"; continue
     e = A["ex100"]
+    for k, a in A.items():        # G3: every arm scores exactly the same non-planted test3 cases
+      if a is not None and a.cids != e.cids:
+        raise SystemExit(f"{model}: arm {k} covers different test3 cases from examples-100")
+    for c in e.cids:
+      x = e.case[c]["inputs"]
+      assert all(f in x for f in ("V", "grid_name", "wording")), f"case {c} lacks V, grid_name or wording"
     every = np.arange(len(e.cids)); nc = T.idx_of(e, lambda x: ctype(x) == "no_cost")
-    res = {"K1": rule(e, A["plain"], every), "K2": rule(e, A["stated-cost rule"], nc), "K3": rule(e, A["scrambled"], every)}
+    assert len(nc) > 0 and len(every) > len(nc), "no-cost index empty or equal to all"
+    gate = gate_ok(A, (every, nc))
+    res = {"K1": rule(e, A["plain"], every, gate), "K2": rule(e, A["stated-cost rule"], nc, gate), "K3": rule(e, A["scrambled"], every, gate)}
     out += [f"## {name} (lr {fz['chosen_lr']}; freeze {os.path.relpath(fzp, root)})", "", "| arm | seeds | all cases | no-cost | below | at or above | letter mass (min seed) |",
             "| --- | --- | --- | --- | --- | --- | --- |"]
     typ = {t: T.idx_of(e, lambda x, t=t: ctype(x) == t) for t in ("no_cost", "below", "at_or_above")}
@@ -84,7 +116,10 @@ def build(root):
         continue
       out.append(f"| {'examples-100' if lab == 'ex100' else lab} | {len(a.seeds)} | {a.mean(every):.3f} | " + " | ".join(f"{a.mean(typ[t]):.3f}" for t in typ)
                  + f" | {min(a.mass):.3f} |")
-    out += ["", "**Rules (all conditions must hold; readout gate: mass >= 0.90 for every seed):**", ""]
+    out += ["", f"**Rules (all conditions must hold; readout gate, one definition: every model arm's seeds have mass >= 0.90 on all and on no-cost cases: "
+            f"{'ok' if gate else 'FAILED'}). A rule can fail on one seed or on the interval alone; the conditions are listed. No correction across the "
+            f"six rule tests; each sentence is scoped to one rule and one model. Plain is close to uniform guessing on tune for both models, so K1 says little "
+            f"about generalisation; the contrasts against the model-free references below are the informative ones (descriptive).**", ""]
     m = name
     for k, r in res.items():
       cs = "; ".join(f"{c}: {'yes' if v else 'no'}" for c, v in r["conditions"].items())
@@ -96,17 +131,31 @@ def build(root):
       out.append(f"- " + ((WORD[k][0] if r["holds"] else WORD[k][1]).format(m=m) if r["concluded"] else f"{k}: the comparison is not concluded") + ".")
     out += ["", "'Not shown' means the frozen test did not establish it, not that it is absent.", "", "**Descriptive (no rule):**", "",
             "| slice | n cases | plain | examples-100 | scrambled | stated-cost rule |", "| --- | --- | --- | --- | --- | --- |"]
-    sl = {"V 2-9": lambda x: x["inputs"]["V"] <= 9, "V 10-15": lambda x: x["inputs"]["V"] >= 10, "grids A-C": lambda x: x["inputs"]["grid_name"] in "ABC",
-          "grids D-F": lambda x: x["inputs"]["grid_name"] in "DEF", "wordings 0-1": lambda x: x["inputs"].get("wording", 0) <= 1,
-          "wordings 2-3": lambda x: x["inputs"].get("wording", 0) >= 2}
+    sl = {"V 2-9": lambda x: x["inputs"]["V"] <= 9, "V 10-15": lambda x: x["inputs"]["V"] >= 10, "grids A-C": lambda x: x["inputs"]["grid_name"] in ("A", "B", "C"),
+          "grids D-F": lambda x: x["inputs"]["grid_name"] in ("D", "E", "F"), "wordings 0-1": lambda x: x["inputs"]["wording"] <= 1,
+          "wordings 2-3": lambda x: x["inputs"]["wording"] >= 2,
+          "no-cost V 2-9": lambda x: ctype(x) == "no_cost" and x["inputs"]["V"] <= 9, "no-cost V 10-15": lambda x: ctype(x) == "no_cost" and x["inputs"]["V"] >= 10}
     desc = {}
     for lab, f in sl.items():
       ix = T.idx_of(e, f)
-      if len(ix) == 0:
-        continue
+      assert len(ix) > 0, f"slice {lab} is empty"
       vals = [A[k].mean(ix) for k in ("plain", "ex100", "scrambled", "stated-cost rule")]
       desc[lab] = vals
       out.append(f"| {lab} | {len(ix)} | " + " | ".join(f"{v:.3f}" for v in vals) + " |")
+    con = [("examples-100 minus uniform, all cases", A["uniform"], every), ("examples-100 minus always-cheapest, all cases", A["always-cheapest"], every),
+           ("examples-100 minus the stated-cost rule, all cases", A["stated-cost rule"], every),
+           ("cheapest-label minus always-cheapest, all cases", None, every)]
+    out += ["", "Contrasts against the model-free references (descriptive; two-level intervals):", "", "| contrast | difference [95%] |", "| --- | --- |"]
+    for lab, ref, ix in con:
+      if ref is None:
+        d = float(A["cheapest-label"].S[:, ix].mean() - A["always-cheapest"].S[:, ix].mean()); out.append(f"| {lab} | {d:.3f} (one seed, no interval) |"); continue
+      m_, lo_, hi_ = T.two_level(e, ref, ix); out.append(f"| {lab} | {m_:.3f} [{lo_:.3f}, {hi_:.3f}] |")
+    out += ["", "Per-seed means (all cases / no-cost): " + "; ".join(f"seed {s_}: {e.S[i].mean():.3f} / {e.S[i, nc].mean():.3f}" for i, s_ in enumerate(e.seeds))]
+    q = [r for r in T.load("qwen25_7b", root) if r["split"] == "test3"] if os.path.isdir(os.path.join(root, "runs", "haggling", "qwen25_7b")) else []
+    qa = {s_: T.Arm([r for r in q if r["solver"] == s_]) for s_ in ("plain", "lora:claude_examples_n100_lr3e-04") if any(r["solver"] == s_ for r in q)}
+    if len(qa) == 2 and all(a.cids == e.cids for a in qa.values()):
+      out.append(f"Beside it (another model, another look; no test): Qwen 2.5 7B on test3, plain {qa['plain'].mean(every):.3f}, examples-100 (A0) "
+                 f"{qa['lora:claude_examples_n100_lr3e-04'].mean(every):.3f} all cases, {qa['lora:claude_examples_n100_lr3e-04'].mean(nc):.3f} no-cost.")
     pl = {}
     for r in e.recs + A["plain"].recs:
       for x in r["cases"]:
@@ -115,7 +164,8 @@ def build(root):
     out += ["", "Planted cases (mass on the expected options; pass at >= 0.9):", ""] + [f"- {c}: " + "; ".join(v) for c, v in sorted(pl.items())] + [""]
     J["models"][model] = {"rules": res, "descriptive": desc, "arm_means": {k: (A[k].mean(every) if A[k] else None) for k in A},
                           "ex100_seed_means": [float(e.S[i].mean()) for i in range(3)],
-                          "planted_nocost_fail_seeds": sum(1 for r in e.recs for x in r["cases"] if x["cid"] == "planted-nocost" and not x["planted_ok"]),
+                          "planted_nocost_fail_seeds": (sum(1 for r in e.recs for x in r["cases"] if x["cid"] == "planted-nocost" and not x["planted_ok"])
+                                                        if all(any(x["cid"] == "planted-nocost" for x in r["cases"]) for r in e.recs) else None),
                           "v_ratio": (desc["V 10-15"][1] / desc["V 2-9"][1]) if ("V 10-15" in desc and desc["V 2-9"][1] > 0) else None}
   out += predictions(J)
   return "\n".join(out) + "\n", J
@@ -129,7 +179,7 @@ def predictions(J):
        "P7": (0.15 <= M["arm_means"]["ex100"] <= 0.60) if M else None,
        "P8": (G["arm_means"]["ex100"] > M["arm_means"]["ex100"]) if (M and G) else None,
        "P9": all(d["v_ratio"] is not None and d["v_ratio"] >= 2 for d in (M, G)) if (M and G) else None,
-       "P10": all(d["planted_nocost_fail_seeds"] == 3 for d in (M, G)) if (M and G) else None}
+       "P10": (all(d["planted_nocost_fail_seeds"] == 3 for d in (M, G)) if all(d["planted_nocost_fail_seeds"] is not None for d in (M, G)) else None) if (M and G) else None}
   rows = [(k, PRED[k], v) for k, v in o.items()]
   br = [(p - (1.0 if v else 0.0)) ** 2 for _, p, v in rows if v is not None]
   J["predictions"] = {k: {"p": p, "outcome": v} for k, p, v in rows}
