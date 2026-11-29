@@ -8,6 +8,7 @@ import argparse, glob, json, os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _ap = argparse.ArgumentParser(); _ap.add_argument("--model", default="llama31_8b"); _ap.add_argument("--budget-stop-h", type=float, default=None)
+_ap.add_argument("--trainer", default="harness.train_lora", choices=("harness.train_lora", "harness.train_lora_v2"))   # v2: DECISIONS.md M4
 _A = _ap.parse_args()
 MODEL = _A.model
 RUNS = os.path.join(ROOT, "runs", "haggling", MODEL)
@@ -39,7 +40,7 @@ def run(arm, n, lr, seed):
     print("skip (record exists):", arm, n, lr, seed, flush=True); return
   if gpu_hours() >= BUDGET_STOP_H:
     sys.exit(f"budget stop: {gpu_hours():.2f} GPU-h in the records (>= {BUDGET_STOP_H})")
-  cmd = [sys.executable, "-m", "harness.train_lora", "--model", MODEL, "--arm", arm, "--n-cells", str(n), "--lr", str(lr),
+  cmd = [sys.executable, "-m", _A.trainer, "--model", MODEL, "--arm", arm, "--n-cells", str(n), "--lr", str(lr),
          "--seed", str(seed), "--plain-train-record", plain_train()]
   print("RUN", " ".join(cmd[2:]), flush=True)
   subprocess.run(cmd, cwd=ROOT, check=True)

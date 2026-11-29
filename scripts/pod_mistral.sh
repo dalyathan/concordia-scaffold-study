@@ -18,7 +18,7 @@ push() { for f in runs/haggling/$M demo_out/mist harness/models/$M.yaml MISTRAL_
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01SjA2Ux9AEULCBSbbRXi5bL" && git pull -q --rebase origin mistral && git push -q origin mistral && say "pushed: $1"; }
-backup() { HF_HUB_ENABLE_HF_TRANSFER=0 $PY scripts/backup_llama_artifacts.py --model $M > logs/mistral_backup.out 2>&1 && say "backup ok: $(tail -1 logs/mistral_backup.out)" || say "BACKUP FAILED (see logs/mistral_backup.out)"; }
+backup() { HF_HUB_OFFLINE=0 HF_HUB_ENABLE_HF_TRANSFER=0 $PY scripts/backup_llama_artifacts.py --model $M > logs/mistral_backup.out 2>&1 && say "backup ok: $(tail -1 logs/mistral_backup.out)" || say "BACKUP FAILED (see logs/mistral_backup.out)"; }
 
 # ---------------- A
 say "A: download check"
@@ -45,14 +45,19 @@ fi
 push "readout probe and model check (MISTRAL_PLAN.md readout rule)"
 
 # ---------------- B
+if ! ls runs/haggling/$M/notes_wrong_rule-train-* >/dev/null 2>&1; then
 [ -f demo_out/mist/freegen_check.json ] || $PY scripts/llama_freegen_check.py --model $M || say "plain free-answer check failed (descriptive; continuing)"
 $PY scripts/llama_step4.py --model $M; rc=$?
 push "step 4 (plain, references, prompt arms; train and tune)"
 [ $rc -eq 0 ] || { say "STOP: step 4 exit $rc"; backup; exit $rc; }
 backup
+fi
 
 # ---------------- C
-$PY scripts/llama_step5.py --model $M > logs/mistral_step5.out 2>&1 &
+for d in demo_out/adapters_harness/${M}_*; do   # crash rule (MISTRAL_PLAN.md G1 item 1): a run dir with no adapter files is moved aside, logged
+  [ -d "$d" ] && [ -z "$(ls -A "$d")" ] && { mkdir -p demo_out/adapters_harness/_failed; mv "$d" demo_out/adapters_harness/_failed/; say "moved empty $d to _failed/"; }
+done
+$PY scripts/llama_step5.py --model $M --trainer harness.train_lora_v2 > logs/mistral_step5.out 2>&1 &
 S5=$!
 seen=$(ls runs/haggling/$M | wc -l)
 while kill -0 $S5 2>/dev/null; do
