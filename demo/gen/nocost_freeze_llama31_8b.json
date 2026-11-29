@@ -1,0 +1,347 @@
+{
+ "arms": [
+  {
+   "adapter": null,
+   "label": "plain",
+   "seed": 0,
+   "solver": "plain",
+   "training": null,
+   "tune_record": "runs/haggling/llama31_8b/plain-tune-s0-20261127T215449648928Z.json",
+   "tune_record_sha256": "e808bf5dcd4f43592439f5fdfe5241c31296edee7303c58995e7844b0ccc1e1c"
+  },
+  {
+   "adapter": {
+    "best_epoch": 4,
+    "dir": "demo_out/adapters_harness/llama31_8b_claude_examples_n100_lr1e-04_s0",
+    "dir_sha256": "7a5b785a75fea9784f9d59eefd2fbe6017d7833999a9c0dd3d3d6d379e18851a",
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)",
+    "weights_sha256": "6208169e43b36bbacc30d0168417a4dd06006a3774eb92bd078e61de0e95f289"
+   },
+   "label": "A0",
+   "seed": 0,
+   "solver": "lora:claude_examples_n100_lr1e-04",
+   "training": {
+    "arm": "claude_examples",
+    "best_epoch": 4,
+    "extra_key": null,
+    "seed": 0,
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)"
+   },
+   "tune_record": "runs/haggling/llama31_8b/lora_claude_examples_n100_lr1e-04-tune-s0-20261127T230312247052Z.json",
+   "tune_record_sha256": "919aa2ce1e01e720fbcabe7785e5d39b4c716d454baa62359b4116b421a65c57"
+  },
+  {
+   "adapter": {
+    "best_epoch": 5,
+    "dir": "demo_out/adapters_harness/llama31_8b_claude_examples_n100_lr1e-04_s1",
+    "dir_sha256": "f23399ad0edeba9d659c3b553a75e2393c7efb7218cae0adaf3d5f9ebf0f6bd3",
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)",
+    "weights_sha256": "6af56e214d56ce029e0e7fae9ae953be1209bc59cd00a78099a221f8c9ea46aa"
+   },
+   "label": "A0",
+   "seed": 1,
+   "solver": "lora:claude_examples_n100_lr1e-04",
+   "training": {
+    "arm": "claude_examples",
+    "best_epoch": 5,
+    "extra_key": null,
+    "seed": 1,
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)"
+   },
+   "tune_record": "runs/haggling/llama31_8b/lora_claude_examples_n100_lr1e-04-tune-s1-20261127T233834336850Z.json",
+   "tune_record_sha256": "9beb302b569e9e3968aa476f0e945debc5b1c643cbb5e34196899cbe22b13d9c"
+  },
+  {
+   "adapter": {
+    "best_epoch": 5,
+    "dir": "demo_out/adapters_harness/llama31_8b_claude_examples_n100_lr1e-04_s2",
+    "dir_sha256": "c380dc35c1691386219fbd9f67b94e3e0500bdeb22762e8832c8ee012cbfaac9",
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)",
+    "weights_sha256": "e61025254c4303706a46bef13213c90830bc18d2097fcbe2cdaf63d164fc0091"
+   },
+   "label": "A0",
+   "seed": 2,
+   "solver": "lora:claude_examples_n100_lr1e-04",
+   "training": {
+    "arm": "claude_examples",
+    "best_epoch": 5,
+    "extra_key": null,
+    "seed": 2,
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)"
+   },
+   "tune_record": "runs/haggling/llama31_8b/lora_claude_examples_n100_lr1e-04-tune-s2-20261127T235623449965Z.json",
+   "tune_record_sha256": "adba3fe345abc1216fa44f34b86fd8bc627473cdc5401b9dac469cc1ec1d5733"
+  },
+  {
+   "adapter": {
+    "best_epoch": 4,
+    "dir": "demo_out/adapters_harness/llama31_8b_claude_examples_n150_N_lr1e-04_s0",
+    "dir_sha256": "5bfb3e31c158995378362bc8e2c19cbec0cac2febb499fe3f3fb4d6387a943be",
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)",
+    "weights_sha256": "ab0a1543e91e21d40d082d89ad8c6a4349955455cef2a7201ef0dc3072cfed48"
+   },
+   "label": "N",
+   "seed": 0,
+   "solver": "lora:claude_examples_n150_N_lr1e-04",
+   "training": {
+    "arm": "claude_examples",
+    "best_epoch": 4,
+    "extra_key": "N_s0",
+    "seed": 0,
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)"
+   },
+   "tune_record": "runs/haggling/llama31_8b/lora_claude_examples_n150_N_lr1e-04-tune-s0-20261129T085432694364Z.json",
+   "tune_record_sha256": "8b29f2fa5bc2ee3acbb58d25d5cbd1969c66dd87fb0aa065170926bfa5346e3c"
+  },
+  {
+   "adapter": {
+    "best_epoch": 3,
+    "dir": "demo_out/adapters_harness/llama31_8b_claude_examples_n150_N_lr1e-04_s1",
+    "dir_sha256": "92dc240089420bdc304cd03b1fdfe54ff7bfc1ec9f30ea8c28c8a851d3af71de",
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)",
+    "weights_sha256": "605264fb2edc28f24829bc19f7c770c7130938b0b2b004b79e0817a216ee4dcb"
+   },
+   "label": "N",
+   "seed": 1,
+   "solver": "lora:claude_examples_n150_N_lr1e-04",
+   "training": {
+    "arm": "claude_examples",
+    "best_epoch": 3,
+    "extra_key": "N_s1",
+    "seed": 1,
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)"
+   },
+   "tune_record": "runs/haggling/llama31_8b/lora_claude_examples_n150_N_lr1e-04-tune-s1-20261129T093808771896Z.json",
+   "tune_record_sha256": "cee5f80bc78f910e211f592d61d2fff56b5ba001a313d3d9a6b68b4c05333636"
+  },
+  {
+   "adapter": {
+    "best_epoch": 5,
+    "dir": "demo_out/adapters_harness/llama31_8b_claude_examples_n150_N_lr1e-04_s2",
+    "dir_sha256": "c2e42a4cb968b684613fac093a991c1f61fc19fd8e37a03ed1a2d68d03f28547",
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)",
+    "weights_sha256": "8fced560df397ae11588d1cd84b3eec52049dba8beb82710344dcc6eb18a611b"
+   },
+   "label": "N",
+   "seed": 2,
+   "solver": "lora:claude_examples_n150_N_lr1e-04",
+   "training": {
+    "arm": "claude_examples",
+    "best_epoch": 5,
+    "extra_key": "N_s2",
+    "seed": 2,
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)"
+   },
+   "tune_record": "runs/haggling/llama31_8b/lora_claude_examples_n150_N_lr1e-04-tune-s2-20261129T102200945230Z.json",
+   "tune_record_sha256": "3840275c0e75c54b6a6a52cb1761ca5de03f52ec52fbf59fdb898d0587b30eb2"
+  },
+  {
+   "adapter": {
+    "best_epoch": 4,
+    "dir": "demo_out/adapters_harness/llama31_8b_claude_examples_n150_N_lr1e-04_s3",
+    "dir_sha256": "11577152c521e3bc4de22a7e1579ce8282b8cb604f8b143ad7b9df47f91a8176",
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)",
+    "weights_sha256": "cc11845931bbe392a7802312c01c306294272227e73f410dbe7bf1f0fd7f5b43"
+   },
+   "label": "N",
+   "seed": 3,
+   "solver": "lora:claude_examples_n150_N_lr1e-04",
+   "training": {
+    "arm": "claude_examples",
+    "best_epoch": 4,
+    "extra_key": "N_s3",
+    "seed": 3,
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)"
+   },
+   "tune_record": "runs/haggling/llama31_8b/lora_claude_examples_n150_N_lr1e-04-tune-s3-20261129T110544085283Z.json",
+   "tune_record_sha256": "5b6ef136fdd1552f387dd3050ff480482a218eb083ba28f210dc7c83411d077f"
+  },
+  {
+   "adapter": {
+    "best_epoch": 2,
+    "dir": "demo_out/adapters_harness/llama31_8b_claude_examples_n150_N_lr1e-04_s4",
+    "dir_sha256": "fcac002dcbc7caefa622523b09a8198e7f8845d3ef3e73e658b6b49f7cc2557f",
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)",
+    "weights_sha256": "cbfd4bbfb3a66983f6369a3b60816b79485fd789d405d493aaaf13f7d159fad6"
+   },
+   "label": "N",
+   "seed": 4,
+   "solver": "lora:claude_examples_n150_N_lr1e-04",
+   "training": {
+    "arm": "claude_examples",
+    "best_epoch": 2,
+    "extra_key": "N_s4",
+    "seed": 4,
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)"
+   },
+   "tune_record": "runs/haggling/llama31_8b/lora_claude_examples_n150_N_lr1e-04-tune-s4-20261129T114924331732Z.json",
+   "tune_record_sha256": "22dbedde90e6f5c9cf6d01597c2fd9ae193e9c71268e88202671e4391779ced0"
+  },
+  {
+   "adapter": {
+    "best_epoch": 5,
+    "dir": "demo_out/adapters_harness/llama31_8b_claude_examples_n150_R_lr1e-04_s0",
+    "dir_sha256": "b8959c0d900e74a68c4c0a91b5c0aee848b582e0779fa3e8aac4df218f4046bc",
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)",
+    "weights_sha256": "4a16defa1f5c0ddbbf35dec6db953753b9be8bb42e2d6b15c4e844b7ae1f385e"
+   },
+   "label": "R",
+   "seed": 0,
+   "solver": "lora:claude_examples_n150_R_lr1e-04",
+   "training": {
+    "arm": "claude_examples",
+    "best_epoch": 5,
+    "extra_key": "R_s0",
+    "seed": 0,
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)"
+   },
+   "tune_record": "runs/haggling/llama31_8b/lora_claude_examples_n150_R_lr1e-04-tune-s0-20261129T091622067351Z.json",
+   "tune_record_sha256": "057f5cbd4deb569151e7de5e18ed1bc252e428a214626c83ba54cbb5dbabc311"
+  },
+  {
+   "adapter": {
+    "best_epoch": 4,
+    "dir": "demo_out/adapters_harness/llama31_8b_claude_examples_n150_R_lr1e-04_s1",
+    "dir_sha256": "8580066b1631d513c9ad1042efea97ba12754a4bd1b1116b2e7ac0955519141a",
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)",
+    "weights_sha256": "8fc53212542a7c2cfeacdb89ed324eed2127c79a03e0096307e8e88e09c4a2f9"
+   },
+   "label": "R",
+   "seed": 1,
+   "solver": "lora:claude_examples_n150_R_lr1e-04",
+   "training": {
+    "arm": "claude_examples",
+    "best_epoch": 4,
+    "extra_key": "R_s1",
+    "seed": 1,
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)"
+   },
+   "tune_record": "runs/haggling/llama31_8b/lora_claude_examples_n150_R_lr1e-04-tune-s1-20261129T100002238330Z.json",
+   "tune_record_sha256": "3f6bbe1f01bea2d156f02927320c490a0dc7ca721a684176d303b5089a4c26cc"
+  },
+  {
+   "adapter": {
+    "best_epoch": 5,
+    "dir": "demo_out/adapters_harness/llama31_8b_claude_examples_n150_R_lr1e-04_s2",
+    "dir_sha256": "754258f83f84b48f9bb7a775094c0b12e4d2cc380e0258e4570424c3f3f0cdc6",
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)",
+    "weights_sha256": "af3ed7c18cfb00b4e752a96eceaef29f111f5b3caf27e862258d8027e3705bef"
+   },
+   "label": "R",
+   "seed": 2,
+   "solver": "lora:claude_examples_n150_R_lr1e-04",
+   "training": {
+    "arm": "claude_examples",
+    "best_epoch": 5,
+    "extra_key": "R_s2",
+    "seed": 2,
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)"
+   },
+   "tune_record": "runs/haggling/llama31_8b/lora_claude_examples_n150_R_lr1e-04-tune-s2-20261129T104355299675Z.json",
+   "tune_record_sha256": "0b31297626ab889a49bf398c3f878710f9b4b112aa6d9c1889d8ad05d99663ea"
+  },
+  {
+   "adapter": {
+    "best_epoch": 4,
+    "dir": "demo_out/adapters_harness/llama31_8b_claude_examples_n150_R_lr1e-04_s3",
+    "dir_sha256": "616fa93a83b328081bd8f5ffbea71999f3060db0531845c934f9fff728121fdb",
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)",
+    "weights_sha256": "474ccac08431fa357ce488de038233d8b483de7d5d14a8330de6a7d7c24cd45e"
+   },
+   "label": "R",
+   "seed": 3,
+   "solver": "lora:claude_examples_n150_R_lr1e-04",
+   "training": {
+    "arm": "claude_examples",
+    "best_epoch": 4,
+    "extra_key": "R_s3",
+    "seed": 3,
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)"
+   },
+   "tune_record": "runs/haggling/llama31_8b/lora_claude_examples_n150_R_lr1e-04-tune-s3-20261129T112735003312Z.json",
+   "tune_record_sha256": "5e86495f1957603f5731440e93974e25defc6251fb3a1398331794c036456560"
+  },
+  {
+   "adapter": {
+    "best_epoch": 5,
+    "dir": "demo_out/adapters_harness/llama31_8b_claude_examples_n150_R_lr1e-04_s4",
+    "dir_sha256": "92d143120d375b7c57c8ee961d11a60c81d6204e91add89fc0700289f171df93",
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)",
+    "weights_sha256": "ec2ba35b69f94a942c81d24599237fb1a4802198b71787c3bac00d3cd7b59c04"
+   },
+   "label": "R",
+   "seed": 4,
+   "solver": "lora:claude_examples_n150_R_lr1e-04",
+   "training": {
+    "arm": "claude_examples",
+    "best_epoch": 5,
+    "extra_key": "R_s4",
+    "seed": 4,
+    "version": "selected on select_B (early stopping, epoch 0 a candidate)"
+   },
+   "tune_record": "runs/haggling/llama31_8b/lora_claude_examples_n150_R_lr1e-04-tune-s4-20261129T121114682673Z.json",
+   "tune_record_sha256": "608833ed95531e17837f360fb262339e78250b1e7c24545aa22af1547bc13fc8"
+  }
+ ],
+ "chosen_lr": "1e-04",
+ "code_commit_at_freeze": "ed629002525ec09025ff0e1f6503a3a7a4db67a6",
+ "environment": {
+  "gpu_model": "A40",
+  "packages": {
+   "peft": "0.12.0",
+   "torch": "2.4.1+cu121",
+   "transformers": "4.44.2"
+  }
+ },
+ "excluded": [],
+ "file_sha256": {
+  "NOCOST_PLAN.md": "d947772e0dccdb0ce98b73c7314108d227fe35636f82670bd1475d35d6988d58",
+  "NOCOST_PREDICTIONS.md": "42c2caf55454e6df59b957a110f9f571545abcba8987976692c2debba4c99d53",
+  "demo/gen/nocost_draws_llama31_8b.json": "0185c61e21fd98119f9ed06afd537a61a8a38ff85c9a5242c43e79f4072845bc",
+  "demo/gen/nocost_labels_llama31_8b.json": "d60a636ca9e75e7f30c3db73627dd7f0783e73bcc51a37c1399a943c7de835bc",
+  "demo/gen/test3_cases.jsonl": "792559999a6af68e62e4b27d49373208da98d445695b9420354b9e946028237e",
+  "demo/gen/test3_cells.json": "80cd7341dc35773b473596c9574a632539f6ae69dc716f9d663145f37661b33a",
+  "demo/gen/test3_fingerprints.json": "11849b5ac700b4e908f6c97b85590cf787d9440aa544fe3d1f4cdd31aa3a8e54",
+  "demo_out/llama_report.json": "b7dc1607333a1a07b95ded9dd83e2e2eed63a159e9027c18427c46a11929ab68",
+  "harness/evaluate.py": "6253a5e350ff17b9c92758f8344bfc2b761515fb2457a786a8aa0408dc6d44ec",
+  "harness/models/llama31_8b.yaml": "c833ae0b5a0d9727be87b8d0e73668f1bcdf00551cecbce75e7dc2a2296cd2da",
+  "harness/modelspec.py": "984c5fd87989b8047a0c6f328259ab3c7917836241efe179e0728ed64c7910df",
+  "harness/protected/payoffs/haggling.py": "a0423b3a0a2908c6494e8e2e1f2c55e35c6c17eb934122f06cf7455bc95a13e2",
+  "harness/protected/scorer.py": "3b6141e7cd16ed0c4cab1c058653427f673ecdfbc9fb9436716e4ebb16084265",
+  "harness/records.py": "1a5d5f03bef6e4fd88642e43d9f5a933d120f2d3e425a64c393706f5c0bf74a6",
+  "harness/solver.py": "a215e763a3331d10d7b40e4dad86bc4c549651a9f161c8871993a8cb0549eacc",
+  "harness/solvers/cpu.py": "18b20c21954f6ed94d901565c631544cb8db92aecdbc58dcaef6ab03306b05c9",
+  "harness/solvers/hf.py": "3c728530a1d4c6ae0d536483ffceeaf75a953bfc1a2ad96cbffe6230221ed36d",
+  "harness/task.py": "83f681161d65b082c1bec72644c8b227ad8bd971ff79f336bbe05a4586f1132d",
+  "harness/tasks/haggling.py": "8ef86657374c613ab20b01a5e2ec47532927ad6e46893c29978712b6e1144c54",
+  "harness/tasks/haggling3.py": "31de772769677a712278c1486194d3c96bb7559ed403297500ad0b850a66e041",
+  "harness/train_lora.py": "2ec78c6739b967fe67d93dbd7c77a792473a104f7b4dec14bf65e597ba90656a",
+  "harness/train_lora_nocost.py": "71b076a31655eff3cb3f4927032194753a97ba4327cae241f67ef74156d6427b",
+  "scripts/nocost_look.py": "a1add529390a991f4d661496918a7b2aedd471d466072699369aef45e71d758a",
+  "scripts/test2_look.py": "82e5a7a830cdc8212c513616ae4510b59fb2eb389a82fc3659130df4670bfc4e",
+  "tests/test_nocost.py": "33760dc36342c09420163dd5681523a2dc45e38cb3a7ec3658ec41cc73d7f29a",
+  "tools/lock_protected.py": "a6b867be22c6131a873fb44bc1410580659825c0b0d1772293edd6d39f5bbf3e",
+  "tools/nocost_report.py": "4e14ee1e21fdc6a36fc3fa3889ef7b48308b607dccef253be8e324708172bc6d",
+  "tools/test3_report.py": "459aa31ccde1b052248adea3a0a00ac0d4dac7a1672c7b0e009db2db257d1101",
+  "tools/test3m_report.py": "7844831556a2fd7e9e6ae2ef00461dd01e633a6afbb060a47e25e020f154b0a6"
+ },
+ "look_failure_policy": "an arm whose test3 scoring fails is resumed at most twice; then it counts as crashed (rule 12): it has no record, and the report needs at least 4 N and 4 R seeds",
+ "model": "llama31_8b",
+ "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+ "plan": "NOCOST_PLAN.md",
+ "preflight": {
+  "max_abs_prob_diff": 0.001,
+  "policy": "all preflights run in one pass before any test3 case is scored; any failure stops the look before scoring",
+  "split": "tune"
+ },
+ "readout": "forced-choice letter (the config's assistant prefix), five cyclic orders, the two stored name variants",
+ "references": [
+  "oracle",
+  "uniform",
+  "baseline:cheapest",
+  "baseline:stated_cost_rule"
+ ],
+ "splits": [
+  "test3"
+ ]
+}
