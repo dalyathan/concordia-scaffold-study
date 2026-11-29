@@ -14,10 +14,10 @@ git config --global user.name "claude-pod"; git config --global user.email "nore
 [ -d concordia-scaffold-study ] || git clone -q -b gemma27b https://github.com/dalyathan/concordia-scaffold-study
 cd concordia-scaffold-study
 [ -d concordia ] || { git clone -q https://github.com/google-deepmind/concordia && git -C concordia checkout -q 3643ac0466f748b8055b61feb0b7908411f73d84; }
-PYB=$(command -v python3.11 || command -v python3)
-[ -x .venv/bin/python ] || "$PYB" -m venv .venv
-.venv/bin/python -m pip install -q --upgrade pip
-.venv/bin/python -m pip install -q -r requirements.gpu.lock
+# Python 3.11 as on the A40 pod (records: python 3.11.18, torch 2.4.1+cu121)
+command -v uv >/dev/null || python3 -m pip install -q --break-system-packages uv || pip install -q uv
+[ -x .venv/bin/python ] || uv venv -q --python 3.11 .venv
+uv pip install -q --python .venv/bin/python -r requirements.gpu.lock
 .venv/bin/python -c "import torch, transformers, peft; print('torch', torch.__version__, 'cuda', torch.cuda.is_available(), torch.cuda.get_device_name(0)); print('transformers', transformers.__version__, 'peft', peft.__version__)"
 mkdir -p logs
 nohup setsid bash scripts/pod_gemma27b.sh > logs/gemma27b_pod.out 2>&1 < /dev/null &
