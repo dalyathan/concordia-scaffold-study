@@ -3,8 +3,8 @@
  "prefix": "llama/",
  "branch": "llama",
  "model": "llama31_8b",
- "n_files": 42,
- "total_bytes": 191395750,
+ "n_files": 45,
+ "total_bytes": 205066875,
  "files": [
   {
    "repo_path": "llama/demo_out/adapters_harness/llama31_8b_cheapest_label_n100_lr1e-04_s0/README.md",
@@ -221,6 +221,24 @@
    "local_path": "demo_out/adapters_harness/llama31_8b_claude_examples_n150_R_lr1e-04_s0_last/adapter_model.safetensors",
    "bytes": 13665336,
    "sha256": "4a16defa1f5c0ddbbf35dec6db953753b9be8bb42e2d6b15c4e844b7ae1f385e"
+  },
+  {
+   "repo_path": "llama/demo_out/adapters_harness/llama31_8b_claude_examples_n150_R_lr1e-04_s1/README.md",
+   "local_path": "demo_out/adapters_harness/llama31_8b_claude_examples_n150_R_lr1e-04_s1/README.md",
+   "bytes": 5106,
+   "sha256": "d46f41e1d3075ec31ccf530e519503ccb11708e4407d5abd77ed527df4d40740"
+  },
+  {
+   "repo_path": "llama/demo_out/adapters_harness/llama31_8b_claude_examples_n150_R_lr1e-04_s1/adapter_config.json",
+   "local_path": "demo_out/adapters_harness/llama31_8b_claude_examples_n150_R_lr1e-04_s1/adapter_config.json",
+   "bytes": 683,
+   "sha256": "2571e07487a4431f4719b518aa0d7cc8e26a39f02ae9397a4222a861d68240b9"
+  },
+  {
+   "repo_path": "llama/demo_out/adapters_harness/llama31_8b_claude_examples_n150_R_lr1e-04_s1/adapter_model.safetensors",
+   "local_path": "demo_out/adapters_harness/llama31_8b_claude_examples_n150_R_lr1e-04_s1/adapter_model.safetensors",
+   "bytes": 13665336,
+   "sha256": "77f8513ea6ca3ef12ae379b0f09a3fc9be666fed652eeeafb1804cea625cedd3"
   },
   {
    "repo_path": "llama/demo_out/adapters_harness/llama31_8b_claude_examples_n25_lr1e-04_s0/README.md",
