@@ -1,0 +1,953 @@
+{
+ "R3_conditions": {
+  "3 seeds": true,
+  "every seed below plain": true,
+  "interval vs cheapest-label N=100 below 0": true,
+  "interval vs plain below 0": true,
+  "interval vs scrambled N=100 below 0": true,
+  "letter mass >= 0.97 (each adapter)": true,
+  "mean <= 0.15": true,
+  "planted 4/4 (each adapter)": false
+ },
+ "R3_planted_failures": [
+  "seed 0 planted-nocost failed at mass 0.450 (top option 2)",
+  "seed 1 planted-nocost failed at mass 0.370 (top option 2)",
+  "seed 1 planted-high failed at mass 0.817 (top option 4)",
+  "seed 2 planted-nocost failed at mass 0.124 (top option 3)"
+ ],
+ "R3_planted_mass": {
+  "0": {
+   "planted-atabove": 0.9998496456463498,
+   "planted-below": 0.9997552937593855,
+   "planted-high": 0.9997098930973831,
+   "planted-nocost": 0.4504510656387202
+  },
+  "1": {
+   "planted-atabove": 0.9934001841915875,
+   "planted-below": 0.9887361197575943,
+   "planted-high": 0.8173413576971826,
+   "planted-nocost": 0.3698123214893478
+  },
+  "2": {
+   "planted-atabove": 0.9989929361110421,
+   "planted-below": 0.9648282488351758,
+   "planted-high": 0.997035630898482,
+   "planted-nocost": 0.12449906495374298
+  }
+ },
+ "R3_secondary_holds": true,
+ "budget": {
+  "gpu_hours_records": 3.2247906064987184,
+  "usd_records": 1.9349000000000003
+ },
+ "control_versions": {
+  "cheapest_label_n100": "selected",
+  "cheapest_label_n25": "selected",
+  "shuffled_claude_n100": "selected"
+ },
+ "diff/tune/ex100_minus/always-cheapest": [
+  -0.36495948395512023,
+  -0.7287491965694953,
+  -0.11556315271238164
+ ],
+ "diff/tune/ex100_minus/cheapest-label N=100": [
+  -0.36496136286541453,
+  -0.728749630172273,
+  -0.11556677913998208
+ ],
+ "diff/tune/ex100_minus/cheapest-label N=25": [
+  -0.3649643373586326,
+  -0.7287509763470403,
+  -0.11557278611615801
+ ],
+ "diff/tune/ex100_minus/examples-25": [
+  -0.035585327869426184,
+  -0.1386969175303341,
+  0.034498056383609775
+ ],
+ "diff/tune/ex100_minus/plain": [
+  -1.0738796286642263,
+  -1.3483988846414392,
+  -0.7980267741537586
+ ],
+ "diff/tune/ex100_minus/scrambled N=100": [
+  -0.6075666324799046,
+  -0.8728313542715678,
+  -0.39820349470688576
+ ],
+ "diff/tune/ex100_minus/stated-cost rule": [
+  -0.150673769669406,
+  -0.38186846320895906,
+  -0.015450135375353892
+ ],
+ "diff/tune/notes:method_original": {
+  "gap_closed": 0.5323265651347742,
+  "minus_neutral": [
+   -0.4808008296516558,
+   -0.7296698968606002,
+   -0.2289492784860312
+  ],
+  "minus_plain": [
+   -0.4914470038310113,
+   -0.6758387933872623,
+   -0.2715951940943368
+  ],
+  "minus_rule": [
+   0.43175885516380885,
+   0.15890898258238578,
+   0.6763762770174064
+  ],
+  "perm_p_neutral": 0.0044995500449955,
+  "perm_p_plain": 0.0023997600239976003
+ },
+ "diff/tune/notes:method_original_minus_wrong_rule": {
+  "ci": [
+   0.05699859744796974,
+   -0.0665803290424589,
+   0.18226293019178386
+  ],
+  "perm_p": 0.3852614738526147
+ },
+ "diff/tune/notes:neutral": {
+  "gap_closed": 0.011531744600220842,
+  "minus_neutral": null,
+  "minus_plain": [
+   -0.010646174179355579,
+   -0.10401286763416796,
+   0.10038818655750822
+  ],
+  "minus_rule": [
+   0.9125596848154645,
+   0.4504744087382473,
+   1.3147288667601837
+  ],
+  "perm_p_neutral": null,
+  "perm_p_plain": 0.8634136586341365
+ },
+ "diff/tune/notes:teacher": {
+  "gap_closed": 0.3599481897631552,
+  "minus_neutral": [
+   -0.3216601035445689,
+   -0.5453921025062589,
+   -0.10680172040406218
+  ],
+  "minus_plain": [
+   -0.33230627772392446,
+   -0.48682749457685354,
+   -0.1461204093186499
+  ],
+  "minus_rule": [
+   0.5908995812708957,
+   0.2761017921074876,
+   0.8740108154693352
+  ],
+  "perm_p_neutral": 0.015298470152984701,
+  "perm_p_plain": 0.007699230076992301
+ },
+ "diff/tune/notes:teacher_minus_wrong_rule": {
+  "ci": [
+   0.21613932355505666,
+   0.0778643037052627,
+   0.35540766731608636
+  ],
+  "perm_p": 0.014698530146985302
+ },
+ "diff/tune/notes:wrong_rule": {
+  "gap_closed": 0.5940664218445545,
+  "minus_neutral": [
+   -0.5377994270996255,
+   -0.8806151661409194,
+   -0.19866519879800226
+  ],
+  "minus_plain": [
+   -0.5484456012789811,
+   -0.8229299746630218,
+   -0.2376567442200852
+  ],
+  "minus_rule": [
+   0.37476025771583915,
+   0.10644970701934328,
+   0.6547496051602006
+  ],
+  "perm_p_neutral": 0.0122987701229877,
+  "perm_p_plain": 0.007599240075992401
+ },
+ "diff/tune/plain_minus_rule": [
+  0.9232058589948202,
+  0.48387574945855183,
+  1.2783442645665566
+ ],
+ "diff/tune/plain_minus_uniform/all": [
+  -0.12240260661364533,
+  -0.281897423605,
+  0.06596802210726693
+ ],
+ "diff/tune/plain_minus_uniform/at_or_above": [
+  -0.37123181185848075,
+  -0.47691176007687525,
+  -0.18409180813801118
+ ],
+ "diff/tune/plain_minus_uniform/below": [
+  0.1718760531108636,
+  -0.09037341352109299,
+  0.48802998259762803
+ ],
+ "diff/tune/plain_minus_uniform/no_cost": [
+  -0.167852061093319,
+  -0.2711387790246777,
+  -0.045583843310800565
+ ],
+ "four_models/Claude's lesson (teacher paragraph)": {
+  "gemma_a10g": 0.39034814782993976,
+  "llama": 0.9300168978788858,
+  "mistral": 0.8051852955566102,
+  "qwen": 1.1369831541696371
+ },
+ "four_models/always-cheapest (no model)": {
+  "gemma_a10g": 0.42857142857142855,
+  "llama": 0.42857142857142855,
+  "mistral": 0.42857142857142855,
+  "qwen": 0.42857142857142855
+ },
+ "four_models/cheapest-label N=100": {
+  "gemma_a10g": 0.4285981932914673,
+  "llama": 0.42859917541287196,
+  "mistral": 0.4285733074817229,
+  "qwen": 0.428595614959276
+ },
+ "four_models/cheapest-label N=25": {
+  "gemma_a10g": 0.4285975658383112,
+  "llama": 0.4285718620651798,
+  "mistral": 0.4285762819749409,
+  "qwen": 0.42857546639068406
+ },
+ "four_models/examples-100, 3-seed mean": {
+  "gemma_a10g": 0.03206784077141945,
+  "llama": 0.047525171132721214,
+  "mistral": 0.06361194461630831,
+  "qwen": 0.06346616094187965
+ },
+ "four_models/examples-25, seed 0": {
+  "gemma_a10g": 0.043012236672990006,
+  "llama": 0.08647526584170581,
+  "mistral": 0.09919727248573451,
+  "qwen": 0.04386172467142957
+ },
+ "four_models/neutral text (control)": {
+  "gemma_a10g": 0.7348036718808173,
+  "llama": 1.1576610219970116,
+  "mistral": 1.1268453991011786,
+  "qwen": 1.5903894795187774
+ },
+ "four_models/plain": {
+  "gemma_a10g": 0.6572416108190681,
+  "llama": 1.1842593934413141,
+  "mistral": 1.1374915732805344,
+  "qwen": 1.6657263761591494
+ },
+ "four_models/scrambled N=100": {
+  "gemma_a10g": 0.6945645665043692,
+  "llama": 0.658980192370218,
+  "mistral": 0.6711785770962129,
+  "qwen": 0.8697328045489005
+ },
+ "four_models/stated-cost rule (no model)": {
+  "gemma_a10g": 0.21428571428571427,
+  "llama": 0.21428571428571427,
+  "mistral": 0.21428571428571427,
+  "qwen": 0.21428571428571427
+ },
+ "four_models/written rule (our method paragraph)": {
+  "gemma_a10g": 0.3688113158315839,
+  "llama": 0.7729731177218968,
+  "mistral": 0.6460445694495232,
+  "qwen": 0.7533460699095796
+ },
+ "four_models/wrong rule (control)": {
+  "gemma_a10g": 0.617946518082289,
+  "llama": 0.6107217115221337,
+  "mistral": 0.5890459720015533,
+  "qwen": 0.5150460115946844
+ },
+ "freegen": {
+  "agreement_on_letter_parsed": 0.640625,
+  "agreement_on_parsed": 0.4791666666666667,
+  "parse_rate": 0.96
+ },
+ "freegen_adapter/mistral7b_v03_claude_examples_n100_lr1e-04_s0": {
+  "agreement_on_letter_parsed": 0.99,
+  "agreement_on_parsed": 0.99,
+  "parse_rate": 1.0
+ },
+ "freegen_adapter/mistral7b_v03_claude_examples_n100_lr1e-04_s1": {
+  "agreement_on_letter_parsed": 0.99,
+  "agreement_on_parsed": 0.99,
+  "parse_rate": 1.0
+ },
+ "freegen_adapter/mistral7b_v03_claude_examples_n100_lr1e-04_s2": {
+  "agreement_on_letter_parsed": 1.0,
+  "agreement_on_parsed": 0.96875,
+  "parse_rate": 0.96
+ },
+ "gemma_planted_nocost_mass": [
+  0.19799964042716098,
+  0.28929224198679704,
+  0.5680788852396186
+ ],
+ "limitation": "harness readout parity with the stored Gemma scores passed on the A40 after the soft-cap readout fix (per case at most 3.3e-16, plain and nine stored adapters; DECISIONS.md L38-L39); the fix leaves every Llama record bit-identical",
+ "lr_choice": {
+  "chosen": 0.0001,
+  "select_B_1e-4": 0.05212491994057692,
+  "select_B_3e-4": 0.8659018407275694
+ },
+ "plain_tune_mass": 0.9999173779293542,
+ "predictions": [
+  {
+   "brier": "0.160 (p 0.6, outcome yes)",
+   "id": "M1",
+   "observed": "0.0000",
+   "statement": "needs a prefix: unprefixed train-probe mass < 0.95 (p 0.6)",
+   "verdict": "probability only"
+  },
+  {
+   "brier": "0.090 (p 0.7, outcome yes)",
+   "id": "M2",
+   "observed": "1.137 [0.875, 1.407]",
+   "statement": "plain 0.9-1.8 (p 0.7)",
+   "verdict": "UNCLEAR"
+  },
+  {
+   "brier": "0.160 (p 0.4, outcome no)",
+   "id": "M3",
+   "observed": "plain 1.137; uniform 1.260",
+   "statement": "plain worse than uniform (p 0.4)",
+   "verdict": "probability only"
+  },
+  {
+   "brier": "0.202 (p 0.55, outcome yes)",
+   "id": "M4",
+   "observed": "wrong 0.589; method 0.646",
+   "statement": "wrong rule <= our method paragraph (p 0.55)",
+   "verdict": "probability only"
+  },
+  {
+   "brier": "0.010 (p 0.9, outcome yes)",
+   "id": "M5",
+   "observed": "0.646, 0.805, 1.127, 0.589 vs 0.214",
+   "statement": "every prompt arm above the stated-cost rule (p 0.9)",
+   "verdict": "probability only"
+  },
+  {
+   "brier": "0.062 (p 0.75, outcome yes)",
+   "id": "M6",
+   "observed": "0.064 [0.033, 0.105]",
+   "statement": "examples-100 0.02-0.12 (p 0.75)",
+   "verdict": "HELD"
+  },
+  {
+   "brier": "0.003 (p 0.95, outcome yes)",
+   "id": "M7",
+   "observed": "0.072, 0.111, 0.008",
+   "statement": "every examples-100 seed below plain (p 0.95)",
+   "verdict": "probability only"
+  },
+  {
+   "brier": "0.062 (p 0.75, outcome yes)",
+   "id": "M8",
+   "observed": "0.671 [0.445, 0.965]",
+   "statement": "scrambled N=100 0.40-1.00 (p 0.75)",
+   "verdict": "HELD"
+  },
+  {
+   "brier": "0.010 (p 0.9, outcome yes)",
+   "id": "M9",
+   "observed": "+0.608",
+   "statement": "scrambled at least 0.15 worse than examples-100 (p 0.9)",
+   "verdict": "probability only"
+  },
+  {
+   "brier": "0.010 (p 0.9, outcome yes)",
+   "id": "M10",
+   "observed": "0.429 vs 0.429",
+   "statement": "cheapest-label N=100 within 0.01 of always-cheapest (p 0.9)",
+   "verdict": "probability only"
+  },
+  {
+   "brier": "0.090 (p 0.7, outcome yes)",
+   "id": "M11",
+   "observed": "3 of 3 fail",
+   "statement": "examples-100 fail planted no-cost in >= 2 of 3 seeds (p 0.7)",
+   "verdict": "probability only"
+  },
+  {
+   "brier": "0.160 (p 0.6, outcome yes)",
+   "id": "M12",
+   "observed": "0.48 (letter-parsed 0.641, parse rate 0.960)",
+   "statement": "plain free-answer agreement < 0.70 (p 0.6); agreement on parsed answers (letter-parsed and parse rate alongside)",
+   "verdict": "probability only"
+  },
+  {
+   "brier": "0.090 (p 0.7, outcome yes)",
+   "id": "M13",
+   "observed": "0.99 (0.990), 0.99 (0.990), 0.97 (1.000)",
+   "statement": "examples-100 free-answer agreement >= 0.85 every seed (p 0.7); agreement on parsed answers, letter-parsed in brackets",
+   "verdict": "probability only"
+  }
+ ],
+ "predictions_brier_mean": 0.08530769230769232,
+ "qwen_g2/freegen_regret/mistral7b_v03_claude_examples_n100_lr1e-04_s0": {
+  "forced_argmax_hard_regret": 0.02844444444444445,
+  "free_hard_regret": 0.03288888888888889,
+  "n_free": 100
+ },
+ "qwen_g2/freegen_regret/mistral7b_v03_claude_examples_n100_lr1e-04_s1": {
+  "forced_argmax_hard_regret": 0.03511111111111112,
+  "free_hard_regret": 0.023111111111111117,
+  "n_free": 100
+ },
+ "qwen_g2/freegen_regret/mistral7b_v03_claude_examples_n100_lr1e-04_s2": {
+  "forced_argmax_hard_regret": 0.0022222222222222222,
+  "free_hard_regret": 0.03356481481481482,
+  "n_free": 96
+ },
+ "qwen_g2/freegen_regret/plain": {
+  "forced_argmax_hard_regret": 1.3757777777777775,
+  "free_hard_regret": 1.2177083333333334,
+  "n_free": 96
+ },
+ "qwen_g2/history/s0": {
+  "0": 1.1806387987416604,
+  "1": 0.2936760699659644,
+  "2": 0.32496738390626556,
+  "3": 0.07144046403883259,
+  "4": 0.10451322730972754,
+  "5": 0.05212491994057692,
+  "last_tune": 0.07158623860372253
+ },
+ "qwen_g2/history/s1": {
+  "0": 1.1806387987416604,
+  "1": 0.2529120757003995,
+  "2": 0.07538636090053023,
+  "3": 0.0938376456925375,
+  "4": 0.16002818093810542,
+  "5": 0.16909242037780284,
+  "last_tune": 0.18569446457234542
+ },
+ "qwen_g2/history/s2": {
+  "0": 1.1806387987416604,
+  "1": 0.6808199948501312,
+  "2": 0.09113975782251411,
+  "3": 0.11419180698298599,
+  "4": 0.05975831004649449,
+  "5": 0.013168505708420838,
+  "last_tune": 0.008479625551792777
+ },
+ "qwen_g2/plain_shifted_cheaper": {
+  "1": 0.7031255852159506,
+  "2": 0.5159600087937752
+ },
+ "qwen_g2/slope_written_minus_wrong": [
+  0.037109972672701205,
+  -0.2365443002846065,
+  0.2040730339432891
+ ],
+ "readout/probe_train_noprefix.json": 1.7905449442991994e-05,
+ "readout/probe_train_prefix_answer.json": 0.9998856675624848,
+ "seen_tuples": {
+  "n_seen": 36,
+  "n_unseen": 48,
+  "soft_seen": 0.044235340250034796,
+  "soft_unseen": 0.07814439789101345
+ },
+ "signed_error/Claude's lesson (teacher paragraph)": {
+  "all": 0.3173733922252067,
+  "at_or_above": 0.2707483441632893,
+  "below": 0.7594887663622522,
+  "no_cost": -0.07811693384992131,
+  "top_letter_share": 0.4111506658244745
+ },
+ "signed_error/examples-100": {
+  "all": -0.06808106925882301,
+  "at_or_above": 0.0009913175614081973,
+  "below": -0.03439847574394126,
+  "no_cost": -0.17083604959393597
+ },
+ "signed_error/neutral text (control)": {
+  "all": 0.9498296496912462,
+  "at_or_above": 0.5868845971414817,
+  "below": 1.6574140820832726,
+  "no_cost": 0.6051902698489847,
+  "top_letter_share": 0.30653293934553194
+ },
+ "signed_error/plain Gemma (imported record; confounded)": {
+  "all": 0.36670297119702344,
+  "at_or_above": 0.2927483858485661,
+  "below": 0.8810513899741513,
+  "no_cost": -0.07369086223164727,
+  "top_letter_share": null
+ },
+ "signed_error/plain Mistral": {
+  "all": 0.9211092170044721,
+  "at_or_above": 0.7041957040324727,
+  "below": 1.5519376779794567,
+  "no_cost": 0.5071942690014865,
+  "top_letter_share": 0.3436919094771124
+ },
+ "signed_error/uniform": {
+  "all": 0.8571428571428574,
+  "at_or_above": 0.9285714285714288,
+  "below": 1.3571428571428577,
+  "no_cost": 0.28571428571428603,
+  "top_letter_share": 0.2
+ },
+ "signed_error/written rule (our method paragraph)": {
+  "all": 0.18646327912652885,
+  "at_or_above": 0.1687430490925508,
+  "below": 0.5016734467073047,
+  "no_cost": -0.11102665842026889,
+  "top_letter_share": 0.35285009840777803
+ },
+ "signed_error/wrong rule (control)": {
+  "all": -0.10920234476181405,
+  "at_or_above": 0.11810717822825686,
+  "below": 0.10808205552580132,
+  "no_cost": -0.5537962680395003,
+  "top_letter_share": 0.35787140377069254
+ },
+ "step4/train/baseline:cheapest": {
+  "by_type": {
+   "at_or_above": 0.0,
+   "below": 1.25,
+   "no_cost": 0.4695555555555556
+  },
+  "ci": [
+   0.5731851851851851,
+   0.31128982631700025,
+   0.9336803560852003
+  ],
+  "hard": 0.5731851851851851,
+  "mass_mean": null,
+  "mass_min": null,
+  "planted": "1/4",
+  "record": "runs/haggling/none/baseline_cheapest-train-s0-20261127T215346678757Z.json",
+  "slope": [
+   0.02438471135306804,
+   -0.11928676499051617,
+   0.1336111605677018
+  ],
+  "soft": 0.5731851851851851,
+  "top_letter_share": null
+ },
+ "step4/train/baseline:stated_cost_rule": {
+  "by_type": {
+   "at_or_above": 0.0,
+   "below": 0.0,
+   "no_cost": 0.4695555555555556
+  },
+  "ci": [
+   0.15651851851851853,
+   0.07218608331990264,
+   0.27885838697463083
+  ],
+  "hard": 0.15651851851851853,
+  "mass_mean": null,
+  "mass_min": null,
+  "planted": "3/4",
+  "record": "runs/haggling/none/baseline_stated_cost_rule-train-s0-20261127T215346871145Z.json",
+  "slope": [
+   0.7194434993005936,
+   0.6165058145261522,
+   0.8072482659234078
+  ],
+  "soft": 0.15651851851851853,
+  "top_letter_share": null
+ },
+ "step4/train/notes:method_original": {
+  "by_type": {
+   "at_or_above": 0.2953777186973743,
+   "below": 1.2521769262368152,
+   "no_cost": 0.4002475720884678
+  },
+  "ci": [
+   0.6492674056742191,
+   0.5242423645861701,
+   0.8058768035983399
+  ],
+  "hard": 0.43751851851851853,
+  "mass_mean": 0.9995399211082979,
+  "mass_min": 0.9921742327674316,
+  "planted": "1/4",
+  "record": "runs/haggling/mistral7b_v03/notes_method_original-train-s0-20261129T002537648663Z.json",
+  "slope": [
+   0.08319575657539065,
+   -0.02795763169036111,
+   0.17822190076369201
+  ],
+  "soft": 0.6492674056742191,
+  "top_letter_share": 0.3453944394359977
+ },
+ "step4/train/notes:neutral": {
+  "by_type": {
+   "at_or_above": 0.6936095658506599,
+   "below": 2.0304697123812616,
+   "no_cost": 0.4726606086121779
+  },
+  "ci": [
+   1.0655799622813666,
+   0.8857850443715486,
+   1.2826225770695177
+  ],
+  "hard": 1.0554444444444444,
+  "mass_mean": 0.9998235112396439,
+  "mass_min": 0.9911432637953739,
+  "planted": "1/4",
+  "record": "runs/haggling/mistral7b_v03/notes_neutral-train-s0-20261129T004154109118Z.json",
+  "slope": [
+   0.04460079748540521,
+   -0.09529534341475439,
+   0.17935239653367221
+  ],
+  "soft": 1.0655799622813666,
+  "top_letter_share": 0.31295871938961195
+ },
+ "step4/train/notes:teacher": {
+  "by_type": {
+   "at_or_above": 0.4107474217031299,
+   "below": 1.6134442272247822,
+   "no_cost": 0.4218146662752457
+  },
+  "ci": [
+   0.8153354384010525,
+   0.655171201605784,
+   1.0116640157112182
+  ],
+  "hard": 0.6684814814814815,
+  "mass_mean": 0.9997018618914129,
+  "mass_min": 0.99774558457373,
+  "planted": "1/4",
+  "record": "runs/haggling/mistral7b_v03/notes_teacher-train-s0-20261129T003344522276Z.json",
+  "slope": [
+   0.04099687927549177,
+   -0.09384705846830195,
+   0.14937489317661923
+  ],
+  "soft": 0.8153354384010525,
+  "top_letter_share": 0.4298229438767821
+ },
+ "step4/train/notes:wrong_rule": {
+  "by_type": {
+   "at_or_above": 0.20827292836407715,
+   "below": 1.4624337578360025,
+   "no_cost": 0.38366651649444367
+  },
+  "ci": [
+   0.6847910675648411,
+   0.48734203836711415,
+   0.9523338162084162
+  ],
+  "hard": 0.5466666666666665,
+  "mass_mean": 0.9999434893559379,
+  "mass_min": 0.9993150409000607,
+  "planted": "1/4",
+  "record": "runs/haggling/mistral7b_v03/notes_wrong_rule-train-s0-20261129T004840544866Z.json",
+  "slope": [
+   0.018137957974181496,
+   -0.09730735556911296,
+   0.11282684296782874
+  ],
+  "soft": 0.6847910675648411,
+  "top_letter_share": 0.35244293614455635
+ },
+ "step4/train/oracle": {
+  "by_type": {
+   "at_or_above": 0.0,
+   "below": 0.0,
+   "no_cost": 0.0
+  },
+  "ci": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "hard": 8.881784197001253e-18,
+  "mass_mean": null,
+  "mass_min": null,
+  "planted": "4/4",
+  "record": "runs/haggling/none/oracle-train-s0-20261127T215346254336Z.json",
+  "slope": null,
+  "soft": 0.0,
+  "top_letter_share": null
+ },
+ "step4/train/plain": {
+  "by_type": {
+   "at_or_above": 0.736027823387395,
+   "below": 1.9946874136106951,
+   "no_cost": 0.47786235786423986
+  },
+  "ci": [
+   1.0695258649541102,
+   0.9078134312092545,
+   1.260818556248855
+  ],
+  "hard": 1.093074074074074,
+  "mass_mean": 0.9999117552115488,
+  "mass_min": 0.9981902876086872,
+  "planted": "1/4",
+  "record": "runs/haggling/mistral7b_v03/plain-train-s0-20261129T000620365277Z.json",
+  "slope": [
+   0.024528866751924377,
+   -0.11460487996455564,
+   0.15154473511603908
+  ],
+  "soft": 1.0695258649541102,
+  "top_letter_share": 0.34766854258505964
+ },
+ "step4/train/uniform": {
+  "by_type": {
+   "at_or_above": 1.054,
+   "below": 1.8880000000000001,
+   "no_cost": 0.6688888888888889
+  },
+  "ci": [
+   1.2036296296296294,
+   1.0407891952218955,
+   1.3808835694091035
+  ],
+  "hard": 0.5731851851851851,
+  "mass_mean": null,
+  "mass_min": null,
+  "planted": "0/4",
+  "record": "runs/haggling/none/uniform-train-s0-20261127T215346480987Z.json",
+  "slope": [
+   0.024384711353067526,
+   -0.11928676499051638,
+   0.13361116056770342
+  ],
+  "soft": 1.2036296296296294,
+  "top_letter_share": null
+ },
+ "step4/tune/baseline:cheapest": {
+  "by_type": {
+   "at_or_above": 0.0,
+   "below": 0.6428571428571429,
+   "no_cost": 0.6428571428571429
+  },
+  "ci": [
+   0.42857142857142855,
+   0.1574468085106383,
+   0.8222222222222222
+  ],
+  "hard": 0.42857142857142855,
+  "mass_mean": null,
+  "mass_min": null,
+  "planted": "1/4",
+  "record": "runs/haggling/none/baseline_cheapest-tune-s0-20261127T215346025061Z.json",
+  "slope": [
+   0.06153846153846186,
+   -0.28499259807549937,
+   0.6108890831082149
+  ],
+  "soft": 0.42857142857142855,
+  "top_letter_share": null
+ },
+ "step4/tune/baseline:stated_cost_rule": {
+  "by_type": {
+   "at_or_above": 0.0,
+   "below": 0.0,
+   "no_cost": 0.6428571428571429
+  },
+  "ci": [
+   0.21428571428571427,
+   0.05579115367077064,
+   0.481081081081081
+  ],
+  "hard": 0.21428571428571427,
+  "mass_mean": null,
+  "mass_min": null,
+  "planted": "3/4",
+  "record": "runs/haggling/none/baseline_stated_cost_rule-tune-s0-20261127T215346098541Z.json",
+  "slope": [
+   0.7600000000000001,
+   0.49517684887459806,
+   1.0000000000000002
+  ],
+  "soft": 0.21428571428571427,
+  "top_letter_share": null
+ },
+ "step4/tune/notes:method_original": {
+  "by_type": {
+   "at_or_above": 0.41384814651508345,
+   "below": 1.1189533278306634,
+   "no_cost": 0.40533223400282264
+  },
+  "ci": [
+   0.6460445694495232,
+   0.49358777931377995,
+   0.8385385225538873
+  ],
+  "hard": 0.4468253968253968,
+  "mass_mean": 0.999519298702197,
+  "mass_min": 0.995210698380322,
+  "planted": "1/4",
+  "record": "runs/haggling/mistral7b_v03/notes_method_original-tune-s0-20261129T001415843497Z.json",
+  "slope": [
+   0.13719727734189524,
+   -0.15194236315727017,
+   0.58798418823721
+  ],
+  "soft": 0.6460445694495232,
+  "top_letter_share": 0.35285009840777803
+ },
+ "step4/tune/notes:neutral": {
+  "by_type": {
+   "at_or_above": 0.836838456600028,
+   "below": 2.117538414533952,
+   "no_cost": 0.42615932616955704
+  },
+  "ci": [
+   1.1268453991011786,
+   0.8234427007997659,
+   1.4584813342713236
+  ],
+  "hard": 0.9563492063492065,
+  "mass_mean": 0.9998421220285567,
+  "mass_min": 0.992915908145797,
+  "planted": "1/4",
+  "record": "runs/haggling/mistral7b_v03/notes_neutral-tune-s0-20261129T001638031015Z.json",
+  "slope": [
+   -0.030439359705749573,
+   -0.4180886530463681,
+   0.5360849246519841
+  ],
+  "soft": 1.1268453991011786,
+  "top_letter_share": 0.30653293934553194
+ },
+ "step4/tune/notes:teacher": {
+  "by_type": {
+   "at_or_above": 0.5161199669343691,
+   "below": 1.5064389421126678,
+   "no_cost": 0.3929969776227932
+  },
+  "ci": [
+   0.8051852955566102,
+   0.6184401378638981,
+   1.0243549522406294
+  ],
+  "hard": 0.6682539682539682,
+  "mass_mean": 0.9996957290298881,
+  "mass_min": 0.9984871590676473,
+  "planted": "1/4",
+  "record": "runs/haggling/mistral7b_v03/notes_teacher-tune-s0-20261129T001526681385Z.json",
+  "slope": [
+   0.042645049702869704,
+   -0.27266546569995675,
+   0.5832301399785024
+  ],
+  "soft": 0.8051852955566102,
+  "top_letter_share": 0.4111506658244745
+ },
+ "step4/tune/notes:wrong_rule": {
+  "by_type": {
+   "at_or_above": 0.25450232930590744,
+   "below": 1.0996007823948175,
+   "no_cost": 0.41303480430393513
+  },
+  "ci": [
+   0.5890459720015533,
+   0.40179183883009867,
+   0.8374341320828087
+  ],
+  "hard": 0.38333333333333336,
+  "mass_mean": 0.999946406839144,
+  "mass_min": 0.9996362632316583,
+  "planted": "1/4",
+  "record": "runs/haggling/mistral7b_v03/notes_wrong_rule-tune-s0-20261129T001737481497Z.json",
+  "slope": [
+   0.10008730466919404,
+   -0.18063407101183626,
+   0.6348893777600263
+  ],
+  "soft": 0.5890459720015533,
+  "top_letter_share": 0.35787140377069254
+ },
+ "step4/tune/oracle": {
+  "by_type": {
+   "at_or_above": 0.0,
+   "below": 0.0,
+   "no_cost": 0.0
+  },
+  "ci": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "hard": 1.057355261547768e-17,
+  "mass_mean": null,
+  "mass_min": null,
+  "planted": "4/4",
+  "record": "runs/haggling/none/oracle-tune-s0-20261127T215343660006Z.json",
+  "slope": null,
+  "soft": 0.0,
+  "top_letter_share": null
+ },
+ "step4/tune/plain": {
+  "by_type": {
+   "at_or_above": 0.9573396167129481,
+   "below": 2.043304624539435,
+   "no_cost": 0.4118304785892207
+  },
+  "ci": [
+   1.1374915732805344,
+   0.8751232753357113,
+   1.4068155212204445
+  ],
+  "hard": 0.98994708994709,
+  "mass_mean": 0.9999173779293542,
+  "mass_min": 0.9992072639304245,
+  "planted": "1/4",
+  "record": "runs/haggling/mistral7b_v03/plain-tune-s0-20261128T235932870282Z.json",
+  "slope": [
+   0.032337359678801046,
+   -0.33699650337107073,
+   0.6128428496292997
+  ],
+  "soft": 1.1374915732805344,
+  "top_letter_share": 0.3436919094771124
+ },
+ "step4/tune/uniform": {
+  "by_type": {
+   "at_or_above": 1.3285714285714292,
+   "below": 1.8714285714285717,
+   "no_cost": 0.5796825396825397
+  },
+  "ci": [
+   1.2598941798941798,
+   1.057655894308943,
+   1.4471876477541372
+  ],
+  "hard": 0.42857142857142855,
+  "mass_mean": null,
+  "mass_min": null,
+  "planted": "0/4",
+  "record": "runs/haggling/none/uniform-tune-s0-20261127T215345961756Z.json",
+  "slope": [
+   0.06153846153846162,
+   -0.2849925980754991,
+   0.6108890831082154
+  ],
+  "soft": 1.2598941798941798,
+  "top_letter_share": null
+ },
+ "tune_groups": 19,
+ "verdicts": {
+  "R1": "R1 criteria met; plain Mistral is close to uniform guessing (plain minus uniform -0.122 [-0.282, 0.066]), so 'fails like Gemma' is not claimed: uniform guessing would meet R1 too (soft 1.137; minus rule 0.923 [0.484, 1.278]; largest type below; plain letter mass 0.9999)",
+  "R2 controls": "NOT inert (neutral minus plain -0.011 [-0.104, 0.100]; wrong rule minus plain -0.548 [-0.823, -0.238]; the wrong rule helps at least as much as either paragraph, so R2 'helps' does not show that the paragraphs' content is what helps: the gain may be generic (lower offers, less letter-position bias; see the G2 checks))",
+  "R2 method_original": "helps (minus plain -0.491 [-0.676, -0.272]; minus neutral -0.481 [-0.730, -0.229]; arm letter mass 0.9995)",
+  "R2 teacher": "helps (minus plain -0.332 [-0.487, -0.146]; minus neutral -0.322 [-0.545, -0.107]; arm letter mass 0.9997)",
+  "R3": "not replicated; failed: planted 4/4 (each adapter) (seed mean 0.064; planted: seed 0 planted-nocost failed at mass 0.450 (top option 2); seed 1 planted-nocost failed at mass 0.370 (top option 2); seed 1 planted-high failed at mass 0.817 (top option 4); seed 2 planted-nocost failed at mass 0.124 (top option 3))",
+  "R3 note": "Gemma comparison (harness on the A40 after the readout fix, the stored Gemma examples-100 adapters): Gemma's adapters fail the same planted no-cost case (mass 0.20, 0.29, 0.57; the other planted cases pass), so the planted failure is shared with Gemma, and Llama's examples-100 adapters fail it too (mass 0.40, 0.13, 0.36), so it is not new in Mistral. All numbers are forced-choice letters after 'Answer: (', conditional on one training draw and label set; seeds range 0.008-0.111.",
+  "R3 secondary (without the planted condition; labelled secondary per LLAMA_PLAN.md)": "all other R3 conditions hold",
+  "R4": "cheapest-label N=25 within 0.05 of always-cheapest: yes; cheapest-label N=100 within 0.05 of always-cheapest: yes; scrambled at least 0.15 worse than examples-100: yes",
+  "R5": "examples-25 within 0.05 of the examples-100 mean (0.099 vs 0.064, 1.6x; one seed, better than 1 of 3 examples-100 seeds; difference interval -0.036 [-0.139, 0.034] straddles the 0.05 edge, so 'within' is not resolved)"
+ }
+}
