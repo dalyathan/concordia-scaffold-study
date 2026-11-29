@@ -15,10 +15,10 @@ Predictions first: NOCOST_PREDICTIONS.md. Origin: the Qwen test3 look, where ran
 
 **Look (scripts/nocost_look.py; freeze demo/gen/nocost_freeze_llama31_8b.json):** the test3m mechanics (freeze by hash, refuse rebuild once records exist, clean tree, pin, all tune preflights before any test3 case, one process per arm, commit per arm, resume, one-look guard). Arms: plain; A0 s0-2; N s0-4; R s0-4 (14). References: the existing model-free test3 records.
 
-**Rule H (primary), N minus R on test3 no-cost cases:** mean < 0; 95% two-level interval (resampling each arm's seeds, then (V, grid) groups; 10,000 resamples; PCG64 seed 0) below 0; group sign-flip p < 0.05; **the worst N seed mean below the best R seed mean**; readout gate (every N, R, A0 seed and plain with mass >= 0.90 on all test3 cases and on no-cost cases).
+**Rule H (primary), N minus R on test3 no-cost cases** (the gate and wording here are superseded by Changes after G1 items 1 and 3 and Changes after G3 below): mean < 0; 95% two-level interval (resampling each arm's seeds, then (V, grid) groups; 10,000 resamples; PCG64 seed 0) below 0; group sign-flip p < 0.05; **the worst N seed mean below the best R seed mean**; readout gate (every N, R, A0 seed and plain with mass >= 0.90 on all test3 cases and on no-cost cases).
 **Rule H2 (harm):** N minus R on the other case types (below and at-or-above): the interval's upper bound <= +0.10.
 
-**Wording, fixed now:**
+**Wording (superseded by Changes after G1 item 1 and Changes after G3 item 3):**
 - H holds: "on Llama 3.1 8B, 50 random no-cost extra examples reduced no-cost regret on test3 more than 50 random extra examples"; fails: "on Llama 3.1 8B, 50 random no-cost extra examples were not shown to reduce no-cost regret on test3 more than 50 random extra examples"; gate fails: "not concluded".
 - H2 holds: "harm above 0.10 coins on the other case types is excluded"; fails: "harm above 0.10 coins on the other case types is not excluded".
 - A rule can fail on one seed or on the interval alone; the report lists which condition failed. "Not shown" means not established.
@@ -39,3 +39,12 @@ Predictions first: NOCOST_PREDICTIONS.md. Origin: the Qwen test3 look, where ran
 6. **"in_probe"** in the draw counts means the 90 pool cells of the Qwen failure map (the targeted experiment's probe), which were scored but never used for selection. select3 is excluded from every draw, so no extra cell is in the early-stopping set.
 7. **The rule hash** in the trainer pin is the hash of the fixed string "no targeting rule: arms N and R only (NOCOST_PLAN.md)" (there is no targeting rule in this experiment), not Qwen's rule.
 8. **Power, stated:** with 5 vs 5 seeds the separation condition is strict (complete separation), and on Qwen the H2 intervals were about 0.3 wide, so a failed H2 mostly means too little power. Headroom from tune is not computed tonight (Llama's examples-100 no-cost tune regret is in LLAMA_RESULTS.md); stated as a limitation.
+
+## Changes after G3 (Sonnet + Opus, both go-with-changes; DECISIONS.md O7; while training runs, before the freeze and any test3 score)
+
+1. **Exclusions, mechanical:** the freeze excludes an N or R seed only if it has no selected tune record or a non-finite training loss, lists exclusions with reasons, and needs plain, 3 A0 and at least 4 N and 4 R seeds (else the look is not run). Look-time failures: an arm is resumed at most twice, then counts as crashed (no record); the report needs at least 4 N and 4 R seeds with records.
+2. **Frozen code path:** tools/test3m_report.py is added to the freeze's files; the report refuses to build if any frozen file changed, if a record is not a frozen arm, or if its weights differ.
+3. **Wording:** H adds "(three of the five draws per arm are the Qwen experiment's draws)"; a fixed sentence for the reverse case (interval entirely above 0); H2 reads "the N draw doing worse than the R draw by more than 0.10 coins on the other case types is (not) excluded", noting R's below-cost extras. The conclusion prints N minus R on the fresh draws (seeds 3-4) beside the Qwen draws (seeds 0-2) and flags the result "not robust to the draw" if the signs differ.
+4. **Gates and predictions:** H2 is also gated on mass over its own (other-type) cases; N1 and N5 are unscored if their gate fails.
+5. **Descriptives added:** N and R against plain on no-cost cases; the extras stratum (is a test3 cell's (V, grid) among that run's extras?); power and design notes (1/252 separation; conditional p; pooled H2).
+6. **Tests:** a 4-seed arm after a crash, a gate failure (not concluded, unscored), a changed frozen file (refuse), records outside the freeze (refuse).

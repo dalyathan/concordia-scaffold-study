@@ -21,10 +21,13 @@ import tools.test3m_report as M  # noqa: E402
 MODEL, LR = "llama31_8b", "1e-04"
 P_MAX, MASS_MIN, H2_MARGIN = 0.05, 0.90, 0.10
 PRED = {"N1": 0.35, "N2": 0.75, "N3": 0.5, "N4": 0.75, "N5": 0.4, "N6": 0.2, "N7": 0.6, "N8": 0.7}
-WORD = {"H": ("on Llama 3.1 8B, 50 V-balanced random no-cost extra examples reduced no-cost regret on test3's cells more than 50 uniformly drawn extra examples",
-              "on Llama 3.1 8B, 50 V-balanced random no-cost extra examples were not shown to reduce no-cost regret on test3's cells more than 50 uniformly drawn extra examples"),
+DRAWS_NOTE = " (three of the five draws per arm are the Qwen experiment's draws)"
+WORD = {"H": ("on Llama 3.1 8B, 50 V-balanced random no-cost extra examples reduced no-cost regret on test3's cells more than 50 uniformly drawn extra examples" + DRAWS_NOTE,
+              "on Llama 3.1 8B, 50 V-balanced random no-cost extra examples were not shown to reduce no-cost regret on test3's cells more than 50 uniformly drawn extra examples" + DRAWS_NOTE),
+        "H_reverse": "the uniformly drawn extras did better: the N minus R interval on no-cost cases lies entirely above 0",
         "H_seed_only": "the mean and the interval favour the no-cost extras, but the five-seed separation condition fails, so the frozen rule does not establish it",
-        "H2": ("harm above 0.10 coins on the other case types is excluded", "harm above 0.10 coins on the other case types is not excluded")}
+        "H2": ("the N draw doing worse than the R draw by more than 0.10 coins on the other case types is excluded",
+               "the N draw doing worse than the R draw by more than 0.10 coins on the other case types is not excluded (R's extras include below-cost cells, N's do not)")}
 SOLVER = {"plain": "plain", "A0": f"lora:claude_examples_n100_lr{LR}", "N": f"lora:claude_examples_n150_N_lr{LR}", "R": f"lora:claude_examples_n150_R_lr{LR}",
           "oracle": "oracle", "uniform": "uniform", "always-cheapest": "baseline:cheapest", "stated-cost rule": "baseline:stated_cost_rule"}
 
@@ -48,8 +51,21 @@ def build(root):
   if not recs or not os.path.exists(fzp):
     return "\n".join(out + ["Look not run.", ""]) + "\n", {"look": None}
   fz = json.load(open(fzp))
-  if "arms" in fz:
-    M.verify(recs, fz, MODEL)
+  if "file_sha256" in fz:          # G3: refuse if any frozen file changed
+    import hashlib
+    bad = [f for f, h in fz["file_sha256"].items() if hashlib.sha256(open(os.path.join(root, f), "rb").read()).hexdigest() != h]
+    if bad:
+      raise SystemExit(f"frozen files changed: {bad}")
+  if "arms" in fz:                 # G3: every record is a frozen arm with the frozen weights; frozen arms without a record count as crashed
+    want = {(a["solver"], a["seed"]): a for a in fz["arms"]}
+    for r in recs:
+      a = want.get((r["solver"], r["seed"]))
+      if a is None:
+        raise SystemExit(f"record {r['solver']} seed {r['seed']} is not a frozen arm (differ from the freeze)")
+      if a["adapter"] and r["solver_config"].get("adapter_weights_sha256") != a["adapter"]["weights_sha256"]:
+        raise SystemExit(f"{r['solver']} seed {r['seed']}: adapter weights differ from the freeze")
+      if "preflight_tune_max_abs_prob_diff" in (r.get("config") or {}) and not r["config"]["preflight_tune_max_abs_prob_diff"] < 1e-3:
+        raise SystemExit(f"{r['solver']} seed {r['seed']}: no passing tune preflight")
   refs = [r for r in T.load("none", root) if r["split"] == "test3"]
   by = {}
   for r in recs + refs:
@@ -65,12 +81,18 @@ def build(root):
   assert len(nc) and len(ot), "empty no-cost or other-type index"
   # G1: the gate covers the contrast's arms only: every N and R seed's mean letter mass over all test3 cases and over the no-cost cases >= 0.90
   gate = all(float(a.M[s, ix].mean()) >= MASS_MIN for a in (n, r_) for s in range(a.M.shape[0]) for ix in (every, nc))
+  gate2 = gate and all(float(a.M[s, ot].mean()) >= MASS_MIN for a in (n, r_) for s in range(a.M.shape[0]))   # G3: H2 also on its own cases
   m, lo, hi = T.two_level(n, r_, nc); p = T.perm(n, r_, nc)
   ns = [float(n.S[i, nc].mean()) for i in range(len(n.seeds))]; rs = [float(r_.S[i, nc].mean()) for i in range(len(r_.seeds))]
   cond = {"mean < 0": m < 0, "interval below 0": hi < 0, "p < 0.05": p < P_MAX, "worst N seed below best R seed": max(ns) < min(rs)}
   H = {"mean": m, "ci": [lo, hi], "p": p, "N_seed_means": ns, "R_seed_means": rs, "conditions": cond, "readout_ok": gate, "holds": gate and all(cond.values())}
   m2, lo2, hi2 = T.two_level(n, r_, ot)
-  H2 = {"mean": m2, "ci": [lo2, hi2], "holds": gate and hi2 <= H2_MARGIN}
+  H2 = {"mean": m2, "ci": [lo2, hi2], "holds": gate2 and hi2 <= H2_MARGIN, "readout_ok": gate2}
+  fr = ([i for i, s_ in enumerate(n.seeds) if s_ in (3, 4)], [i for i, s_ in enumerate(r_.seeds) if s_ in (3, 4)])
+  old = ([i for i, s_ in enumerate(n.seeds) if s_ in (0, 1, 2)], [i for i, s_ in enumerate(r_.seeds) if s_ in (0, 1, 2)])
+  d_fresh = float(n.S[fr[0]][:, nc].mean() - r_.S[fr[1]][:, nc].mean()) if all(fr) else None
+  d_old = float(n.S[old[0]][:, nc].mean() - r_.S[old[1]][:, nc].mean()) if all(old) else None
+  sign_flag = d_fresh is not None and d_old is not None and (d_fresh < 0) != (d_old < 0)
   out += ["| arm | seeds | all cases | no-cost | below | at or above | letter mass (min seed) |", "| --- | --- | --- | --- | --- | --- | --- |"]
   typ = {t: T.idx_of(n, lambda x, t=t: ctype(x) == t) for t in ("no_cost", "below", "at_or_above")}
   for k in ("N", "R", "A0", "plain", "oracle", "uniform", "always-cheapest", "stated-cost rule"):
@@ -79,6 +101,7 @@ def build(root):
       out.append(f"| {k} | {len(a.seeds)} | {a.mean(every):.3f} | " + " | ".join(f"{a.mean(typ[t]):.3f}" for t in typ) + f" | {min(a.mass):.3f} |")
   cs = "; ".join(f"{c}: {'yes' if v else 'no'}" for c, v in cond.items())
   seed_only = gate and cond["mean < 0"] and cond["interval below 0"] and cond["p < 0.05"] and not cond["worst N seed below best R seed"]
+  reverse = gate and lo > 0
   out += ["", f"Readout gate (every N and R seed: mean letter mass >= 0.90 over all and over no-cost cases): {'ok' if gate else 'FAILED'}. "
           f"A0 and plain masses are reported, not gated: " + ", ".join(f"{k} min {min(A[k].mass):.3f}" for k in ("A0", "plain") if A[k] is not None) + ".", "",
           f"- **H (N minus R, no-cost cases):** {m:.3f} [{lo:.3f}, {hi:.3f}], p {p:.4f}; N seed means " + ", ".join(f"{v:.3f}" for v in ns)
@@ -86,8 +109,10 @@ def build(root):
           f"- **H2 (N minus R, other case types):** {m2:.3f} [{lo2:.3f}, {hi2:.3f}]; upper bound <= +0.10: {'yes' if hi2 <= H2_MARGIN else 'no'}. "
           + ("**Holds.**" if H2["holds"] else ("**Fails.**" if gate else "**Not concluded.**")), "",
           "## Conclusion (wording fixed before the look)", "",
-          f"**{(WORD['H'][0] if H['holds'] else (WORD['H'][1] + ('; ' + WORD['H_seed_only'] if seed_only else ''))) if gate else 'the no-cost comparison is not concluded'}; "
-          f"{(WORD['H2'][0] if H2['holds'] else WORD['H2'][1]) if gate else 'the harm check is not concluded'}.**", "",
+          f"**{(WORD['H'][0] if H['holds'] else (WORD['H'][1] + ('; ' + WORD['H_seed_only'] if seed_only else '') + ('; ' + WORD['H_reverse'] if reverse else ''))) if gate else 'the no-cost comparison is not concluded'}; "
+          f"{(WORD['H2'][0] if H2['holds'] else WORD['H2'][1]) if gate2 else 'the other-types check is not concluded'}.**", "",
+          f"Fresh draws (seeds 3-4) against the Qwen draws (seeds 0-2), N minus R on no-cost cases: {M.f3(d_fresh)} vs {M.f3(d_old)}"
+          + (" -- **the signs differ, so the result is flagged as not robust to the draw**" if sign_flag else "") + ".", "",
           "'Not shown' means the frozen test did not establish it, not that it is absent. A rule can fail on one seed or on the interval alone; the conditions are listed. "
           "H and H2 are the only confirmatory tests; everything below is descriptive. The contrast is N-draw against R-draw: N is all no-cost and V-balanced, R is "
           "uniform over the pool (19-25 no-cost cells, more below-cost cells, more V 10-15), so a difference cannot separate 'no-cost content' from 'V mix'. "
@@ -104,7 +129,9 @@ def build(root):
     vals = [A[k].mean(ix) if A[k] is not None else None for k in ("N", "R", "A0", "plain", "stated-cost rule")]
     desc[lab] = vals
     out.append(f"| {lab} | {len(ix)} | " + " | ".join(f3(v) for v in vals) + " |")
-  out += ["", "H by V band and on the fresh draws only (descriptive):", ""]
+  out += ["", "Power and design notes: 5-vs-5 complete separation has a chance probability of 1/252 under exchangeable seeds; the sign-flip p is "
+          "conditional on the adapters and adds little; H2 pools below-cost and at-or-above cases. 'Fails' is not 'no effect'.", "",
+          "H by V band and on the fresh draws only (descriptive):", ""]
   for lab, f in (("no-cost V 2-9", sl["no-cost V 2-9"]), ("no-cost V 10-15", sl["no-cost V 10-15"])):
     ix = T.idx_of(n, f); mm, ll, hh = T.two_level(n, r_, ix); out.append(f"- N minus R, {lab}: {mm:.3f} [{ll:.3f}, {hh:.3f}]")
   fresh = [i for i, s_ in enumerate(n.seeds) if s_ in (3, 4)], [i for i, s_ in enumerate(r_.seeds) if s_ in (3, 4)]
@@ -112,6 +139,22 @@ def build(root):
     out.append(f"- seeds 3-4 only (draws new to this experiment), N minus R no-cost: {float(n.S[fresh[0]][:, nc].mean() - r_.S[fresh[1]][:, nc].mean()):.3f} (no interval)")
   for t in ("below", "at_or_above"):
     ix = typ[t]; mm, ll, hh = T.two_level(n, r_, ix); out.append(f"- N minus R, {t} cases: {mm:.3f} [{ll:.3f}, {hh:.3f}]")
+  out += ["", "N and R against plain (descriptive):"]
+  for lab, x in (("N minus plain, no-cost", n), ("R minus plain, no-cost", r_)):
+    mm, ll, hh = T.two_level(x, A["plain"], nc); out.append(f"- {lab}: {mm:.3f} [{ll:.3f}, {hh:.3f}]")
+  dr_p = os.path.join(root, "demo", "gen", f"nocost_draws_{MODEL}.json"); pc_p = os.path.join(root, "demo", "gen", "pool3_cells.json")
+  if os.path.exists(dr_p) and os.path.exists(pc_p):     # G3: extras stratum: is a test3 cell's (V, grid) among the run's extra cells?
+    cellinfo = {c["cell"]: (c["V"], c["grid_name"]) for c in json.load(open(pc_p))["cells"]}
+    draws = json.load(open(dr_p))["draws"]
+    out += ["", "Extras stratum, no-cost cases, mean over seeds of each seed's mean (is the test cell's (V, grid) among that run's 50 extra cells?):", "",
+            "| arm | yes: n, regret | no: n, regret |", "| --- | --- | --- |"]
+    for lab, x in (("N", n), ("R", r_)):
+      yes, no = [], []
+      for i, s_ in enumerate(x.seeds):
+        vg = {cellinfo[c] for c in draws[f"{lab}_s{s_}"]}
+        for j in nc:
+          (yes if T.group(x.case[x.cids[j]]) in vg else no).append(float(x.S[i, j]))
+      out.append(f"| {lab} | {len(yes)}, {M.f3(float(np.mean(yes)) if yes else None)} | {len(no)}, {M.f3(float(np.mean(no)) if no else None)} |")
   out += [""]
   if A["A0"] is not None:
     for lab, x in (("N minus A0, no-cost", n), ("R minus A0, no-cost", r_)):
@@ -131,9 +174,9 @@ def build(root):
         pl.setdefault(c["cid"], []).append(f"{x['solver'].split('_')[-2]} s{x['seed']} {'pass' if c['planted_ok'] else 'FAIL'} ({c.get('planted_mass_on_expected', float('nan')):.2f})")
   out += ["", "Planted cases (pass at >= 0.9 on the expected options):", ""] + [f"- {c}: " + "; ".join(v) for c, v in sorted(pl.items())] + [""]
   npass = sum(1 for x in n.recs for c in x["cases"] if c["cid"] == "planted-nocost" and c["planted_ok"]) if all(any(c["cid"] == "planted-nocost" for c in x["cases"]) for x in n.recs) else None
-  J = {"look": "done", "H": H, "H2": H2, "descriptive": desc, "arm_means_nocost": {k: (A[k].mean(nc) if A[k] is not None else None) for k in A}, "planted_nocost_N_pass": npass}
-  o = {"N1": H["holds"], "N2": A["N"].mean(nc) < A["R"].mean(nc), "N3": hi < 0, "N4": (A["N"].mean(nc) < A["A0"].mean(nc)) if A["A0"] else None,
-       "N5": hi2 <= H2_MARGIN, "N6": (npass >= 3) if npass is not None else None, "N7": (A["R"].mean(nc) < A["A0"].mean(nc)) if A["A0"] else None,
+  J = {"look": "done", "H": H, "H2": H2, "fresh_vs_old": {"fresh": d_fresh, "old": d_old, "sign_differs": sign_flag}, "seed_only": seed_only, "reverse": reverse, "descriptive": desc, "arm_means_nocost": {k: (A[k].mean(nc) if A[k] is not None else None) for k in A}, "planted_nocost_N_pass": npass}
+  o = {"N1": H["holds"] if gate else None, "N2": A["N"].mean(nc) < A["R"].mean(nc), "N3": hi < 0, "N4": (A["N"].mean(nc) < A["A0"].mean(nc)) if A["A0"] else None,
+       "N5": (hi2 <= H2_MARGIN) if gate2 else None, "N6": (npass >= 3) if npass is not None else None, "N7": (A["R"].mean(nc) < A["A0"].mean(nc)) if A["A0"] else None,
        "N8": desc["no-cost V 10-15"][0] < desc["no-cost V 10-15"][1]}
   rows = [(k, PRED[k], v) for k, v in o.items()]
   br = [(pp - (1.0 if v else 0.0)) ** 2 for _, pp, v in rows if v is not None]

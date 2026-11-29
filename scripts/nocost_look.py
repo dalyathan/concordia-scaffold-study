@@ -1,7 +1,6 @@
-"""The one test3 look of the no-cost experiment on Llama 3.1 8B (NOCOST_PLAN.md): a copy of scripts/test3m_look.py with the arms, freeze path,
-plan and files changed. Original description follows.
-
-One test3 look per model for Mistral 7B v0.3 and Gemma 2 2B (TEST3M_PLAN.md). Mechanics of scripts/test3_look.py and scripts/test2_look.py,
+"""The one test3 look of the no-cost experiment on Llama 3.1 8B (NOCOST_PLAN.md): a copy of scripts/test3m_look.py with the arms (plain, A0 s0-2,
+N s0-4, R s0-4), freeze path, plan and files changed, and the G3 exclusion rule: an N or R seed is excluded, mechanically from its tune records, if it
+has no selected tune record or a non-finite training loss in its history; the freeze lists exclusions and reasons and needs at least 4 seeds per arm. Mechanics of scripts/test3_look.py and scripts/test2_look.py,
 whose checked functions (make_solver, preflight, check_environment, git, sha_file) are imported unchanged; both files are frozen by earlier looks.
 
   python scripts/nocost_look.py --freeze --model llama31_8b     CPU: demo/gen/nocost_freeze_<model>.json
@@ -30,7 +29,7 @@ GPU_ARMS = [("A0", "claude_examples_n100", (0, 1, 2)), ("N", "claude_examples_n1
             ("R", "claude_examples_n150_R", (0, 1, 2, 3, 4))]
 FILES = ["harness/evaluate.py", "harness/task.py", "harness/records.py", "harness/tasks/haggling.py", "harness/tasks/haggling3.py",
          "harness/solvers/hf.py", "harness/solvers/cpu.py", "harness/solver.py", "harness/modelspec.py", "harness/protected/scorer.py",
-         "harness/protected/payoffs/haggling.py", "tools/lock_protected.py", "tools/test3_report.py", "tools/nocost_report.py",
+         "harness/protected/payoffs/haggling.py", "tools/lock_protected.py", "tools/test3_report.py", "tools/test3m_report.py", "tools/nocost_report.py",
          "scripts/nocost_look.py", "scripts/test2_look.py", "NOCOST_PLAN.md", "NOCOST_PREDICTIONS.md", "harness/train_lora.py",
          "demo/gen/nocost_draws_llama31_8b.json", "demo/gen/nocost_labels_llama31_8b.json",
          "demo/gen/test3_cases.jsonl", "demo/gen/test3_cells.json", "demo/gen/test3_fingerprints.json", "tests/test_nocost.py"]
@@ -69,10 +68,19 @@ def build_freeze(model):
   env = json.load(open(p))["environment"]
   arms = [{"label": "plain", "solver": "plain", "seed": 0, "adapter": None, "training": None, "tune_record": os.path.relpath(p, ROOT),
            "tune_record_sha256": look.sha_file(p)}]
+  import math
+  excluded = []
   for label, arm, seeds in GPU_ARMS:
     solver = f"lora:{arm}_lr{lr}"
     for s in seeds:
+      hits = [q for q in sorted(glob.glob(os.path.join(ROOT, "runs", "haggling", model, "*.json")))
+              if (lambda r: (r.get("split"), r.get("solver"), r.get("seed")) == ("tune", solver, s))(json.load(open(q)))]
+      if label in ("N", "R") and not hits:
+        excluded.append({"label": label, "seed": s, "reason": "no selected tune record (crashed)"}); continue
       p = look.tune_record(model, solver, s)
+      hist = json.load(open(p))["solver_config"]["training"].get("history", [])
+      if label in ("N", "R") and any(h.get("train_loss") is not None and not math.isfinite(h["train_loss"]) for h in hist):
+        excluded.append({"label": label, "seed": s, "reason": "non-finite training loss"}); continue
       r = json.load(open(p))
       t = r["solver_config"]["training"]
       assert t["version"].startswith("selected"), (p, t["version"])
@@ -84,10 +92,15 @@ def build_freeze(model):
                    "adapter": {"dir": r["solver_config"]["adapter_dir"], "weights_sha256": r["solver_config"]["adapter_weights_sha256"],
                                "dir_sha256": r["solver_config"]["adapter_sha256"], "best_epoch": t["best_epoch"], "version": t["version"]},
                    "training": {"seed": s, "arm": t.get("arm"), "best_epoch": t["best_epoch"], "version": t["version"], "extra_key": t.get("extra_key")}})
-  if len(arms) != 14:
-    raise SystemExit(f"the freeze needs plain + 3 A0 + 5 N + 5 R; found {len(arms)} (a missing seed is reported per NOCOST_PLAN.md, never rerun)")
+  count = lambda L_: sum(a["label"] == L_ for a in arms)
+  if count("plain") != 1 or count("A0") != 3 or count("N") < 4 or count("R") < 4:
+    raise SystemExit(f"the freeze needs plain, 3 A0 and at least 4 N and 4 R seeds; found {[(L_, count(L_)) for L_ in ('plain', 'A0', 'N', 'R')]}; "
+                     f"excluded {excluded} (NOCOST_PLAN.md: the look is not run)")
+  if lr != "1e-04":
+    raise SystemExit(f"chosen lr {lr} differs from the report's 1e-04")
   files = FILES + [f"harness/models/{model}.yaml", TRAINER[model], REPORT[model]]
-  return {"model": model, "plan": "NOCOST_PLAN.md", "splits": ["test3"], "chosen_lr": lr,
+  return {"model": model, "plan": "NOCOST_PLAN.md", "excluded": excluded,
+          "look_failure_policy": "an arm whose test3 scoring fails is resumed at most twice; then it counts as crashed (rule 12): it has no record, and the report needs at least 4 N and 4 R seeds", "splits": ["test3"], "chosen_lr": lr,
           "model_revision": yaml.safe_load(open(os.path.join(ROOT, "harness", "models", f"{model}.yaml")))["revision"],
           "readout": "forced-choice letter (the config's assistant prefix), five cyclic orders, the two stored name variants",
           "environment": {"packages": {k: env["packages"][k] for k in look.PACKAGES}, "gpu_model": "A40"},
