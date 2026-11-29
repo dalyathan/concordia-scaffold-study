@@ -5,7 +5,7 @@
 set -uo pipefail
 cd /workspace/concordia-scaffold-study
 M=llama31_8b
-export HF_TOKEN="$(cat /root/.hf_token)" HF_HUB_ENABLE_HF_TRANSFER=0 HF_HUB_OFFLINE=1
+export HF_HOME=/workspace/.hf_home HF_TOKEN="$(cat /root/.hf_token)" HF_HUB_ENABLE_HF_TRANSFER=0 HF_HUB_OFFLINE=1
 export CUBLAS_WORKSPACE_CONFIG=:4096:8 HARNESS_PROVIDER=runpod HARNESS_GPU_USD_PER_HOUR=0.60 PYTHONPATH=concordia:.
 PY=.venv/bin/python
 say() { echo "[$(date -u +%H:%M:%S)] $*"; }
