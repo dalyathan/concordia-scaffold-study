@@ -30,3 +30,14 @@ Predictions were committed alone first (GEMMA2B_PREDICTIONS.md). This plan follo
 **Gates.** G1: Sonnet alone (estimate under 3 GPU-h, below). G2: Sonnet + Opus before any conclusion. No test look in this plan.
 
 **Budget (estimates).** A 2B forward and backward pass costs about a third of the 7B's: probes and free-answer checks 0.15 GPU-h; step 4 0.3; step 5 8 runs at about 0.12 = 1.0; adapter free-answer checks 0.2. Total about 1.7 GPU-h, about $1. Budget stop for new step-5 runs: 3 GPU-h.
+
+## Changes after G1 (Sonnet alone, estimate under 3 GPU-h; go-with-changes; DECISIONS.md G2)
+
+1. **Size is not isolated.** Each size is one model at one recipe (rank 4, lr grid 1e-4 / 3e-4, set on 7-9B models). Any 2B-vs-9B gap is a descriptive difference at this recipe, not an effect of size. Only plain and the LoRA arms compare A40 to A40 (the 9B prompt arms are A10G, pre-refactor). S3 and S9 are read as "against the 9B record", not as size claims.
+2. **lr bracketing.** If 3e-4 wins the lr rule by more than 0.005 on select_B, the report states that the lr optimum is not bracketed for the 2B; no extra lr is run in this plan.
+3. **Headline epoch fixed now:** every headline number is the select_B-chosen epoch; the last epoch is a tune-only sensitivity, never the headline.
+4. **Predictions are descriptive:** the mean Brier is not a calibration claim (S8 follows from S7; S2-S4 overlap). S12 rests on one planted case in a thin slice (no-cost grid A, 8 training cells) and S13 on one examples-25 seed: both descriptive.
+5. **Bias anchors:** the report's top-letter share per arm and the uniform (1.26) and always-cheapest (0.429) references are read beside every "better than plain".
+6. **Seeds:** per-seed values and the seed range are reported next to every 3-seed mean; intervals are over cases.
+7. **Free answers:** agreement on parsed answers, with letter-parsed agreement and the parse rate alongside (as for Mistral).
+8. **Checks on the pod:** the parity value is printed by the trainer at every run start (the 1e-2 assert decides); model_checks reruns the letter ids before step 4.
