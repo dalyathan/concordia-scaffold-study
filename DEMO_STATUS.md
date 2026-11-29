@@ -1155,3 +1155,10 @@ Curve chain launched Nov 23 19:42 UTC (tmux `curve`, log logs/gen_curve_chain.lo
 
 
 **Open review points (G3, test2 look for Llama and Qwen, 2026-11-28):** preflight tolerance kept at 1e-3 (maximum difference recorded per look record); the lock token is self-asserted and the owner's pin tag is the hard control; P11 compares slices with different case-type mixes; the scrambled and cheapest-label controls are single seeds. See DECISIONS.md X4.
+
+## Overnight log, 2026-11-29 (owner asleep; DECISIONS.md O1)
+
+- 07:20 UTC: choice: the Mistral and Gemma 2B test looks use **test3**, not a new set. test3 was scored only for Qwen, and neither model's recipe or adapters were chosen with test3 output; a new set would have cost about an hour of generation for no extra independence. Logged in TEST3M_PLAN.md.
+- 07:20: TEST3M_PREDICTIONS.md committed alone; then the plan, look script, report and tests (stand-in records; scratch only). G3 (Sonnet + Opus) started.
+- 07:23: Gemma 2B step 5 at 4 of 8 runs (examples-100 seeds 0.103, 0.055, 0.023 on tune).
+- Not done without the owner: launching the 27B pod (an A100 PCIe 80 GB on Community Cloud, from $1.19/h, was researched as the cheapest fit); stopping the A40 pod.
