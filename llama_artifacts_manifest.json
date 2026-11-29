@@ -3,8 +3,8 @@
  "prefix": "llama/",
  "branch": "llama",
  "model": "llama31_8b",
- "n_files": 57,
- "total_bytes": 259751375,
+ "n_files": 60,
+ "total_bytes": 273422500,
  "files": [
   {
    "repo_path": "llama/demo_out/adapters_harness/llama31_8b_cheapest_label_n100_lr1e-04_s0/README.md",
@@ -310,7 +310,25 @@
    "repo_path": "llama/demo_out/adapters_harness/llama31_8b_claude_examples_n150_R_lr1e-04_s2/adapter_model.safetensors",
    "local_path": "demo_out/adapters_harness/llama31_8b_claude_examples_n150_R_lr1e-04_s2/adapter_model.safetensors",
    "bytes": 13665336,
-   "sha256": "2367c3b532e83415733bb63261c2ba30c22adbb6db261d77ac4a7a50b024e3f0"
+   "sha256": "af3ed7c18cfb00b4e752a96eceaef29f111f5b3caf27e862258d8027e3705bef"
+  },
+  {
+   "repo_path": "llama/demo_out/adapters_harness/llama31_8b_claude_examples_n150_R_lr1e-04_s2_last/README.md",
+   "local_path": "demo_out/adapters_harness/llama31_8b_claude_examples_n150_R_lr1e-04_s2_last/README.md",
+   "bytes": 5106,
+   "sha256": "d46f41e1d3075ec31ccf530e519503ccb11708e4407d5abd77ed527df4d40740"
+  },
+  {
+   "repo_path": "llama/demo_out/adapters_harness/llama31_8b_claude_examples_n150_R_lr1e-04_s2_last/adapter_config.json",
+   "local_path": "demo_out/adapters_harness/llama31_8b_claude_examples_n150_R_lr1e-04_s2_last/adapter_config.json",
+   "bytes": 683,
+   "sha256": "885b40719f47e44e6ea7122efc350478838a63e577315cc9e63a13a4b338cf99"
+  },
+  {
+   "repo_path": "llama/demo_out/adapters_harness/llama31_8b_claude_examples_n150_R_lr1e-04_s2_last/adapter_model.safetensors",
+   "local_path": "demo_out/adapters_harness/llama31_8b_claude_examples_n150_R_lr1e-04_s2_last/adapter_model.safetensors",
+   "bytes": 13665336,
+   "sha256": "af3ed7c18cfb00b4e752a96eceaef29f111f5b3caf27e862258d8027e3705bef"
   },
   {
    "repo_path": "llama/demo_out/adapters_harness/llama31_8b_claude_examples_n25_lr1e-04_s0/README.md",
