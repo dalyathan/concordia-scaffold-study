@@ -9,7 +9,7 @@ export HF_HOME=/workspace/.hf_home HF_TOKEN="$(cat /root/.hf_token)" HF_HUB_ENAB
 export CUBLAS_WORKSPACE_CONFIG=:4096:8 HARNESS_PROVIDER=runpod HARNESS_GPU_USD_PER_HOUR=0.60 PYTHONPATH=concordia:.
 PY=.venv/bin/python
 say() { echo "[$(date -u +%H:%M:%S)] $*"; }
-push() { git add -A runs/haggling/$M; git commit -qm "nocost: $1
+push() { git add -A runs/haggling/$M llama_artifacts_manifest.json; git commit -qm "nocost: $1
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01SjA2Ux9AEULCBSbbRXi5bL" && git pull -q --rebase origin gemma2b && git push -q origin gemma2b && say "pushed: $1"; }
