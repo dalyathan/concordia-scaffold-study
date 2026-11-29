@@ -1,4 +1,5 @@
 {
+ "addendum": "TEST3M_GEMMA_ADDENDUM.md (DECISIONS.md O5): report = tools/test3m_report_g.py; token G3-OWNER-GO:2026-11-29-overnight; pin scorer-pin-1",
  "arms": [
   {
    "adapter": null,
@@ -111,7 +112,7 @@
   }
  ],
  "chosen_lr": "1e-04",
- "code_commit_at_freeze": "6fc518d7df218bf677a008e006c2e96867174fdd",
+ "code_commit_at_freeze": "f3cca46cd690aba051aa88910ffb4c6c580cf639",
  "environment": {
   "gpu_model": "A40",
   "packages": {
@@ -121,6 +122,7 @@
   }
  },
  "file_sha256": {
+  "TEST3M_GEMMA_ADDENDUM.md": "97722b9688894dd6a9754dc0481d3582e760585365019924233ea16fa69300c5",
   "TEST3M_PLAN.md": "859ba465a4a1867cf937d2217306fd2a1c0e751d3503c33b56a727ea9ba8d1fe",
   "TEST3M_PREDICTIONS.md": "2503062bc49c5c320b63b5cb04a64bb73bb8e829d4a25328fef53f5c9e029d4b",
   "demo/gen/test3_cases.jsonl": "792559999a6af68e62e4b27d49373208da98d445695b9420354b9e946028237e",
@@ -143,9 +145,11 @@
   "scripts/test2_look.py": "82e5a7a830cdc8212c513616ae4510b59fb2eb389a82fc3659130df4670bfc4e",
   "scripts/test3m_look.py": "45c27ceeca2c339d9e3ad4c4376eadeace75437d2a63b9824887a2eb9ab664c7",
   "tests/test_test3m.py": "2aa171d8440de4020f3e6ce908bd501248af5008116fdccd37b77baa3b3c66c6",
+  "tests/test_test3m_g.py": "32d86db88586d34a5cf7b3e4139b383d2e959df95f8532d8f4ef74f743fce21b",
   "tools/lock_protected.py": "a6b867be22c6131a873fb44bc1410580659825c0b0d1772293edd6d39f5bbf3e",
   "tools/test3_report.py": "459aa31ccde1b052248adea3a0a00ac0d4dac7a1672c7b0e009db2db257d1101",
-  "tools/test3m_report.py": "7844831556a2fd7e9e6ae2ef00461dd01e633a6afbb060a47e25e020f154b0a6"
+  "tools/test3m_report.py": "7844831556a2fd7e9e6ae2ef00461dd01e633a6afbb060a47e25e020f154b0a6",
+  "tools/test3m_report_g.py": "e38a3382b2f130946f06269619b3b3730c92fc36bc51c5d5eb5d54847482da8a"
  },
  "model": "gemma2_2b",
  "model_revision": "299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8",
