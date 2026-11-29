@@ -62,7 +62,7 @@ def main():
     extra["rule_pass"] = bool(mean["bare"] >= a.threshold and min(by_type.values()) >= 0.90)
   out = {**extra, "model": spec.name, "revision": b.revision, "assistant_prefix": spec.assistant_prefix, "split": a.split, "n_prompts": n, "mean_mass": mean, "band": band, "groups": groups,
          "gpu_seconds": time.time() - t0, "rows": rows}
-  odir = os.path.join(ROOT, "demo_out", "llama" if a.model == "llama31_8b" else a.model.split("_")[0][:4])   # demo_out/llama, demo_out/qwen
+  odir = os.path.join(ROOT, "demo_out", "llama" if a.model == "llama31_8b" else {"gemma2_27b": "gemm27"}.get(a.model, a.model.split("_")[0][:4]))   # 27B apart from the 2B (GEMMA27B_PLAN.md G1 change 7)   # demo_out/llama, demo_out/qwen
   os.makedirs(odir, exist_ok=True)
   json.dump(out, open(os.path.join(odir, a.out), "w"), indent=1)
   print(json.dumps({k: out.get(k) for k in ("n_prompts", "mean_mass", "band", "bare_mass_by_type", "cases_per_type", "bare_mass_min_prompt",

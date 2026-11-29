@@ -76,10 +76,76 @@ for p in J['predictions']: print(p['id'], '|', p['verdict'], '|', p['brier'])"""
   assert not any("not testable" in v for v in rows.values()), rows
 
 
+def _report_with(src_commit, model, d):
+  """the report for `model` written to scratch by tools/model_report.py as of `src_commit` (or the working tree when None)"""
+  mod = "tools.model_report"
+  if src_commit:
+    os.makedirs(os.path.join(d, "old"), exist_ok=True)
+    open(os.path.join(d, "old", "mr_old.py"), "w").write(subprocess.run(["git", "show", f"{src_commit}:tools/model_report.py"], cwd=ROOT,
+                                                                        capture_output=True, text=True, check=True).stdout)
+    mod = "mr_old"
+  out = os.path.join(d, "old" if src_commit else "new"); os.makedirs(out, exist_ok=True)
+  res = {"mistral7b_v03": "MISTRAL_RESULTS.md", "gemma2_2b": "GEMMA2B_RESULTS.md"}[model]
+  run(f"""import os, sys, shutil; sys.path.insert(0, {os.path.join(d, 'old')!r}); import {mod} as M; M.ROOT = {ROOT!r}; M.configure({model!r}); R = M.R
+R.RESULTS = os.path.join({out!r}, 'r.md'); R.JSON_OUT = os.path.join({out!r}, 'r.json')
+shutil.copy(os.path.join({ROOT!r}, {res!r}), R.RESULTS); R.main([])""")
+  return open(os.path.join(out, "r.md")).read() + open(os.path.join(out, "r.json")).read()
+
+
+PRE_27B = "a529880"   # last commit before the 27B report entries (the reports the looks froze were written by this code's behaviour)
+
+
 def test_mistral_report_unchanged_by_later_models():
   d = tempfile.mkdtemp(); before = mtimes()
-  run(f"""import os, shutil, tools.model_report as M; M.configure('mistral7b_v03'); R = M.R
-shutil.copy(os.path.join({ROOT!r}, 'MISTRAL_RESULTS.md'), os.path.join({d!r}, 'r.md'))
-R.RESULTS = os.path.join({d!r}, 'r.md'); R.JSON_OUT = os.path.join({d!r}, 'r.json'); R.main([])""")
-  assert open(os.path.join(d, "r.md")).read() == open(os.path.join(ROOT, "MISTRAL_RESULTS.md")).read()
+  assert _report_with(PRE_27B, "mistral7b_v03", d) == _report_with(None, "mistral7b_v03", d)
+  assert mtimes() == before
+
+
+GUARD += ["GEMMA2B_RESULTS.md", "demo_out/gemma2b_report.json"]
+
+
+def test_every_gemma27b_prediction_path_on_real_shaped_records():
+  out = run("""import tools.model_report as M, tools.llama_report as R
+R.configure('qwen25_7b'); R.qwen_predictions = M.gemma27b_predictions; R.three_model_table = M.six_model_table
+body, J = R.build()
+assert '## Six models' in body and 'A100' in body
+for p in J['predictions']: print(p['id'], '|', p['verdict'], '|', p['brier'])""")
+  rows = {l.split(" | ")[0]: l for l in out.strip().splitlines()}
+  assert set(rows) == {f"P27-G{i}" for i in range(1, 11)}, rows
+  assert not any("not testable" in v for v in rows.values()), rows
+
+
+def test_gemma27b_cut_arms_are_not_testable():
+  """an arm the 8 GPU-h stop cuts leaves its predictions 'not testable', never scored on fewer seeds (GEMMA27B_PLAN.md G1 change 4)"""
+  out = run("""import tools.model_report as M, tools.llama_report as R
+R.configure('qwen25_7b')
+arms, L, gem, J = {}, {}, {}, {}
+body, J0 = R.build()
+class Cut(dict):
+  def get(self, k, d=None): return None if k in ('ex100', 'scrambled N=100') else dict.get(self, k, d)
+import inspect
+src = inspect.getsource(R.build)
+J = {}
+M.R.qwen_predictions = M.gemma27b_predictions
+out = M.gemma27b_predictions({}, Cut(), {}, J)
+for p in J['predictions']: print(p['id'], '|', p['verdict'])""")
+  rows = {l.split(" | ")[0]: l for l in out.strip().splitlines()}
+  assert set(rows) == {f"P27-G{i}" for i in range(1, 11)}
+  assert all("not testable" in v for v in rows.values()), rows
+
+
+def test_gemma27b_readout_folder_is_separate_from_the_2b():
+  import re
+  for f in ("scripts/llama_readout_probe.py", "scripts/llama_freegen_check.py"):
+    line = next(l for l in open(os.path.join(ROOT, f)) if l.strip().startswith("odir = "))
+    expr = re.search(r"odir = (.*?)\s*(#|$)", line.strip()).group(1)
+    for model, want in (("gemma2_27b", "gemm27"), ("gemma2_2b", "gemm"), ("mistral7b_v03", "mist"), ("qwen25_7b", "qwen"), ("llama31_8b", "llama")):
+      a = type("A", (), {"model": model})
+      assert eval(expr, {"os": os, "ROOT": ROOT, "a": a}) == os.path.join(ROOT, "demo_out", want), (f, model)
+  assert __import__("tools.model_report", fromlist=["NEW"]).NEW["gemma2_27b"][1] == "gemm27"
+
+
+def test_gemma2b_report_unchanged_by_the_27b_entries():
+  d = tempfile.mkdtemp(); before = mtimes()
+  assert _report_with(PRE_27B, "gemma2_2b", d) == _report_with(None, "gemma2_2b", d)
   assert mtimes() == before

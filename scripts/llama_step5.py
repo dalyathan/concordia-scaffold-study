@@ -8,6 +8,7 @@ import argparse, glob, json, os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _ap = argparse.ArgumentParser(); _ap.add_argument("--model", default="llama31_8b"); _ap.add_argument("--budget-stop-h", type=float, default=None)
+_ap.add_argument("--order", default="default", choices=("default", "g27"))   # g27: GEMMA27B_PLAN.md G1 change 4 (controls before examples-25)
 _ap.add_argument("--trainer", default="harness.train_lora", choices=("harness.train_lora", "harness.train_lora_v2"))   # v2: DECISIONS.md M4
 _A = _ap.parse_args()
 MODEL = _A.model
@@ -57,8 +58,12 @@ def main():
   s1, s3 = select_b(1e-4), select_b(3e-4)
   lr = 3e-4 if s3 < s1 - 0.005 else 1e-4          # frozen rule (LLAMA_PLAN.md): lower select_B; ties within 0.005 -> 1e-4
   print(f"lr choice: select_B {s1:.4f} at 1e-4, {s3:.4f} at 3e-4 -> {lr:.0e}", flush=True)
-  for arm, n, seed in (("claude_examples", 100, 1), ("claude_examples", 100, 2), ("claude_examples", 25, 0),
-                       ("cheapest_label", 25, 0), ("cheapest_label", 100, 0), ("shuffled_claude", 100, 0)):
+  rest = (("claude_examples", 100, 1), ("claude_examples", 100, 2), ("claude_examples", 25, 0),
+          ("cheapest_label", 25, 0), ("cheapest_label", 100, 0), ("shuffled_claude", 100, 0))
+  if _A.order == "g27":
+    rest = (("claude_examples", 100, 1), ("claude_examples", 100, 2), ("cheapest_label", 100, 0), ("cheapest_label", 25, 0),
+            ("shuffled_claude", 100, 0), ("claude_examples", 25, 0))
+  for arm, n, seed in rest:
     run(arm, n, lr, seed)
   print(f"step 5 done; {gpu_hours():.2f} GPU-h in the records", flush=True)
 
