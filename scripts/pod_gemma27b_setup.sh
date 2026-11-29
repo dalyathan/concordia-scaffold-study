@@ -5,7 +5,7 @@
 set -euo pipefail
 [ -s /root/.hf_token ] && [ -s /root/.gh_token ] || { echo "STOP: /root/.hf_token and /root/.gh_token are needed"; exit 1; }
 G=$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)
-echo "$G" | grep -q "A100" && echo "$G" | grep -q "80GB" && echo "$G" | grep -qi "PCIe" || { echo "STOP: GPU is '$G', the plan pins an A100 80GB PCIe"; exit 1; }
+echo "$G" | grep -q "A100" && echo "$G" | grep -q "80GB" || { echo "STOP: GPU is '$G', the plan needs an A100 80GB (DECISIONS.md P29: SXM4 used, PCIe unavailable)"; exit 1; }
 df -BG /workspace | tail -1
 cd /workspace
 git config --global credential.helper store

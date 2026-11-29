@@ -11,7 +11,7 @@ RES=GEMMA27B_RESULTS.md
 RJ=demo_out/gemma27b_report.json
 BR=gemma27b
 export HF_HOME=/workspace/.hf_home HF_TOKEN="$(cat /root/.hf_token)" HF_HUB_ENABLE_HF_TRANSFER=0
-export CUBLAS_WORKSPACE_CONFIG=:4096:8 HARNESS_PROVIDER=runpod HARNESS_GPU_USD_PER_HOUR=${GPU_USD:-1.19} PYTHONPATH=concordia:.
+export CUBLAS_WORKSPACE_CONFIG=:4096:8 HARNESS_PROVIDER=runpod HARNESS_GPU_USD_PER_HOUR=${GPU_USD:-2.19} PYTHONPATH=concordia:.
 PY=.venv/bin/python
 say() { echo "[$(date -u +%H:%M:%S)] $*"; }
 push() { for f in runs/haggling/$M $PD harness/models/$M.yaml $RES $RJ logs/${M}_step4.jsonl; do [ -e "$f" ] && git add -A "$f"; done
@@ -25,7 +25,7 @@ H2B=$(gemm2b_hash)
 
 # ---------------- A: GPU, downloads, checks, readout
 G=$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)
-echo "$G" | grep -q "A100" && echo "$G" | grep -q "80GB" && echo "$G" | grep -qi "PCIe" || { say "STOP: GPU '$G' is not the pinned A100 80GB PCIe"; exit 1; }
+echo "$G" | grep -q "A100" && echo "$G" | grep -q "80GB" || { say "STOP: GPU '$G' is not an A100 80GB (DECISIONS.md P29)"; exit 1; }
 say "A: GPU $G; downloads"
 HF_HUB_OFFLINE=0 $PY -c "from huggingface_hub import snapshot_download as s; print(s('google/gemma-2-27b-it', revision='aaf20e6b9f4c0fcf043f6fb2a2068419086d77b0', allow_patterns=['*.json','*.safetensors','tokenizer*']))" || { say "STOP: 27B download failed"; exit 1; }
 HF_HUB_OFFLINE=0 $PY -c "from huggingface_hub import snapshot_download as s; print(s('google/gemma-2-2b-it', revision='299a8560bedf22ed1c72a8a11e7dce4a7f9f51f8', allow_patterns=['*.json','*.safetensors','tokenizer*']))" || { say "STOP: 2B download failed (anchor)"; exit 1; }
