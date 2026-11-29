@@ -63,3 +63,23 @@ R.RESULTS = os.path.join({d!r}, 'MISTRAL_r.md'); R.JSON_OUT = os.path.join({d!r}
   txt = open(os.path.join(d, "MISTRAL_r.md")).read()
   assert "MISTRAL_PREDICTIONS.md" in txt
   assert mtimes() == before
+
+
+def test_every_gemma2b_prediction_path_on_real_shaped_records():
+  out = run("""import tools.model_report as M, tools.llama_report as R
+R.configure('qwen25_7b'); R.qwen_predictions = M.gemma2b_predictions; R.three_model_table = M.five_model_table
+body, J = R.build()
+assert '## Five models' in body
+for p in J['predictions']: print(p['id'], '|', p['verdict'], '|', p['brier'])""")
+  rows = {l.split(" | ")[0]: l for l in out.strip().splitlines()}
+  assert set(rows) == {f"S{i}" for i in range(1, 15)}, rows
+  assert not any("not testable" in v for v in rows.values()), rows
+
+
+def test_mistral_report_unchanged_by_later_models():
+  d = tempfile.mkdtemp(); before = mtimes()
+  run(f"""import os, shutil, tools.model_report as M; M.configure('mistral7b_v03'); R = M.R
+shutil.copy(os.path.join({ROOT!r}, 'MISTRAL_RESULTS.md'), os.path.join({d!r}, 'r.md'))
+R.RESULTS = os.path.join({d!r}, 'r.md'); R.JSON_OUT = os.path.join({d!r}, 'r.json'); R.main([])""")
+  assert open(os.path.join(d, "r.md")).read() == open(os.path.join(ROOT, "MISTRAL_RESULTS.md")).read()
+  assert mtimes() == before

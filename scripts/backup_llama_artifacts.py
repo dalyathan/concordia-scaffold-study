@@ -15,7 +15,7 @@ sys.path.insert(0, ROOT)
 REPO = "dalyathan/concordia-scaffold-artifacts"
 # --model qwen25_7b / mistral7b_v03: the same backup for Qwen / Mistral (prefix qwen/, qwen_artifacts_manifest.json, its adapters, logs and records). Default: Llama.
 MODEL = sys.argv[sys.argv.index("--model") + 1] if "--model" in sys.argv else "llama31_8b"
-TAG = {"llama31_8b": "llama", "qwen25_7b": "qwen", "mistral7b_v03": "mistral"}[MODEL]
+TAG = {"llama31_8b": "llama", "qwen25_7b": "qwen", "mistral7b_v03": "mistral", "gemma2_2b": "gemma2b"}[MODEL]
 PROBE_DIR = "llama" if MODEL == "llama31_8b" else MODEL.split("_")[0][:4]   # where the probe scripts write (demo_out/mist for Mistral)
 PREFIX = TAG + "/"
 MANIFEST = os.path.join(ROOT, f"{TAG}_artifacts_manifest.json")

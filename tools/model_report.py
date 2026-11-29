@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import tools.llama_report as R  # noqa: E402
 
-NEW = {"mistral7b_v03": ("Mistral", "mist")}   # model -> (name, readout dir under demo_out/, as the probe scripts write it)
+NEW = {"mistral7b_v03": ("Mistral", "mist"), "gemma2_2b": ("Gemma2B", "gemm")}   # model -> (name, readout dir under demo_out/, as the probe scripts write it)
 
 
 def configure(model):
@@ -23,8 +23,8 @@ def configure(model):
   R.RESULTS = os.path.join(ROOT, f"{name.upper()}_RESULTS.md")
   R.JSON_OUT = os.path.join(ROOT, "demo_out", f"{name.lower()}_report.json")
   R.READOUT_DIR = os.path.join(ROOT, "demo_out", rdir)
-  R.qwen_predictions = mistral_predictions
-  R.three_model_table = four_model_table
+  R.qwen_predictions = {"mistral7b_v03": mistral_predictions, "gemma2_2b": gemma2b_predictions}[model]
+  R.three_model_table = {"mistral7b_v03": four_model_table, "gemma2_2b": five_model_table}[model]
   build = R.build
   def relabelled():   # labels the frozen tool hard-codes for Qwen (G2 Mistral, DECISIONS.md M6); numbers untouched
     body, J = build()
@@ -68,6 +68,103 @@ def four_model_table(arms, L, gem, J):
     out.append(f"| {nm} | {R.f3(g)} | {R.f3(l_)} | {R.f3(q)} | {R.f3(m)} |")
     J[f"four_models/{nm}"] = {"gemma_a10g": g, "llama": l_, "qwen": q, R.NAME.lower(): m}
   return out + [""]
+
+
+def five_model_table(arms, L, gem, J):
+  """Gemma 2 9B (stored records), Llama, Qwen, Mistral and this model on the same tune cells (GEMMA2B_PLAN.md); each LoRA arm at that model's lr."""
+  lr = lambda m: json.load(open(os.path.join(ROOT, "demo_out", f"{m}_report.json")))["lr_choice"]["chosen"]
+  others = [("Llama", "llama31_8b", lr("llama")), ("Qwen", "qwen25_7b", lr("qwen")), ("Mistral", "mistral7b_v03", lr("mistral"))]
+  gm = lambda *names: (float(R.np.mean([R.Arm([gem[n]], n).mean() for n in names])) if all(n in gem for n in names) else None)
+  gs = lambda arm, seeds, gpu_: [f"legacy-gemma-{arm}-tune-s{s_}-{gpu_}" for s_ in seeds]
+  om = lambda model, solver, seed=None: (lambda a: a.mean() if a else None)(R.other_model_arm(model, solver, seed))
+  me = lambda key: L[key].mean() if key in L else None
+  P, S, C = arms.get(("plain", "tune")), arms.get(("baseline:stated_cost_rule", "tune")), arms.get(("baseline:cheapest", "tune"))
+  lo = lambda arm, n, lr_: f"lora:{arm}_n{n}_lr{lr_:.0e}"
+  rows = [("plain", gm("legacy-plain-tune-s0"), *[om(m, "plain") for _, m, _ in others], P and P.mean()),
+          ("always-cheapest (no model)", *[C and C.mean()] * (len(others) + 2)),
+          ("stated-cost rule (no model)", *[S and S.mean()] * (len(others) + 2))]
+  for n in R.NOTES:
+    a = arms.get((f"notes:{n}", "tune"))
+    rows.append((R.NOTE_LABEL[n], gm(f"legacy-gemma-notes_{n}-tune-s0-a10g"), *[om(m, f"notes:{n}") for _, m, _ in others], a and a.mean()))
+  for lab, arm, n, seeds, key in (("examples-100, 3-seed mean", "claude_examples", 100, None, "ex100"), ("examples-25, seed 0", "claude_examples", 25, 0, "examples-25"),
+                                  ("cheapest-label N=25", "cheapest_label", 25, None, "cheapest-label N=25"),
+                                  ("cheapest-label N=100", "cheapest_label", 100, None, "cheapest-label N=100"),
+                                  ("scrambled N=100", "shuffled_claude", 100, None, "scrambled N=100")):
+    gseeds = (0, 1, 2) if n == 100 and arm == "claude_examples" else (0,)
+    rows.append((lab, gm(*gs(f"{arm}_n{n}", gseeds, "a10g")), *[om(m, lo(arm, n, l_), seeds) for _, m, l_ in others], me(key)))
+  U = arms.get(("uniform", "tune"))
+  out = [f"## Five models on the same 42 tune cells: Gemma 2 9B, Llama 3.1 8B, Qwen 2.5 7B, Mistral 7B, {R.NAME}", "",
+         f"Gemma 2 9B: imported records of the pre-refactor code (A10G). The others: harness, A40, at each model's chosen lr ("
+         + ", ".join(f"{nm} {l_:.0e}" for nm, _, l_ in others) + f", {R.NAME} {J.get('lr_choice', {}).get('chosen', float('nan')):.0e}). "
+         f"Uniform guessing: {R.f3(U and U.mean())}. Code check: {R.LIMITATION}. Framing differs by model: Gemma 2 9B, Mistral and {R.NAME} have no system role; "
+         f"Llama and Qwen get a real system message. Mistral was trained with harness/train_lora_v2.py (DECISIONS.md M4), the others with harness/train_lora.py. "
+         f"The assistant prefix used for each model is in its readout table. All values are forced-choice letters.", "",
+         f"| arm | Gemma 2 9B A10G | " + " | ".join(f"{nm} A40" for nm, _, _ in others) + f" | {R.NAME} A40 |", "| --- |" + " --- |" * (len(others) + 2)]
+  for row in rows:
+    out.append(f"| {row[0]} | " + " | ".join(R.f3(v) for v in row[1:]) + " |")
+    J[f"five_models/{row[0]}"] = dict(zip(["gemma2_9b_a10g"] + [m for _, m, _ in others] + [R.MODEL], row[1:]))
+  return out + [""]
+
+
+def gemma2b_predictions(arms, L, gem, J):
+  """GEMMA2B_PREDICTIONS.md S1-S14, each by its own definition (Qwen precedence for ranges; a Brier term on every stated event)."""
+  P, U, CH = arms.get(("plain", "tune")), arms.get(("uniform", "tune")), arms.get(("baseline:cheapest", "tune"))
+  e, S, C100, e25 = L.get("ex100"), L.get("scrambled N=100"), L.get("cheapest-label N=100"), L.get("examples-25")
+  res = []
+
+  def rng(lo, hi, t):
+    if t is None:
+      return "not testable"
+    if any(t[1] <= x <= t[2] for x in (lo, hi) if x is not None):
+      return "UNCLEAR"
+    return "HELD" if (lo is None or t[0] >= lo) and (hi is None or t[0] <= hi) else "FAILED"
+  br = lambda p, o: f"{(p - (1.0 if o else 0.0)) ** 2:.3f} (p {p}, outcome {'yes' if o else 'no'})"
+  nt = "not testable (not run)"
+  m0 = J.get("readout/probe_train_noprefix.json")
+  res.append(("S1", "needs a prefix: unprefixed train-probe mass < 0.95 (p 0.25)", f"{m0:.4f}" if m0 is not None else "-", "probability only" if m0 is not None else nt,
+              br(0.25, m0 < 0.95) if m0 is not None else "-"))
+  if P:
+    t = R.ci_mean(P.soft, P.case)
+    res.append(("S2", "plain 0.8-1.6 (p 0.7)", R.fci(t), rng(0.8, 1.6, t), br(0.7, 0.8 <= t[0] <= 1.6)))
+    res.append(("S3", "plain worse than Gemma 2 9B plain (0.657) by >= 0.15 (p 0.75)", f"{P.mean():.3f}", "probability only", br(0.75, P.mean() - 0.657 >= 0.15)))
+    res.append(("S4", "plain worse than uniform (p 0.35)", f"plain {P.mean():.3f}; uniform {R.f3(U and U.mean())}", "probability only", br(0.35, bool(U) and P.mean() > U.mean())))
+  dm = J.get("diff/tune/notes:method_original", {}).get("minus_plain")
+  if dm:
+    res.append(("S5", "written rule lowers regret: written minus plain interval below 0 (p 0.6)", R.fci(dm), "probability only", br(0.6, dm[2] < 0)))
+  W, M = arms.get(("notes:wrong_rule", "tune")), arms.get(("notes:method_original", "tune"))
+  if W and M:
+    res.append(("S6", "wrong rule <= written rule, point estimates (p 0.5)", f"wrong {W.mean():.3f}; written {M.mean():.3f}", "probability only", br(0.5, W.mean() <= M.mean())))
+  if e:
+    t = R.ci_mean(e.soft, e.case)
+    res.append(("S7", "examples-100 0.03-0.20 (p 0.75)", R.fci(t), rng(0.03, 0.20, t), br(0.75, 0.03 <= t[0] <= 0.20)))
+    if P:
+      res.append(("S8", "every examples-100 seed below plain (p 0.95)", ", ".join(f"{v:.3f}" for v in e.seed_soft), "probability only", br(0.95, all(v < P.mean() for v in e.seed_soft))))
+    res.append(("S9", "examples-100 mean above Gemma 2 9B's 0.032 (p 0.75)", f"{e.mean():.3f}", "probability only", br(0.75, e.mean() > 0.032)))
+    if S:
+      res.append(("S10", "scrambled at least 0.15 worse than examples-100 (p 0.9)", f"{S.mean() - e.mean():+.3f}", "probability only", br(0.9, S.mean() - e.mean() >= 0.15)))
+  if C100 and CH:
+    res.append(("S11", "cheapest-label N=100 within 0.01 of always-cheapest (p 0.85)", f"{C100.mean():.3f} vs {CH.mean():.3f}", "probability only",
+                br(0.85, abs(C100.mean() - CH.mean()) <= 0.01)))
+  if e:
+    fails = len({r["seed"] for r in e.recs for x in r["cases"] if x["cid"] == "planted-nocost" and not x["planted_ok"]})
+    res.append(("S12", "examples-100 fail planted no-cost in >= 2 of 3 seeds (p 0.75)", f"{fails} of {len(e.recs)} fail", "probability only", br(0.75, fails >= 2)))
+    if e25:
+      res.append(("S13", "examples-25 within 0.05 of the examples-100 mean (p 0.5)", f"{e25.mean():.3f} vs {e.mean():.3f}", "probability only",
+                  br(0.5, abs(e25.mean() - e.mean()) <= 0.05)))
+  fg = J.get("freegen")
+  res.append(("S14", "plain free-answer agreement < 0.70 (p 0.65); agreement on parsed answers (letter-parsed and parse rate alongside)",
+              f"{fg['agreement_on_parsed']:.2f} (letter-parsed {R.f3(fg.get('agreement_on_letter_parsed'))}, parse rate {R.f3(fg.get('parse_rate'))})" if fg else "-",
+              "probability only" if fg else nt, br(0.65, fg["agreement_on_parsed"] < 0.70) if fg else "-"))
+  briers = [float(r[4].split()[0]) for r in res if r[4] != "-"]
+  J["predictions"] = [dict(zip(("id", "statement", "observed", "verdict", "brier"), r)) for r in res]
+  J["predictions_brier_mean"] = sum(briers) / len(briers) if briers else None
+  out = [f"## Predictions ({R.NAME.upper()}_PREDICTIONS.md), scored mechanically", "",
+         "Each item by its own definition. Ranges use the Qwen precedence (UNCLEAR whenever the 95% interval contains a range edge, else HELD if the point is inside, "
+         "else FAILED); every item also gets a Brier term on its stated event (lower is better; 0.25 = a coin flip at p 0.5). S1 is scored on the unprefixed train probe.", "",
+         "| id | statement | observed | range verdict | Brier |", "| --- | --- | --- | --- | --- |"]
+  out += [f"| {a} | {b} | {c} | {d} | {e_} |" for a, b, c, d, e_ in res]
+  out += ["", f"Mean Brier over scored items: {R.f3(J['predictions_brier_mean'])} (descriptive: several items move together, so this is not a calibration claim).", ""]
+  return out
 
 
 def mistral_predictions(arms, L, gem, J):
