@@ -1,0 +1,45 @@
+{
+ "note": "GEMMA27B_PLAN.md G1 change 2 (rule-4 deviation, DECISIONS.md P27); descriptive",
+ "arms": [
+  {
+   "label": "plain s0",
+   "record": "runs/haggling/gemma2_2b/plain-tune-s0-20261129T055137185491Z.json",
+   "max_abs_dp": 0.03617413730676544,
+   "mean_abs_dp": 0.005753808867135439,
+   "n_cases": 88,
+   "soft_a100": 1.0333280246055376,
+   "soft_a40": 1.0360747830407666,
+   "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+   "label": "examples-100 s0",
+   "record": "runs/haggling/gemma2_2b/lora_claude_examples_n100_lr1e-04-tune-s0-20261129T062552116751Z.json",
+   "max_abs_dp": 0.08099753562862921,
+   "mean_abs_dp": 0.0018660684448413567,
+   "n_cases": 88,
+   "soft_a100": 0.10333715992842403,
+   "soft_a40": 0.10309183254437763,
+   "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+   "label": "examples-100 s1",
+   "record": "runs/haggling/gemma2_2b/lora_claude_examples_n100_lr1e-04-tune-s1-20261129T064905135045Z.json",
+   "max_abs_dp": 0.021184448407886913,
+   "mean_abs_dp": 0.0009100469005210312,
+   "n_cases": 88,
+   "soft_a100": 0.054676856843892084,
+   "soft_a40": 0.05469674912754394,
+   "gpu": "NVIDIA A100-SXM4-80GB"
+  },
+  {
+   "label": "examples-100 s2",
+   "record": "runs/haggling/gemma2_2b/lora_claude_examples_n100_lr1e-04-tune-s2-20261129T070035619081Z.json",
+   "max_abs_dp": 0.03882506077318128,
+   "mean_abs_dp": 0.0011269999922499444,
+   "n_cases": 88,
+   "soft_a100": 0.02295018609073271,
+   "soft_a40": 0.023256577664298332,
+   "gpu": "NVIDIA A100-SXM4-80GB"
+  }
+ ]
+}
