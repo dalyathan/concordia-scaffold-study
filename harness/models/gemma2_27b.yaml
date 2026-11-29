@@ -13,5 +13,6 @@ layer_module: model.layers.{i}    # relative to the HF *ForCausalLM object: lm.m
 final_norm_module: model.norm
 lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
 generation_end_tokens: [<end_of_turn>]
-verified: []                      # tools/model_checks.py --write adds the facts it confirmed against the hub files (run on the pod)
+assistant_prefix: "Answer: ("   # GEMMA27B_PLAN.md readout rule (as GEMMA2B_PLAN.md): the unprefixed train probe failed (demo_out/gemm27/probe_train_noprefix.json)
+verified: ['tokenizer', 'chat_template', 'num_layers', 'hidden_size']                      # tools/model_checks.py --write adds the facts it confirmed against the hub files (run on the pod)
 notes: "Gemma 2 27B (GEMMA27B_PLAN.md). Same tokenizer and template as the 2B and 9B; letter ids to be re-verified by model_checks on the pod. Needs an 80 GB GPU."
