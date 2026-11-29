@@ -149,3 +149,39 @@ def test_gemma2b_report_unchanged_by_the_27b_entries():
   d = tempfile.mkdtemp(); before = mtimes()
   assert _report_with(PRE_27B, "gemma2_2b", d) == _report_with(None, "gemma2_2b", d)
   assert mtimes() == before
+
+
+def test_every_qwen32b_prediction_path_on_real_shaped_records():
+  out = run("""import tools.model_report as M, tools.llama_report as R
+R.configure('qwen25_7b'); R.qwen_predictions = M.qwen32b_predictions; R.three_model_table = M.seven_model_table
+body, J = R.build()
+assert '## Seven models' in body and 'Gemma 27B' in body
+for p in J['predictions']: print(p['id'], '|', p['verdict'], '|', p['brier'])""")
+  rows = {l.split(" | ")[0]: l for l in out.strip().splitlines()}
+  assert set(rows) == {f"Q32-{i}" for i in range(1, 12)}, rows
+  assert [k for k, v in rows.items() if "not testable" in v] == ["Q32-10"], rows      # no memory_smoke.json for the 32B yet
+
+
+def test_qwen32b_cut_arms_are_not_testable():
+  out = run("""import tools.model_report as M
+class Cut(dict):
+  def get(self, k, d=None): return None if k in ('ex100', 'scrambled N=100') else dict.get(self, k, d)
+J = {}
+M.qwen32b_predictions({}, Cut(), {}, J)
+for p in J['predictions']: print(p['id'], '|', p['verdict'])""")
+  rows = {l.split(" | ")[0]: l for l in out.strip().splitlines()}
+  assert set(rows) == {f"Q32-{i}" for i in range(1, 12)}
+  assert all("not testable" in v for v in rows.values()), rows
+
+
+def test_qwen32b_memory_item_reads_the_smoke_file():
+  out = run("""import json, os, tempfile, tools.model_report as M
+d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, 'demo_out', 'qwen32'))
+M.ROOT = d
+for smoke in ({'peak_gb': 70.1, 'total_gb': 85.1}, {'oom': 'x'}):
+  json.dump(smoke, open(os.path.join(d, 'demo_out', 'qwen32', 'memory_smoke.json'), 'w'))
+  J = {}; M.qwen32b_predictions({}, {}, {}, J)
+  print([p['observed'] + ' | ' + p['brier'] for p in J['predictions'] if p['id'] == 'Q32-10'][0])""")
+  a, b = out.strip().splitlines()[-2:]
+  assert a.startswith("peak 70.1 of 85.1 GB") and "0.090 (p 0.7, outcome yes)" in a, a
+  assert b.startswith("out of memory") and "0.490 (p 0.7, outcome no)" in b, b

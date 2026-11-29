@@ -1,0 +1,18 @@
+name: qwen25_32b
+hf_id: Qwen/Qwen2.5-32B-Instruct
+revision: 5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd   # hub main on 2026-11-29 (Apache 2.0, ungated)
+dtype: bfloat16
+attn_implementation: sdpa
+chat_template: chatml
+system_role: true
+answer_letters: [a, b, c, d, e]
+answer_letter_token_ids: [64, 65, 66, 67, 68]     # the 7B's ids (same tokenizer); tools/model_checks.py --write re-verifies them on the pod
+num_layers: 64
+hidden_size: 5120
+layer_module: model.layers.{i}    # relative to the HF *ForCausalLM object: lm.model.layers[i]
+final_norm_module: model.norm
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+generation_end_tokens: [<|im_end|>]
+assistant_prefix: "Answer: ("   # QWEN32B_PLAN.md readout rule: the 7B needed it; the pod probe decides, and the driver keeps this line only if the unprefixed train probe fails
+verified: ['tokenizer', 'chat_template', 'num_layers', 'hidden_size']
+notes: "Qwen 2.5 32B Instruct (QWEN32B_PLAN.md). Same tokenizer and template as the 7B; about 65 GB of bf16 weights, so an 80 GB GPU; the memory smoke runs first."

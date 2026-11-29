@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import tools.llama_report as R  # noqa: E402
 
-NEW = {"mistral7b_v03": ("Mistral", "mist"), "gemma2_2b": ("Gemma2B", "gemm"), "gemma2_27b": ("Gemma27B", "gemm27")}   # 27B readout: demo_out/gemm27 (GEMMA27B_PLAN.md G1 change 7)   # model -> (name, readout dir under demo_out/, as the probe scripts write it)
+NEW = {"mistral7b_v03": ("Mistral", "mist"), "gemma2_2b": ("Gemma2B", "gemm"), "gemma2_27b": ("Gemma27B", "gemm27"), "qwen25_32b": ("Qwen32B", "qwen32")}   # 27B readout: demo_out/gemm27 (GEMMA27B_PLAN.md G1 change 7)   # model -> (name, readout dir under demo_out/, as the probe scripts write it)
 
 
 def configure(model):
@@ -23,8 +23,8 @@ def configure(model):
   R.RESULTS = os.path.join(ROOT, f"{name.upper()}_RESULTS.md")
   R.JSON_OUT = os.path.join(ROOT, "demo_out", f"{name.lower()}_report.json")
   R.READOUT_DIR = os.path.join(ROOT, "demo_out", rdir)
-  R.qwen_predictions = {"mistral7b_v03": mistral_predictions, "gemma2_2b": gemma2b_predictions, "gemma2_27b": gemma27b_predictions}[model]
-  R.three_model_table = {"mistral7b_v03": four_model_table, "gemma2_2b": five_model_table, "gemma2_27b": six_model_table}[model]
+  R.qwen_predictions = {"mistral7b_v03": mistral_predictions, "gemma2_2b": gemma2b_predictions, "gemma2_27b": gemma27b_predictions, "qwen25_32b": qwen32b_predictions}[model]
+  R.three_model_table = {"mistral7b_v03": four_model_table, "gemma2_2b": five_model_table, "gemma2_27b": six_model_table, "qwen25_32b": seven_model_table}[model]
   build = R.build
   def relabelled():   # labels the frozen tool hard-codes for Qwen (G2 Mistral, DECISIONS.md M6); numbers untouched
     body, J = build()
@@ -281,6 +281,44 @@ def six_model_table(arms, L, gem, J):
   return out + [""]
 
 
+def seven_model_table(arms, L, gem, J):
+  """Gemma 2 9B (stored records), Llama, Qwen 7B, Mistral, Gemma 2B, Gemma 27B and this model on the same tune cells (QWEN32B_PLAN.md), with the GPU per column.
+  The 27B and the 32B ran on an A100 80GB, the others on the A40 (9B: A10G): cross-model comparisons are on means only, labelled "A100 vs A40" (rule 4)."""
+  lr = lambda m: json.load(open(os.path.join(ROOT, "demo_out", f"{m}_report.json")))["lr_choice"]["chosen"]
+  others = [("Llama", "llama31_8b", lr("llama")), ("Qwen", "qwen25_7b", lr("qwen")), ("Mistral", "mistral7b_v03", lr("mistral")), ("Gemma 2B", "gemma2_2b", lr("gemma2b")), ("Gemma 27B", "gemma2_27b", lr("gemma27b"))]
+  gm = lambda *names: (float(R.np.mean([R.Arm([gem[n]], n).mean() for n in names])) if all(n in gem for n in names) else None)
+  gs = lambda arm, seeds, gpu_: [f"legacy-gemma-{arm}-tune-s{s_}-{gpu_}" for s_ in seeds]
+  om = lambda model, solver, seed=None: (lambda a: a.mean() if a else None)(R.other_model_arm(model, solver, seed))
+  me = lambda key: L[key].mean() if key in L else None
+  P, S, C = arms.get(("plain", "tune")), arms.get(("baseline:stated_cost_rule", "tune")), arms.get(("baseline:cheapest", "tune"))
+  lo = lambda arm, n, lr_: f"lora:{arm}_n{n}_lr{lr_:.0e}"
+  rows = [("plain", gm("legacy-plain-tune-s0"), *[om(m, "plain") for _, m, _ in others], P and P.mean()),
+          ("always-cheapest (no model)", *[C and C.mean()] * (len(others) + 2)),
+          ("stated-cost rule (no model)", *[S and S.mean()] * (len(others) + 2))]
+  for n in R.NOTES:
+    a = arms.get((f"notes:{n}", "tune"))
+    rows.append((R.NOTE_LABEL[n], gm(f"legacy-gemma-notes_{n}-tune-s0-a10g"), *[om(m, f"notes:{n}") for _, m, _ in others], a and a.mean()))
+  for lab, arm, n, seeds, key in (("examples-100, 3-seed mean", "claude_examples", 100, None, "ex100"), ("examples-25, seed 0", "claude_examples", 25, 0, "examples-25"),
+                                  ("cheapest-label N=25", "cheapest_label", 25, None, "cheapest-label N=25"),
+                                  ("cheapest-label N=100", "cheapest_label", 100, None, "cheapest-label N=100"),
+                                  ("scrambled N=100", "shuffled_claude", 100, None, "scrambled N=100")):
+    gseeds = (0, 1, 2) if n == 100 and arm == "claude_examples" else (0,)
+    rows.append((lab, gm(*gs(f"{arm}_n{n}", gseeds, "a10g")), *[om(m, lo(arm, n, l_), seeds) for _, m, l_ in others], me(key)))
+  U = arms.get(("uniform", "tune"))
+  out = [f"## Seven models on the same 42 tune cells: Gemma 2 9B, Llama 3.1 8B, Qwen 2.5 7B, Mistral 7B, Gemma 2 2B, Gemma 2 27B, {R.NAME}", "",
+         f"GPU per column: Gemma 2 9B imported records of the pre-refactor code (A10G); Llama, Qwen 7B, Mistral and Gemma 2B harness on the A40; Gemma 27B and {R.NAME} harness on an "
+         f"A100 80GB (NEW_MODEL_RULES rule 4: compare with the A40 models on means only, \"A100 vs A40\"; the A100 anchor rescoring of Gemma 2B is in GEMMA27B_RESULTS.md). "
+         f"Each model at its chosen lr (" + ", ".join(f"{nm} {l_:.0e}" for nm, _, l_ in others) + f", {R.NAME} {J.get('lr_choice', {}).get('chosen', float('nan')):.0e}). "
+         f"Uniform guessing: {R.f3(U and U.mean())}. Code check: {R.LIMITATION}. Framing differs by model: the Gemma models and Mistral have no system role; "
+         f"Llama and Qwen get a real system message. Mistral was trained with harness/train_lora_v2.py (DECISIONS.md M4), the others with harness/train_lora.py. "
+         f"The assistant prefix used for each model is in its readout table. All values are forced-choice letters.", "",
+         f"| arm | Gemma 2 9B A10G | " + " | ".join(f"{nm} {'A100' if nm == 'Gemma 27B' else 'A40'}" for nm, _, _ in others) + f" | {R.NAME} A100 |", "| --- |" + " --- |" * (len(others) + 2)]
+  for row in rows:
+    out.append(f"| {row[0]} | " + " | ".join(R.f3(v) for v in row[1:]) + " |")
+    J[f"seven_models/{row[0]}"] = dict(zip(["gemma2_9b_a10g"] + [m for _, m, _ in others] + [R.MODEL], row[1:]))
+  return out + [""]
+
+
 def gemma27b_predictions(arms, L, gem, J):
   """GEMMA27B_PREDICTIONS.md G1-G10 (ids prefixed P27- in the output, G1 change), each by its own definition; an arm cut by the budget stop is not testable."""
   P, ST = arms.get(("plain", "tune")), arms.get(("baseline:stated_cost_rule", "tune"))
@@ -333,6 +371,89 @@ def gemma27b_predictions(arms, L, gem, J):
          "Each item by its own definition. Ranges use the Qwen precedence (UNCLEAR whenever the 95% interval contains a range edge, else HELD if the point is inside, "
          "else FAILED); every item also gets a Brier term on its stated event. An item resting on an arm the budget stop cut is \"not testable\". "
          "P27-G1 is scored on the unprefixed train probe. P27-G3 compares an A100 mean with an A10G record (means only).", "",
+         "| id | statement | observed | range verdict | Brier |", "| --- | --- | --- | --- | --- |"]
+  out += [f"| {a} | {b} | {c} | {d} | {e_} |" for a, b, c, d, e_ in res]
+  out += ["", f"Mean Brier over scored items: {R.f3(J['predictions_brier_mean'])} (descriptive: several items move together, so this is not a calibration claim).", ""]
+  return out
+
+
+def main(argv):
+  model = argv[argv.index("--model") + 1] if "--model" in argv else "llama31_8b"
+  if model not in NEW:
+    return R.main(argv)
+  configure(model)
+  rest = [a for i, a in enumerate(argv) if a != "--model" and (i == 0 or argv[i - 1] != "--model")]
+  rc = R.main(rest)
+  assert R.MODEL == model and os.path.basename(R.RESULTS).startswith(NEW[model][0].upper()), "report was reconfigured"
+  return rc
+
+
+if __name__ == "__main__":
+  sys.exit(main(sys.argv[1:]))
+
+
+def qwen32b_predictions(arms, L, gem, J):
+  """QWEN32B_PREDICTIONS.md Q32-1..Q32-11, each by its own definition; an arm cut by the budget stop is not testable."""
+  P, ST = arms.get(("plain", "tune")), arms.get(("baseline:stated_cost_rule", "tune"))
+  e, S = L.get("ex100"), L.get("scrambled N=100")
+  res = []
+
+  def rng(lo, hi, t):
+    if t is None:
+      return "not testable"
+    if any(t[1] <= x <= t[2] for x in (lo, hi) if x is not None):
+      return "UNCLEAR"
+    return "HELD" if (lo is None or t[0] >= lo) and (hi is None or t[0] <= hi) else "FAILED"
+  br = lambda p, o: f"{(p - (1.0 if o else 0.0)) ** 2:.3f} (p {p}, outcome {'yes' if o else 'no'})"
+  nt = "not testable (not run)"
+  m0 = J.get("readout/probe_train_noprefix.json")
+  res.append(("Q32-1", "needs a prefix: unprefixed train-probe mass < 0.95 (p 0.85)", f"{m0:.4f}" if m0 is not None else "-", "probability only" if m0 is not None else nt,
+              br(0.85, m0 < 0.95) if m0 is not None else "-"))
+  if P:
+    t = R.ci_mean(P.soft, P.case)
+    res.append(("Q32-2", "plain 0.40-1.30 (p 0.65)", R.fci(t), rng(0.40, 1.30, t), br(0.65, 0.40 <= t[0] <= 1.30)))
+    res.append(("Q32-3", "plain better than plain Qwen 2.5 7B 1.666 (p 0.85; A100 vs A40, means only)", f"{P.mean():.3f}", "probability only", br(0.85, P.mean() < 1.666)))
+  else:
+    res += [("Q32-2", "plain 0.40-1.30 (p 0.65)", "-", nt, "-"), ("Q32-3", "plain better than plain Qwen 2.5 7B 1.666 (p 0.85)", "-", nt, "-")]
+  dm = J.get("diff/tune/notes:method_original", {}).get("minus_plain")
+  res.append(("Q32-4", "written rule lowers regret: written minus plain interval below 0 (p 0.5)", R.fci(dm) if dm else "-", "probability only" if dm else nt,
+              br(0.5, dm[2] < 0) if dm else "-"))
+  W, M = arms.get(("notes:wrong_rule", "tune")), arms.get(("notes:method_original", "tune"))
+  res.append(("Q32-5", "wrong rule <= written rule, point estimates (p 0.4)", f"wrong {W.mean():.3f}; written {M.mean():.3f}" if W and M else "-",
+              "probability only" if W and M else nt, br(0.4, W.mean() <= M.mean()) if W and M else "-"))
+  ok3 = bool(e) and len(e.recs) == 3          # single-seed arms are point-only; a 3-seed item needs all three seeds (G1 change)
+  if ok3:
+    t = R.ci_mean(e.soft, e.case)
+    res.append(("Q32-6", "examples-100, 3-seed mean 0.01-0.10 (p 0.7)", R.fci(t), rng(0.01, 0.10, t), br(0.7, 0.01 <= t[0] <= 0.10)))
+    res.append(("Q32-7", "every examples-100 seed below plain (p 0.9)", ", ".join(f"{v:.3f}" for v in e.seed_soft), "probability only" if P else nt,
+                br(0.9, all(v < P.mean() for v in e.seed_soft)) if P else "-"))
+    fails = len({r["seed"] for r in e.recs for x in r["cases"] if x["cid"] == "planted-nocost" and not x["planted_ok"]})
+    res.append(("Q32-8", "examples-100 fail planted no-cost in >= 2 of 3 seeds (p 0.6)", f"{fails} of 3 fail", "probability only", br(0.6, fails >= 2)))
+  else:
+    k = len(e.recs) if e else 0
+    res += [(i, s_, "-", f"not testable ({k} of 3 seeds)", "-") for i, s_ in (("Q32-6", "examples-100, 3-seed mean 0.01-0.10 (p 0.7)"),
+            ("Q32-7", "every examples-100 seed below plain (p 0.9)"), ("Q32-8", "examples-100 fail planted no-cost in >= 2 of 3 seeds (p 0.6)"))]
+  res.append(("Q32-9", "scrambled N=100 at least 0.15 worse than examples-100 (p 0.8)", f"{S.mean() - e.mean():+.3f}" if S and ok3 else "-",
+              "probability only" if S and ok3 else nt, br(0.8, S.mean() - e.mean() >= 0.15) if S and ok3 else "-"))
+  ms = os.path.join(ROOT, "demo_out", "qwen32", "memory_smoke.json")
+  if os.path.exists(ms):
+    M_ = json.load(open(ms)); fits = ("oom" not in M_) and M_.get("peak_gb", 1e9) < M_.get("total_gb", 0)
+    res.append(("Q32-10", "the 32B training step fits in 80 GB without quantisation (p 0.7)", f"peak {M_.get('peak_gb', float('nan')):.1f} of {M_.get('total_gb', float('nan')):.1f} GB" if "oom" not in M_ else "out of memory",
+                "probability only", br(0.7, fits)))
+  else:
+    res.append(("Q32-10", "the 32B training step fits in 80 GB without quantisation (p 0.7)", "-", nt, "-"))
+  if ok3:
+    sp = max(e.seed_soft) - min(e.seed_soft)
+    res.append(("Q32-11", "examples-100 seed spread (max minus min) at most 0.05 (p 0.5)", f"{sp:.3f}", "probability only", br(0.5, sp <= 0.05)))
+  else:
+    res.append(("Q32-11", "examples-100 seed spread (max minus min) at most 0.05 (p 0.5)", "-", f"not testable ({len(e.recs) if e else 0} of 3 seeds)", "-"))
+  briers = [float(r[4].split()[0]) for r in res if r[4] != "-"]
+  J["predictions"] = [dict(zip(("id", "statement", "observed", "verdict", "brier"), r)) for r in res]
+  J["predictions_brier_mean"] = sum(briers) / len(briers) if briers else None
+  out = [f"## Predictions (QWEN32B_PREDICTIONS.md, ids Q32-), scored mechanically", "",
+         "Each item by its own definition. Ranges use the Qwen precedence (UNCLEAR whenever the 95% interval contains a range edge, else HELD if the point is inside, "
+         "else FAILED); every item also gets a Brier term on its stated event. An item resting on an arm the budget stop cut is \"not testable\". "
+         "Q32-1 is scored on the unprefixed train probe. Q32-3 compares an A100 mean with an A40 record (means only). Q32-10 reads demo_out/qwen32/memory_smoke.json.", "",
          "| id | statement | observed | range verdict | Brier |", "| --- | --- | --- | --- | --- |"]
   out += [f"| {a} | {b} | {c} | {d} | {e_} |" for a, b, c, d, e_ in res]
   out += ["", f"Mean Brier over scored items: {R.f3(J['predictions_brier_mean'])} (descriptive: several items move together, so this is not a calibration claim).", ""]

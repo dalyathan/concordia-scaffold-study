@@ -31,3 +31,18 @@ def test_backup_prefixes():
     out = subprocess.run([sys.executable, "-c", "import sys; sys.argv=['x','--model',%r]; __file__='scripts/backup_llama_artifacts.py'; exec(open(__file__).read().split('def sha')[0]); print(TAG, PROBE_DIR)" % model],
                          cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
     assert out == [tag, probe], (model, out)
+
+
+def test_qwen32b_prefixes_and_readout_folder():
+  for model, tag, probe in (("qwen25_32b", "qwen32b", "qwen32"), ("qwen25_7b", "qwen", "qwen")):
+    out = subprocess.run([sys.executable, "-c", "import sys; sys.argv=['x','--model',%r]; __file__='scripts/backup_llama_artifacts.py'; exec(open(__file__).read().split('def sha')[0]); print(TAG, PROBE_DIR)" % model],
+                         cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+    assert out == [tag, probe], (model, out)
+  for f in ("scripts/llama_readout_probe.py", "scripts/llama_freegen_check.py"):
+    assert '"qwen25_32b": "qwen32"' in open(os.path.join(ROOT, f)).read()
+
+
+def test_qwen32b_spec_loads():
+  out = subprocess.run([sys.executable, "-c", "from harness import modelspec as m; s = m.load('qwen25_32b'); print(s.num_layers, s.hidden_size, s.revision[:8], s.assistant_prefix)"],
+                       cwd=ROOT, env=dict(os.environ, PYTHONPATH=ROOT), capture_output=True, text=True, check=True).stdout.split()
+  assert out[:3] == ["64", "5120", "5ede1c97"], out

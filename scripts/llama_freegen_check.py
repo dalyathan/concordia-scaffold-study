@@ -72,7 +72,7 @@ def main():
          "generation": {"do_sample": False, "max_new_tokens": 64, **GEN}, "adapter": a.adapter, "gpu_seconds": time.time() - t0, "rows": rows}
   if not descriptive:
     out.update({"thresholds": {"agree": THRESH_AGREE, "parse": THRESH_PARSE}, "pass": ok})
-  odir = os.path.join(ROOT, "demo_out", "llama" if a.model == "llama31_8b" else {"gemma2_27b": "gemm27"}.get(a.model, a.model.split("_")[0][:4]))   # 27B apart from the 2B (GEMMA27B_PLAN.md G1 change 7)   # demo_out/llama, demo_out/qwen
+  odir = os.path.join(ROOT, "demo_out", "llama" if a.model == "llama31_8b" else {"gemma2_27b": "gemm27", "qwen25_32b": "qwen32"}.get(a.model, a.model.split("_")[0][:4]))   # 27B apart from the 2B (GEMMA27B_PLAN.md G1 change 7)   # demo_out/llama, demo_out/qwen
   os.makedirs(odir, exist_ok=True)
   name = "freegen_check.json" if not a.adapter else f"freegen_check_{os.path.basename(a.adapter.rstrip('/'))}.json"
   out["model"] = a.model
