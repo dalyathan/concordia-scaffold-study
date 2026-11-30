@@ -159,11 +159,13 @@ assert '## Seven models' in body and 'Gemma 27B' in body
 for p in J['predictions']: print(p['id'], '|', p['verdict'], '|', p['brier'])""")
   rows = {l.split(" | ")[0]: l for l in out.strip().splitlines()}
   assert set(rows) == {f"Q32-{i}" for i in range(1, 12)}, rows
-  assert [k for k, v in rows.items() if "not testable" in v] == ["Q32-10"], rows      # no memory_smoke.json for the 32B yet
+  smoke = os.path.exists(os.path.join(ROOT, "demo_out", "qwen32", "memory_smoke.json"))
+  assert [k for k, v in rows.items() if "not testable" in v] == ([] if smoke else ["Q32-10"]), rows      # Q32-10 needs the smoke file
 
 
 def test_qwen32b_cut_arms_are_not_testable():
-  out = run("""import tools.model_report as M
+  out = run("""import tempfile, tools.model_report as M
+M.ROOT = tempfile.mkdtemp()   # no memory_smoke.json here
 class Cut(dict):
   def get(self, k, d=None): return None if k in ('ex100', 'scrambled N=100') else dict.get(self, k, d)
 J = {}

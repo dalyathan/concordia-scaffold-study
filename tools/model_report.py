@@ -377,19 +377,6 @@ def gemma27b_predictions(arms, L, gem, J):
   return out
 
 
-def main(argv):
-  model = argv[argv.index("--model") + 1] if "--model" in argv else "llama31_8b"
-  if model not in NEW:
-    return R.main(argv)
-  configure(model)
-  rest = [a for i, a in enumerate(argv) if a != "--model" and (i == 0 or argv[i - 1] != "--model")]
-  rc = R.main(rest)
-  assert R.MODEL == model and os.path.basename(R.RESULTS).startswith(NEW[model][0].upper()), "report was reconfigured"
-  return rc
-
-
-
-
 def qwen32b_predictions(arms, L, gem, J):
   """QWEN32B_PREDICTIONS.md Q32-1..Q32-11, each by its own definition; an arm cut by the budget stop is not testable."""
   P, ST = arms.get(("plain", "tune")), arms.get(("baseline:stated_cost_rule", "tune"))
@@ -467,10 +454,6 @@ def main(argv):
   rc = R.main(rest)
   assert R.MODEL == model and os.path.basename(R.RESULTS).startswith(NEW[model][0].upper()), "report was reconfigured"
   return rc
-
-
-if __name__ == "__main__":
-  sys.exit(main(sys.argv[1:]))
 
 
 if __name__ == "__main__":
