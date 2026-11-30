@@ -185,3 +185,12 @@ for smoke in ({'peak_gb': 70.1, 'total_gb': 85.1}, {'oom': 'x'}):
   a, b = out.strip().splitlines()[-2:]
   assert a.startswith("peak 70.1 of 85.1 GB") and "0.090 (p 0.7, outcome yes)" in a, a
   assert b.startswith("out of memory") and "0.490 (p 0.7, outcome no)" in b, b
+
+
+def test_cli_entry_point_is_last_so_every_model_configures():
+  """the 32B functions were once defined after the __main__ guard (NameError at run time); every model must configure from the script itself"""
+  src = open(os.path.join(ROOT, "tools", "model_report.py")).read()
+  assert src.rstrip().endswith('sys.exit(main(sys.argv[1:]))')
+  out = run("""import tools.model_report as M
+for m in ('mistral7b_v03', 'gemma2_2b', 'gemma2_27b', 'qwen25_32b'): M.configure(m); print(m, 'ok')""")
+  assert out.count(" ok") == 4, out

@@ -388,8 +388,6 @@ def main(argv):
   return rc
 
 
-if __name__ == "__main__":
-  sys.exit(main(sys.argv[1:]))
 
 
 def qwen32b_predictions(arms, L, gem, J):
@@ -469,6 +467,10 @@ def main(argv):
   rc = R.main(rest)
   assert R.MODEL == model and os.path.basename(R.RESULTS).startswith(NEW[model][0].upper()), "report was reconfigured"
   return rc
+
+
+if __name__ == "__main__":
+  sys.exit(main(sys.argv[1:]))
 
 
 if __name__ == "__main__":
