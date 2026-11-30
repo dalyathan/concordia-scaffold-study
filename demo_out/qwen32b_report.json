@@ -443,13 +443,22 @@
   "qwen25_32b": 0.43640455831455033,
   "qwen25_7b": 1.6657263761591494
  },
- "seven_models/scrambled N=100": {
+ "seven_models/scrambled N=100, last epoch": {
+  "gemma2_27b": 0.9683791099608607,
+  "gemma2_2b": 0.7760938793004917,
+  "gemma2_9b_a10g": null,
+  "llama31_8b": 0.925023808619552,
+  "mistral7b_v03": 0.907310221053215,
+  "qwen25_32b": 0.7266070731903842,
+  "qwen25_7b": 0.795455517011763
+ },
+ "seven_models/scrambled N=100, selected epoch": {
   "gemma2_27b": 0.5296864421056623,
   "gemma2_2b": 0.8519211084662113,
   "gemma2_9b_a10g": 0.6945645665043692,
   "llama31_8b": 0.658980192370218,
   "mistral7b_v03": 0.6711785770962129,
-  "qwen25_32b": 0.7266070731903842,
+  "qwen25_32b": 0.43640455831455033,
   "qwen25_7b": 0.8697328045489005
  },
  "seven_models/stated-cost rule (no model)": {

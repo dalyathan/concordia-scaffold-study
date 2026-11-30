@@ -91,6 +91,12 @@ def five_model_table(arms, L, gem, J):
                                   ("cheapest-label N=100", "cheapest_label", 100, None, "cheapest-label N=100"),
                                   ("scrambled N=100", "shuffled_claude", 100, None, "scrambled N=100")):
     gseeds = (0, 1, 2) if n == 100 and arm == "claude_examples" else (0,)
+    if arm == "shuffled_claude":   # G2 (Qwen32B): print the selected-epoch and last-epoch versions in separate rows for every model, never a mix
+      own_lr = J.get("lr_choice", {}).get("chosen")
+      own = lambda suffix: (lambda a: a.mean() if a else None)(R.other_model_arm(R.MODEL, lo(arm, n, own_lr) + suffix)) if own_lr is not None else None
+      rows.append((lab + ", selected epoch", gm(*gs(f"{arm}_n{n}", gseeds, "a10g")), *[om(m, lo(arm, n, l_), seeds) for _, m, l_ in others], own("")))
+      rows.append((lab + ", last epoch", None, *[om(m, lo(arm, n, l_) + "_last", seeds) for _, m, l_ in others], own("_last")))
+      continue
     rows.append((lab, gm(*gs(f"{arm}_n{n}", gseeds, "a10g")), *[om(m, lo(arm, n, l_), seeds) for _, m, l_ in others], me(key)))
   U = arms.get(("uniform", "tune"))
   out = [f"## Five models on the same 42 tune cells: Gemma 2 9B, Llama 3.1 8B, Qwen 2.5 7B, Mistral 7B, {R.NAME}", "",
@@ -259,6 +265,12 @@ def six_model_table(arms, L, gem, J):
                                   ("cheapest-label N=100", "cheapest_label", 100, None, "cheapest-label N=100"),
                                   ("scrambled N=100", "shuffled_claude", 100, None, "scrambled N=100")):
     gseeds = (0, 1, 2) if n == 100 and arm == "claude_examples" else (0,)
+    if arm == "shuffled_claude":   # G2 (Qwen32B): print the selected-epoch and last-epoch versions in separate rows for every model, never a mix
+      own_lr = J.get("lr_choice", {}).get("chosen")
+      own = lambda suffix: (lambda a: a.mean() if a else None)(R.other_model_arm(R.MODEL, lo(arm, n, own_lr) + suffix)) if own_lr is not None else None
+      rows.append((lab + ", selected epoch", gm(*gs(f"{arm}_n{n}", gseeds, "a10g")), *[om(m, lo(arm, n, l_), seeds) for _, m, l_ in others], own("")))
+      rows.append((lab + ", last epoch", None, *[om(m, lo(arm, n, l_) + "_last", seeds) for _, m, l_ in others], own("_last")))
+      continue
     rows.append((lab, gm(*gs(f"{arm}_n{n}", gseeds, "a10g")), *[om(m, lo(arm, n, l_), seeds) for _, m, l_ in others], me(key)))
   U = arms.get(("uniform", "tune"))
   out = [f"## Six models on the same 42 tune cells: Gemma 2 9B, Llama 3.1 8B, Qwen 2.5 7B, Mistral 7B, Gemma 2 2B, {R.NAME}", "",
@@ -303,6 +315,12 @@ def seven_model_table(arms, L, gem, J):
                                   ("cheapest-label N=100", "cheapest_label", 100, None, "cheapest-label N=100"),
                                   ("scrambled N=100", "shuffled_claude", 100, None, "scrambled N=100")):
     gseeds = (0, 1, 2) if n == 100 and arm == "claude_examples" else (0,)
+    if arm == "shuffled_claude":   # G2 (Qwen32B): print the selected-epoch and last-epoch versions in separate rows for every model, never a mix
+      own_lr = J.get("lr_choice", {}).get("chosen")
+      own = lambda suffix: (lambda a: a.mean() if a else None)(R.other_model_arm(R.MODEL, lo(arm, n, own_lr) + suffix)) if own_lr is not None else None
+      rows.append((lab + ", selected epoch", gm(*gs(f"{arm}_n{n}", gseeds, "a10g")), *[om(m, lo(arm, n, l_), seeds) for _, m, l_ in others], own("")))
+      rows.append((lab + ", last epoch", None, *[om(m, lo(arm, n, l_) + "_last", seeds) for _, m, l_ in others], own("_last")))
+      continue
     rows.append((lab, gm(*gs(f"{arm}_n{n}", gseeds, "a10g")), *[om(m, lo(arm, n, l_), seeds) for _, m, l_ in others], me(key)))
   U = arms.get(("uniform", "tune"))
   out = [f"## Seven models on the same 42 tune cells: Gemma 2 9B, Llama 3.1 8B, Qwen 2.5 7B, Mistral 7B, Gemma 2 2B, Gemma 2 27B, {R.NAME}", "",
@@ -422,7 +440,7 @@ def qwen32b_predictions(arms, L, gem, J):
               "probability only" if S and ok3 else nt, br(0.8, S.mean() - e.mean() >= 0.15) if S and ok3 else "-"))
   ms = os.path.join(ROOT, "demo_out", "qwen32", "memory_smoke.json")
   if os.path.exists(ms):
-    M_ = json.load(open(ms)); fits = ("oom" not in M_) and M_.get("peak_gb", 1e9) < M_.get("total_gb", 0)
+    M_ = json.load(open(ms)); fits = ("oom" not in M_) and M_.get("peak_gb", 1e9) < M_.get("total_gb", 0) and M_.get("pass", True) is not False   # G2: a failed smoke (pass false) never counts as fitting
     res.append(("Q32-10", "the 32B training step fits in 80 GB without quantisation (p 0.7)", f"peak {M_.get('peak_gb', float('nan')):.1f} of {M_.get('total_gb', float('nan')):.1f} GB" if "oom" not in M_ else "out of memory",
                 "probability only", br(0.7, fits)))
   else:

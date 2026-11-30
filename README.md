@@ -116,6 +116,8 @@ Pruned: baking the vector into a bias (convenience, not knowledge), steering sid
 
 ## Repository map
 
+- `MODEL_SUMMARY.md`: one table per model with every LoRA run (selected and last epoch), planted result and per-epoch select_B curves (`python3 tools/model_summary.py`).
+
 | Path | What it is |
 | --- | --- |
 | [SIDE_LEADS.md](SIDE_LEADS.md) | Running list of side leads worth probing (what was seen, where, the cheapest check, priority); a lead becomes an experiment only through predictions, a plan and G1 |
