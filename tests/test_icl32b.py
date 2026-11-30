@@ -54,6 +54,10 @@ def test_with_shots_goes_through_the_real_render_prompt_and_restores():
   except ValueError:
     pass
   assert "messages" not in vars(b)
+  b.next_letter_logprobs = "orig"
+  with F.with_shots(b, [("x", "a")], last_position=True):
+    assert callable(b.next_letter_logprobs) and b.next_letter_logprobs != "orig"
+  assert b.next_letter_logprobs == "orig" and "messages" not in vars(b)
 
 
 def test_diagnostics_and_shot_stats():

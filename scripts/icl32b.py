@@ -114,6 +114,13 @@ def main():
     note(event="parity zero-shot vs plain", cid=c["cid"], ok=ok)
     if not ok:
       note(event="STOP: zero-shot prompt differs from plain"); return 2
+  # readout parity of the two heads on a k=10 prompt (the k=10 arms ran with the Backend default, the k=25 arms use the last-position head)
+  sh0 = plan[0][1][:10]
+  for c in tune_cases[:3]:
+    o = list(task.orders(c))[0]
+    full, last = InContextSolver(b, "p1", sh0, {}), InContextSolver(b, "p2", sh0, {}, last_position=True)
+    x, y = full.letter_probs(task, c, o), last.letter_probs(task, c, o)
+    note(event="head parity (k10 prompt)", cid=c["cid"], max_abs_prob_diff=max(abs(x["probs"][l] - y["probs"][l]) for l in x["probs"]), same_prompt=x["prompt_sha256"] == y["prompt_sha256"])
   ctx_limit = min(MAX_PROMPT_TOKENS, getattr(b.model.config, "max_position_embeddings", MAX_PROMPT_TOKENS))
   total_s = 0.0
   for name, shots, info in plan:
@@ -126,7 +133,7 @@ def main():
     note(event="prompt check", solver=name, longest_tune_prompt_tokens=n_tok, limit=ctx_limit, **{k_: v for k_, v in info.items() if k_ != "cells"})
     if n_tok > ctx_limit:
       note(event="STOP: prompt longer than the context limit", solver=name); return 2
-    s = InContextSolver(b, name, shots, info)
+    s = InContextSolver(b, name, shots, info, last_position=name.startswith("icl_k25"))   # k=25 prompts (15k tokens) need the last-position head: full logits ran out of memory
     r = evaluate(task, s, "tune", 0, spec, {"step": "icl32b", "arm": name})
     gpu = r["timing"]["gpu_seconds"]; total_s += gpu
     mass = r["letter_mass"]["mean"]
