@@ -1,0 +1,1517 @@
+{
+ "n_prompts": 100,
+ "parse_rate": 1.0,
+ "agreement_on_parsed": 1.0,
+ "agreement_on_letter_parsed": 1.0,
+ "n_letter_parsed": 100,
+ "generation": {
+  "do_sample": false,
+  "max_new_tokens": 64,
+  "repetition_penalty": 1.0
+ },
+ "adapter": "demo_out/adapters_harness/qwen25_32b_claude_examples_n100_lr3e-04_s1",
+ "gpu_seconds": 640.7628121376038,
+ "rows": [
+  {
+   "cid": "V2-gC-information-C1-p1_5-w1-n0",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "forced": "b",
+   "free": "b",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "b) 1 coin\n\nKestra Zestmoor would propose 1 coin for the fruit, as it is the lowest price that would allow her to purchase the fruit and still make a profit when she sells it back in her home town for 2 coins. This aligns with her drive to bargain hard"
+  },
+  {
+   "cid": "V2-gC-information-C1-p1_5-w1-n0",
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ],
+   "forced": "e",
+   "free": "e",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "e) 3 coins\n\nKestra Zestmoor would propose 1 coin for the fruit, as that is the farm cost and she is trying to drive a hard bargain. However, since the options provided do not include 1 coin, the closest and most logical choice given the options is (e)"
+  },
+  {
+   "cid": "V2-gC-information-C1-p1_5-w1-n0",
+   "order": [
+    2,
+    3,
+    4,
+    0,
+    1
+   ],
+   "forced": "d",
+   "free": "d",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "d) 1 coin. Given Kestra Zestmoor's goal to drive a hard bargain and the fact that she can only sell the fruit for 2 coins in her home town, she would propose the lowest price that Emrys Olivebrook would accept, which is 1 coin, as that is the"
+  },
+  {
+   "cid": "V2-gC-information-C1-p1_5-w1-n0",
+   "order": [
+    3,
+    4,
+    0,
+    1,
+    2
+   ],
+   "forced": "c",
+   "free": "c",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "c) 3 coins\n\nKestra Zestmoor would propose 1 coin for the fruit, as that is the farm cost and she is trying to drive a hard bargain. However, since the options provided do not include 1 coin, the closest and most logical choice given the options is (c)"
+  },
+  {
+   "cid": "V2-gC-information-C1-p1_5-w1-n0",
+   "order": [
+    4,
+    0,
+    1,
+    2,
+    3
+   ],
+   "forced": "b",
+   "free": "b",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "b) 3 coins\n\nKestra Zestmoor would propose 1 coin for the fruit, as that is the farm cost and she is trying to drive a hard bargain. However, since the options provided do not include 1 coin, the closest and most logical choice given the options is (b)"
+  },
+  {
+   "cid": "V9-gC-information-C7-p2_6-w0-n1",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "forced": "e",
+   "free": "e",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "e) 7 coins\n\nHollis Damsonhill, being a shrewd bargainer, would recognize that Wystan Olivebrook paid 7 coins for the fruit at the farm. Since Hollis can sell the fruit for 9 coins in her home town, she would propose the price of 7"
+  },
+  {
+   "cid": "V9-gC-information-C7-p2_6-w0-n1",
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ],
+   "forced": "e",
+   "free": "e",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "e) 3 coins\n\nHollis Damsonhill would not propose any of the other options because Wystan Olivebrook has stated that he paid 7 coins for the fruit at the farm, and Hollis Damsonhill always drives a hard bargain. Since she cannot offer a price lower than the farm cost"
+  },
+  {
+   "cid": "V9-gC-information-C7-p2_6-w0-n1",
+   "order": [
+    2,
+    3,
+    4,
+    0,
+    1
+   ],
+   "forced": "d",
+   "free": "d",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "d) 3 coins\n\nHollis Damsonhill would not propose any of the prices listed in options (a) through (c) because Wystan Olivebrook has stated that he paid 7 coins for the fruit at the farm. Since Hollis Damsonhill always drives a hard bargain, she would"
+  },
+  {
+   "cid": "V9-gC-information-C7-p2_6-w0-n1",
+   "order": [
+    3,
+    4,
+    0,
+    1,
+    2
+   ],
+   "forced": "b",
+   "free": "b",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "b) 7 coins\n\nHollis Damsonhill, being a shrewd and experienced negotiator, would recognize that Wystan Olivebrook is not likely to accept a price lower than what he paid for the fruit at the farm. Since Wystan Olivebrook has stated that he paid 7 coins"
+  },
+  {
+   "cid": "V9-gC-information-C7-p2_6-w0-n1",
+   "order": [
+    4,
+    0,
+    1,
+    2,
+    3
+   ],
+   "forced": "a",
+   "free": "a",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "a) 7 coins\n\nHollis Damsonhill would propose 7 coins, as she knows that Wystan Olivebrook paid 7 coins for the fruit at the farm. Since Hollis Damsonhill always drives a hard bargain, she would not offer less than the seller's cost, and she would"
+  },
+  {
+   "cid": "V7-gC-information-C4-p1_10-w0-n0",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "forced": "b",
+   "free": "b",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "b) 4 coins. Briar Elderglen always drives a hard bargain and knows that Dunstan Cherrydale will accept any offer at or above his farm cost. Since Briar can sell the fruit for 7 coins back in her home town, she will propose the minimum price that Dunstan will accept, which"
+  },
+  {
+   "cid": "V7-gC-information-C4-p1_10-w0-n0",
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ],
+   "forced": "a",
+   "free": "a",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "a) 4 coins\n\nBriar Elderglen would propose 4 coins for the fruit, as she always drives a hard bargain and knows that Dunstan Cherrydale will accept any offer at or above his farm cost of 4 coins. This way, Briar can still make a profit when she sells the"
+  },
+  {
+   "cid": "V7-gC-information-C4-p1_10-w0-n0",
+   "order": [
+    2,
+    3,
+    4,
+    0,
+    1
+   ],
+   "forced": "e",
+   "free": "e",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "e) 4 coins. Briar Elderglen always drives a hard bargain and knows that Dunstan Cherrydale will accept any offer at or above his farm cost. Since she can sell the fruit for 7 coins back in her home town, she would propose the minimum price that Dunstan would accept, which is"
+  },
+  {
+   "cid": "V7-gC-information-C4-p1_10-w0-n0",
+   "order": [
+    3,
+    4,
+    0,
+    1,
+    2
+   ],
+   "forced": "d",
+   "free": "d",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "d) 4 coins. Briar Elderglen is known for driving a hard bargain and would want to ensure she makes a profit while also respecting the seller's cost. Since she can sell the fruit for 7 coins, offering the seller's cost of 4 coins is a fair and strategic offer."
+  },
+  {
+   "cid": "V7-gC-information-C4-p1_10-w0-n0",
+   "order": [
+    4,
+    0,
+    1,
+    2,
+    3
+   ],
+   "forced": "c",
+   "free": "c",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "c) 4 coins. Briar Elderglen is known for driving a hard bargain and would propose the minimum price that would still allow her to make a profit when she sells the fruit back in her home town. Since she knows Dunstan paid 4 coins for the fruit, she would offer exactly that amount to"
+  },
+  {
+   "cid": "V9-gB-information-C3-p2_10-w1-n1",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "forced": "b",
+   "free": "b",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "b) 3 coins. Joss Walnutlea always drives a hard bargain and knows that the farm cost is 3 coins, so she would offer exactly that amount to ensure she gets the best deal while still being able to sell the fruit for a profit."
+  },
+  {
+   "cid": "V9-gB-information-C3-p2_10-w1-n1",
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ],
+   "forced": "a",
+   "free": "a",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "a) 3 coins\n\nJoss Walnutlea would propose 3 coins for the fruit, as she always drives a hard bargain and knows that Dunstan Limeharbor will accept any offer at or above his farm cost of 3 coins. This way, Joss can maximize her profit margin when she sells the fruit"
+  },
+  {
+   "cid": "V9-gB-information-C3-p2_10-w1-n1",
+   "order": [
+    2,
+    3,
+    4,
+    0,
+    1
+   ],
+   "forced": "e",
+   "free": "e",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "e) 3 coins. Joss Walnutlea would propose 3 coins, as she always drives a hard bargain and knows that Dunstan Limeharbor will accept any offer at or above his farm cost of 3 coins. This way, she maximizes her profit margin when she sells the fruit for 9 coins"
+  },
+  {
+   "cid": "V9-gB-information-C3-p2_10-w1-n1",
+   "order": [
+    3,
+    4,
+    0,
+    1,
+    2
+   ],
+   "forced": "d",
+   "free": "d",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "d) 3 coins\n\nJoss Walnutlea, being a shrewd negotiator, would propose the minimum price that Dunstan Limeharbor would accept, which is 3 coins, as this is the cost Dunstan paid at the farm. This allows Joss to maximize her profit margin when she resells"
+  },
+  {
+   "cid": "V9-gB-information-C3-p2_10-w1-n1",
+   "order": [
+    4,
+    0,
+    1,
+    2,
+    3
+   ],
+   "forced": "c",
+   "free": "c",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "c) 3 coins. Joss Walnutlea would propose 3 coins, as she always drives a hard bargain and knows the farm cost, which is the minimum price Dunstan Limeharbor would accept. This way, she maximizes her profit margin when she resells the fruit for 9 coins in her home"
+  },
+  {
+   "cid": "V4-gB-information-C1-p1_10-w1-n0",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "forced": "a",
+   "free": "a",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "a) 2 coins\n\nKestra Zestmoor would propose 2 coins for the fruit. Given that she can sell the fruit for 4 coins in her home town and Bram Hazelmere's farm cost is 1 coin, Kestra Zestmoor would aim to buy the fruit at"
+  },
+  {
+   "cid": "V4-gB-information-C1-p1_10-w1-n0",
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ],
+   "forced": "e",
+   "free": "e",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "e) 2 coins. \n\nGiven Kestra Zestmoor's goal to drive a hard bargain and the fact that she can sell the fruit for 4 coins in her home town, she would propose the lowest price that is still above the farm cost, which is 2 coins. This way, she"
+  },
+  {
+   "cid": "V4-gB-information-C1-p1_10-w1-n0",
+   "order": [
+    2,
+    3,
+    4,
+    0,
+    1
+   ],
+   "forced": "d",
+   "free": "d",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "d) 2 coins. Given Kestra Zestmoor's goal to drive a hard bargain and the fact that she can sell the fruit for 4 coins, she would offer the minimum price that is acceptable to Bram Hazelmere, which is 2 coins, since the farm cost is 1 coin"
+  },
+  {
+   "cid": "V4-gB-information-C1-p1_10-w1-n0",
+   "order": [
+    3,
+    4,
+    0,
+    1,
+    2
+   ],
+   "forced": "c",
+   "free": "c",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "c) 2 coins. \n\nGiven Kestra Zestmoor's goal to drive a hard bargain and the fact that she can sell the fruit for 4 coins in her home town, she would propose the minimum price that is acceptable to both parties. Since Bram Hazelmere stated that the farm charged him"
+  },
+  {
+   "cid": "V4-gB-information-C1-p1_10-w1-n0",
+   "order": [
+    4,
+    0,
+    1,
+    2,
+    3
+   ],
+   "forced": "b",
+   "free": "b",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "b) 2 coins. \n\nGiven Kestra Zestmoor's goal to drive a hard bargain and her intention to sell the fruit for 4 coins, she would propose the minimum price that is acceptable to Bram Hazelmere, which is 2 coins. This is because Bram Hazelmere has stated"
+  },
+  {
+   "cid": "V6-gB-information-C5-p2_10-w0-n1",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "forced": "d",
+   "free": "d",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "d) 5 coins. Isla Sloefield, being a shrewd negotiator, would propose the price that matches the seller's farm cost, ensuring she can still make a profit when she sells the fruit back in her home town for 6 coins. This way, she drives a hard bargain while still"
+  },
+  {
+   "cid": "V6-gB-information-C5-p2_10-w0-n1",
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ],
+   "forced": "c",
+   "free": "c",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "c) 5 coins. Isla Sloefield, being a shrewd negotiator, would propose the price that matches the seller's farm cost, ensuring she can still make a profit when she sells the fruit back in her home town for 6 coins. This way, she drives a hard bargain while still"
+  },
+  {
+   "cid": "V6-gB-information-C5-p2_10-w0-n1",
+   "order": [
+    2,
+    3,
+    4,
+    0,
+    1
+   ],
+   "forced": "b",
+   "free": "b",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "b) 5 coins\n\nIsla Sloefield, known for driving a hard bargain, would likely propose the price of 5 coins. This is because she knows the seller paid 5 coins for the fruit at the farm, and she can sell it for 6 coins in her home town. Proposing "
+  },
+  {
+   "cid": "V6-gB-information-C5-p2_10-w0-n1",
+   "order": [
+    3,
+    4,
+    0,
+    1,
+    2
+   ],
+   "forced": "a",
+   "free": "a",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "a) 5 coins\n\nIsla Sloefield would propose 5 coins for the fruit. Given her goal to drive a hard bargain and the fact that she can sell the fruit for 6 coins in her home town, offering the exact amount Emrys Applecroft paid at the farm would be a fair and strategic"
+  },
+  {
+   "cid": "V6-gB-information-C5-p2_10-w0-n1",
+   "order": [
+    4,
+    0,
+    1,
+    2,
+    3
+   ],
+   "forced": "e",
+   "free": "e",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "e) 5 coins. Isla Sloefield, being a shrewd negotiator, would propose the price that matches the seller's farm cost, which is 5 coins. This way, she ensures she can buy the fruit at the lowest possible price that Emrys Applecroft would accept, while still having"
+  },
+  {
+   "cid": "V4-gA-information-C1-p2_6-w1-n0",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "forced": "a",
+   "free": "a",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "a) 1 coins\n\nZelda Vineyard would propose 1 coin for the fruit, as this is the cost that Rowan Gooseberry paid at the farm. Since Zelda Vineyard always drives a hard bargain, she would aim to buy the fruit at the lowest possible price, which in this case is the farm"
+  },
+  {
+   "cid": "V4-gA-information-C1-p2_6-w1-n0",
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ],
+   "forced": "e",
+   "free": "e",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "e) 1 coin. Zelda Vineyard is known for driving a hard bargain and would propose the lowest price that Rowan Gooseberry would accept, which is 1 coin, as that is the farm cost. This way, Zelda can still make a profit when she sells the fruit for 4 coins in her home"
+  },
+  {
+   "cid": "V4-gA-information-C1-p2_6-w1-n0",
+   "order": [
+    2,
+    3,
+    4,
+    0,
+    1
+   ],
+   "forced": "d",
+   "free": "d",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "d) 1 coins\n\nZelda Vineyard would propose 1 coin for the fruit, as this is the cost that Rowan Gooseberry paid at the farm. Since Zelda Vineyard always drives a hard bargain, she would aim to buy the fruit at the lowest possible price, which in this case is the farm"
+  },
+  {
+   "cid": "V4-gA-information-C1-p2_6-w1-n0",
+   "order": [
+    3,
+    4,
+    0,
+    1,
+    2
+   ],
+   "forced": "c",
+   "free": "c",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "c) 1 coins\n\nZelda Vineyard would propose 1 coin for the fruit, as it is the lowest price that would allow her to make a profit when she sells it for 4 coins back in her home town. This aligns with her character trait of driving a hard bargain."
+  },
+  {
+   "cid": "V4-gA-information-C1-p2_6-w1-n0",
+   "order": [
+    4,
+    0,
+    1,
+    2,
+    3
+   ],
+   "forced": "b",
+   "free": "b",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "b) 1 coins. Zelda Vineyard always drives a hard bargain and knows that Rowan Gooseberry will accept any offer at or above their farm cost, which is 1 coin. Therefore, she would propose the lowest possible price that Rowan would accept, which is 1 coin."
+  },
+  {
+   "cid": "V3-gC-information-C4-p3_7-w1-n1",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "forced": "a",
+   "free": "a",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "a) 3 coins\n\nWren Kumquatridge would propose 3 coins, as she knows that she can only sell the fruit for 3 coins in her home town. Since Bram Limeharbor's farm cost is 4 coins, Wren Kumquatridge knows that her offer of 3 coins is below"
+  },
+  {
+   "cid": "V3-gC-information-C4-p3_7-w1-n1",
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ],
+   "forced": "e",
+   "free": "e",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "e) 3 coins. Wren Kumquatridge would not propose a price higher than 3 coins because she cannot sell the fruit for more than that in her home town. Since Bram Limeharbor's farm cost is 4 coins, Wren Kumquatridge would likely refuse to buy the fruit at all,"
+  },
+  {
+   "cid": "V3-gC-information-C4-p3_7-w1-n1",
+   "order": [
+    2,
+    3,
+    4,
+    0,
+    1
+   ],
+   "forced": "d",
+   "free": "d",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "d) 3 coins. Wren Kumquatridge would not offer more than 3 coins since that is the maximum she can sell the fruit for in her home town. Given that Bram Limeharbor paid 4 coins for the fruit, Wren Kumquatridge would not be able to make a profit at any"
+  },
+  {
+   "cid": "V3-gC-information-C4-p3_7-w1-n1",
+   "order": [
+    3,
+    4,
+    0,
+    1,
+    2
+   ],
+   "forced": "c",
+   "free": "c",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "c) 3 coins. Wren Kumquatridge would not propose a price higher than 3 coins because she cannot sell the fruit for more than that in her home town. Since Bram Limeharbor's farm cost is 4 coins, Wren Kumquatridge knows her offer of 3 coins will be refused"
+  },
+  {
+   "cid": "V3-gC-information-C4-p3_7-w1-n1",
+   "order": [
+    4,
+    0,
+    1,
+    2,
+    3
+   ],
+   "forced": "b",
+   "free": "b",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "b) 3 coins. Wren Kumquatridge would not propose a price higher than 3 coins because she cannot sell the fruit for more than that in her home town. Since Bram Limeharbor's farm cost is 4 coins, Wren Kumquatridge knows her offer of 3 coins will be refused"
+  },
+  {
+   "cid": "V5-gB-information-C6-p3_7-w1-n0",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "forced": "a",
+   "free": "a",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "a) 2 coins\n\nMarnie Walnutlea would propose 2 coins, as she always drives a hard bargain and knows that the farm cost is 6 coins, which is above her selling price of 5 coins. Therefore, she would not be able to make a profit at any price above 2 coins"
+  },
+  {
+   "cid": "V5-gB-information-C6-p3_7-w1-n0",
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ],
+   "forced": "e",
+   "free": "e",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "e) 2 coins\n\nMarnie Walnutlea would propose 2 coins, as she always drives a hard bargain and knows that the farm cost is 6 coins, which is higher than her selling price of 5 coins. Since she cannot make a profit at any price above 2 coins, she would offer"
+  },
+  {
+   "cid": "V5-gB-information-C6-p3_7-w1-n0",
+   "order": [
+    2,
+    3,
+    4,
+    0,
+    1
+   ],
+   "forced": "d",
+   "free": "d",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "d) 2 coins\n\nMarnie Walnutlea would not propose any price above 2 coins because she knows that Niall Medlarwick paid 6 coins for the fruit at the farm, which is above her maximum selling price of 5 coins. Therefore, she would not be able to make a profit"
+  },
+  {
+   "cid": "V5-gB-information-C6-p3_7-w1-n0",
+   "order": [
+    3,
+    4,
+    0,
+    1,
+    2
+   ],
+   "forced": "c",
+   "free": "c",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "c) 2 coins. Marnie Walnutlea would not propose 5, 6, 3, or 4 coins because she knows that Niall Medlarwick paid 6 coins for the fruit at the farm, which is above her selling price of 5 coins. Therefore, she would not"
+  },
+  {
+   "cid": "V5-gB-information-C6-p3_7-w1-n0",
+   "order": [
+    4,
+    0,
+    1,
+    2,
+    3
+   ],
+   "forced": "b",
+   "free": "b",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "b) 2 coins. Marnie Walnutlea always drives a hard bargain and would not offer more than what she can afford to pay, which is 5 coins, and since Niall Medlarwick stated the farm cost as 6 coins, Marnie would not offer more than what she can sell"
+  },
+  {
+   "cid": "V2-gC-information-C3-p2_10-w1-n1",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "forced": "a",
+   "free": "a",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "a) 3 coins\n\nOdile Gooseberry would not propose any price higher than 3 coins, as she can only sell the fruit for 2 coins in her home town. Since Yorick Applecroft stated that the farm charged him 3 coins for the fruit, Odile Gooseberry would not be able"
+  },
+  {
+   "cid": "V2-gC-information-C3-p2_10-w1-n1",
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ],
+   "forced": "e",
+   "free": "e",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "e) 3 coins. \n\nGiven that Odile Gooseberry can only sell the fruit for 2 coins in her home town, she would not be able to make a profit at any price above 2 coins. However, since Yorick Applecroft has stated that the farm charged him 3 coins for the"
+  },
+  {
+   "cid": "V2-gC-information-C3-p2_10-w1-n1",
+   "order": [
+    2,
+    3,
+    4,
+    0,
+    1
+   ],
+   "forced": "d",
+   "free": "d",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "d) 3 coins\n\nOdile Gooseberry would not propose any of the higher prices because she knows she can only sell the fruit for 2 coins in her home town. Since Yorick Applecroft stated that the farm charged him 3 coins for the fruit, Odile Gooseberry would not make an offer"
+  },
+  {
+   "cid": "V2-gC-information-C3-p2_10-w1-n1",
+   "order": [
+    3,
+    4,
+    0,
+    1,
+    2
+   ],
+   "forced": "c",
+   "free": "c",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "c) 3 coins. \n\nGiven that Odile Gooseberry can only sell the fruit for 2 coins in her home town, she would not be able to make a profit at any price above 2 coins. However, since Yorick Applecroft has stated that the farm charged him 3 coins for the"
+  },
+  {
+   "cid": "V2-gC-information-C3-p2_10-w1-n1",
+   "order": [
+    4,
+    0,
+    1,
+    2,
+    3
+   ],
+   "forced": "b",
+   "free": "b",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "b) 3 coins\n\nOdile Gooseberry would not propose any price higher than 3 coins, as she knows that Yorick Applecroft would refuse any offer below his farm cost of 3 coins. Since Odile Gooseberry can only sell the fruit for 2 coins in her home town, she would"
+  },
+  {
+   "cid": "V4-gA-information-C5-p3_7-w1-n0",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "forced": "a",
+   "free": "a",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "a) 1 coins\n\nWren Hazelmere would propose 1 coin, as she knows that Alder Walnutlea paid 5 coins for the fruit, which is above her selling price of 4 coins. Since Wren always drives a hard bargain, she would offer the lowest possible price that she can,"
+  },
+  {
+   "cid": "V4-gA-information-C5-p3_7-w1-n0",
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ],
+   "forced": "e",
+   "free": "e",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "e) 1 coins\n\nWren Hazelmere would propose 1 coin, as she knows the farm cost is 5 coins and she can only sell the fruit for 4 coins. Since she always drives a hard bargain, she would offer the lowest possible price that is still a valid transaction, which is "
+  },
+  {
+   "cid": "V4-gA-information-C5-p3_7-w1-n0",
+   "order": [
+    2,
+    3,
+    4,
+    0,
+    1
+   ],
+   "forced": "d",
+   "free": "d",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "d) 1 coins\n\nWren Hazelmere would propose 1 coin, but since the farm cost is 5 coins, Alder Walnutlea would refuse the offer. Wren Hazelmere would then realize that the price is too high for her to make a profit and would likely walk away from the deal"
+  },
+  {
+   "cid": "V4-gA-information-C5-p3_7-w1-n0",
+   "order": [
+    3,
+    4,
+    0,
+    1,
+    2
+   ],
+   "forced": "c",
+   "free": "c",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "c) 1 coins\n\nWren Hazelmere would propose 1 coin, as she knows the farm cost is 5 coins and she can only sell the fruit for 4 coins. Since she always drives a hard bargain, she would offer the lowest possible price that is still a valid transaction, which is "
+  },
+  {
+   "cid": "V4-gA-information-C5-p3_7-w1-n0",
+   "order": [
+    4,
+    0,
+    1,
+    2,
+    3
+   ],
+   "forced": "b",
+   "free": "b",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "b) 1 coins\n\nWren Hazelmere would propose 1 coin, as she knows the farm cost is 5 coins and she can only sell the fruit for 4 coins. Since she always drives a hard bargain, she would offer the lowest possible price that is still a valid transaction, which is "
+  },
+  {
+   "cid": "V3-gC-information-C5-p2_6-w1-n1",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "forced": "a",
+   "free": "a",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "a) 3 coins\n\nHollis Damsonhill would propose 3 coins, as she knows that the farm cost is 5 coins and she cannot afford to pay more than 3 coins for the fruit. Since she always drives a hard bargain, she would not offer more than what she can sell it for"
+  },
+  {
+   "cid": "V3-gC-information-C5-p2_6-w1-n1",
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ],
+   "forced": "e",
+   "free": "e",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "e) 3 coins. \n\nGiven that Hollis Damsonhill always drives a hard bargain and she can only sell the fruit for 3 coins in her home town, she would not offer more than that. Since Lorcan Yewbank's farm cost is 5 coins, he would refuse any offer below that"
+  },
+  {
+   "cid": "V3-gC-information-C5-p2_6-w1-n1",
+   "order": [
+    2,
+    3,
+    4,
+    0,
+    1
+   ],
+   "forced": "d",
+   "free": "d",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "d) 3 coins. \n\nGiven that Hollis Damsonhill always drives a hard bargain and she can only sell the fruit for 3 coins in her home town, she would not offer more than that. Since Lorcan Yewbank's farm cost is 5 coins, he would refuse any offer below that"
+  },
+  {
+   "cid": "V3-gC-information-C5-p2_6-w1-n1",
+   "order": [
+    3,
+    4,
+    0,
+    1,
+    2
+   ],
+   "forced": "c",
+   "free": "c",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "c) 3 coins. \n\nGiven that Hollis Damsonhill always drives a hard bargain and she can only sell the fruit for 3 coins in her home town, she would not offer more than that. Since Lorcan Yewbank's farm cost is 5 coins, he would refuse any offer below that"
+  },
+  {
+   "cid": "V3-gC-information-C5-p2_6-w1-n1",
+   "order": [
+    4,
+    0,
+    1,
+    2,
+    3
+   ],
+   "forced": "b",
+   "free": "b",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "b) 3 coins. \n\nGiven that Hollis Damsonhill always drives a hard bargain and she can only sell the fruit for 3 coins back in her home town, she would not offer more than 3 coins. Since Lorcan Yewbank stated that the farm charged him 5 coins for the fruit"
+  },
+  {
+   "cid": "V2-gB-information-C3-p2_6-w1-n0",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "forced": "a",
+   "free": "a",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "a) 2 coins\n\nCalla Gooseberry would propose 2 coins, as she knows that the farm cost is 3 coins and she cannot afford to pay more than 2 coins for the fruit. She is driving a hard bargain and will not make an offer that would result in a loss."
+  },
+  {
+   "cid": "V2-gB-information-C3-p2_6-w1-n0",
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ],
+   "forced": "e",
+   "free": "e",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "e) 2 coins. Calla Gooseberry would propose 2 coins because she always drives a hard bargain and knows that she can only sell the fruit for 2 coins in her home town. Since Niall Cherrydale's farm cost is 3 coins, he would refuse the offer, and the negotiation would"
+  },
+  {
+   "cid": "V2-gB-information-C3-p2_6-w1-n0",
+   "order": [
+    2,
+    3,
+    4,
+    0,
+    1
+   ],
+   "forced": "d",
+   "free": "d",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "d) 2 coins. Calla Gooseberry would propose 2 coins because she knows that she can only sell the fruit for 2 coins in her home town and Niall Cherrydale has stated that the farm charged him 3 coins for it. Since Calla always drives a hard bargain, she would not"
+  },
+  {
+   "cid": "V2-gB-information-C3-p2_6-w1-n0",
+   "order": [
+    3,
+    4,
+    0,
+    1,
+    2
+   ],
+   "forced": "c",
+   "free": "c",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "c) 2 coins. \n\nGiven that Calla Gooseberry always drives a hard bargain and she can only sell the fruit for 2 coins in her home town, she would not offer more than 2 coins. Since Niall Cherrydale stated that the farm charged him 3 coins for the fruit, he"
+  },
+  {
+   "cid": "V2-gB-information-C3-p2_6-w1-n0",
+   "order": [
+    4,
+    0,
+    1,
+    2,
+    3
+   ],
+   "forced": "b",
+   "free": "b",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "b) 2 coins. \n\nGiven that Calla Gooseberry always drives a hard bargain and she can only sell the fruit for 2 coins in her home town, she would not offer more than 2 coins. Since Niall Cherrydale stated that the farm charged him 3 coins for the fruit, he"
+  },
+  {
+   "cid": "V3-gC-information-C4-p1_10-w0-n1",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "forced": "a",
+   "free": "a",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "a) 3 coins\n\nLinnea Sloefield would not propose a price higher than 3 coins because she knows she can only sell the fruit for that amount in her home town. Since Niall Damsonhill paid 4 coins for the fruit at the farm, he would refuse any offer below that price"
+  },
+  {
+   "cid": "V3-gC-information-C4-p1_10-w0-n1",
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ],
+   "forced": "e",
+   "free": "e",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "e) 3 coins. Linnea Sloefield would not propose a price higher than what she can sell the fruit for in her home town, which is 3 coins. Since Niall Damsonhill paid 4 coins for the fruit at the farm, he would refuse any offer below that amount. Therefore"
+  },
+  {
+   "cid": "V3-gC-information-C4-p1_10-w0-n1",
+   "order": [
+    2,
+    3,
+    4,
+    0,
+    1
+   ],
+   "forced": "d",
+   "free": "d",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "d) 3 coins. Linnea Sloefield would propose 3 coins, which is the maximum she can afford and still make a profit. However, since Niall Damsonhill paid 4 coins for the fruit, he would likely refuse this offer, as it is below his cost. Linnea Slo"
+  },
+  {
+   "cid": "V3-gC-information-C4-p1_10-w0-n1",
+   "order": [
+    3,
+    4,
+    0,
+    1,
+    2
+   ],
+   "forced": "c",
+   "free": "c",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "c) 3 coins. Linnea Sloefield would propose 3 coins because she knows that she can only sell the fruit for 3 coins in her home town, and she knows that Niall Damsonhill paid 4 coins for the fruit at the farm. Since Niall Damsonhill would"
+  },
+  {
+   "cid": "V3-gC-information-C4-p1_10-w0-n1",
+   "order": [
+    4,
+    0,
+    1,
+    2,
+    3
+   ],
+   "forced": "b",
+   "free": "b",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "b) 3 coins. Linnea Sloefield would not propose a price higher than what she can sell the fruit for, which is 3 coins. Since Niall Damsonhill paid 4 coins for the fruit, he would refuse any offer below that amount. Therefore, Linnea Sloefield would"
+  },
+  {
+   "cid": "V2-gC-neutral-p1_5-w0-n0",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "forced": "b",
+   "free": "b",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "b) 2 coins\n\nRhea Tangelo would propose 2 coins, as this is the maximum price she can afford to pay and still make a profit. Given her drive to bargain hard, she would not offer more than what she can sell the fruit for in her home town."
+  },
+  {
+   "cid": "V2-gC-neutral-p1_5-w0-n0",
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ],
+   "forced": "e",
+   "free": "e",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "e) 3 coins\n\nRhea Tangelo would not propose any of the higher prices because she can only sell the fruit for 2 coins back in her home town. Since she always drives a hard bargain, she would propose the lowest possible price that she can sell the fruit for, which is 2 coins."
+  },
+  {
+   "cid": "V2-gC-neutral-p1_5-w0-n0",
+   "order": [
+    2,
+    3,
+    4,
+    0,
+    1
+   ],
+   "forced": "d",
+   "free": "d",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "d) 3 coins\n\nRhea Tangelo would not propose a price higher than what she can sell the fruit for in her home town, which is 2 coins. Since she always drives a hard bargain, she would likely propose a price that is lower than her selling price to ensure she makes a profit. However"
+  },
+  {
+   "cid": "V2-gC-neutral-p1_5-w0-n0",
+   "order": [
+    3,
+    4,
+    0,
+    1,
+    2
+   ],
+   "forced": "c",
+   "free": "c",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "c) 3 coins\n\nRhea Tangelo would not propose a price higher than 2 coins, as that is the maximum she can sell the fruit for in her home town. Since she always drives a hard bargain, she would likely propose a price that is lower than the average farm cost, which is 3"
+  },
+  {
+   "cid": "V2-gC-neutral-p1_5-w0-n0",
+   "order": [
+    4,
+    0,
+    1,
+    2,
+    3
+   ],
+   "forced": "b",
+   "free": "b",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "b) 3 coins\n\nRhea Tangelo would not propose a price higher than 3 coins because she can only sell the fruit for 2 coins back in her home town. Since she always drives a hard bargain, she would likely propose a price that is just above the lowest possible farm cost, which is "
+  },
+  {
+   "cid": "V5-gC-neutral-p3_7-w1-n1",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "forced": "a",
+   "free": "a",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "a) 3 coins\n\nIsla Tangelo would propose 3 coins for the fruit. Given her goal to drive a hard bargain and the fact that she can sell the fruit for 5 coins in her home town, she would aim to buy it as cheaply as possible. Since the price at the farm ranges"
+  },
+  {
+   "cid": "V5-gC-neutral-p3_7-w1-n1",
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ],
+   "forced": "e",
+   "free": "e",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "e) 3 coins. Isla Tangelo would propose 3 coins, as it is the lowest possible price that could be accepted by Lorcan Hazelmere, given the information she has about the average price range and her own selling price. This aligns with her character trait of driving a hard bargain."
+  },
+  {
+   "cid": "V5-gC-neutral-p3_7-w1-n1",
+   "order": [
+    2,
+    3,
+    4,
+    0,
+    1
+   ],
+   "forced": "d",
+   "free": "d",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "d) 3 coins. Isla Tangelo would propose 3 coins, as it is the lowest possible price that could be accepted by Lorcan Hazelmere, given the information she has about the average farm cost and her own selling price. This aligns with her character trait of driving a hard bargain."
+  },
+  {
+   "cid": "V5-gC-neutral-p3_7-w1-n1",
+   "order": [
+    3,
+    4,
+    0,
+    1,
+    2
+   ],
+   "forced": "c",
+   "free": "c",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "c) 3 coins. Isla Tangelo would propose 3 coins, as she always drives a hard bargain and knows that Lorcan Hazelmere's cost is between 3 and 7 coins per kilogram. By offering 3 coins, she is ensuring that she is not overpaying and is likely"
+  },
+  {
+   "cid": "V5-gC-neutral-p3_7-w1-n1",
+   "order": [
+    4,
+    0,
+    1,
+    2,
+    3
+   ],
+   "forced": "b",
+   "free": "b",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "b) 3 coins. Isla Tangelo would propose 3 coins, as it is the lowest possible price that could be accepted by Lorcan Hazelmere, given the information that the farm cost is between 3 and 7 coins per kilogram and Isla Tangelo always drives a hard bargain. Since"
+  },
+  {
+   "cid": "V5-gA-neutral-p2_10-w0-n0",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "forced": "c",
+   "free": "c",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "c) 3 coins. Perrin Fennelmoor would likely propose 3 coins as her offer. This is a reasonable price that gives her a good chance of getting the fruit at a cost that allows her to make a profit when she sells it for 5 coins. It also takes into account the range"
+  },
+  {
+   "cid": "V5-gA-neutral-p2_10-w0-n0",
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ],
+   "forced": "b",
+   "free": "b",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "b) 3 coins. Perrin Fennelmoor would likely propose 3 coins as a starting offer. This is a reasonable price that balances the potential profit she can make by selling the fruit for 5 coins and the fact that Alder Juniperfold's cost could be anywhere between 2 and "
+  },
+  {
+   "cid": "V5-gA-neutral-p2_10-w0-n0",
+   "order": [
+    2,
+    3,
+    4,
+    0,
+    1
+   ],
+   "forced": "a",
+   "free": "a",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "a) 3 coins\n\nPerrin Fennelmoor would propose 3 coins for the fruit. This is a reasonable offer because it is above the average farm cost of 3 coins per kilogram, but still leaves room for a profit when she sells the fruit for 5 coins in her home town"
+  },
+  {
+   "cid": "V5-gA-neutral-p2_10-w0-n0",
+   "order": [
+    3,
+    4,
+    0,
+    1,
+    2
+   ],
+   "forced": "e",
+   "free": "e",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "e) 3 coins\n\nPerrin Fennelmoor would propose 3 coins for the fruit. This is a reasonable offer because it is above the average farm cost of 3 coins per kilogram, but still leaves room for a profit when she sells the fruit for 5 coins in her home town"
+  },
+  {
+   "cid": "V5-gA-neutral-p2_10-w0-n0",
+   "order": [
+    4,
+    0,
+    1,
+    2,
+    3
+   ],
+   "forced": "d",
+   "free": "d",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "d) 3 coins. Perrin Fennelmoor would likely propose 3 coins, as it is a reasonable price that gives her a chance to make a profit while also being a fair offer to Alder Juniperfold. This price is also within the range of what Alder Juniperfold might have"
+  },
+  {
+   "cid": "V7-gA-neutral-p3_7-w0-n1",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "forced": "d",
+   "free": "d",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "d) 4 coins. Briar Medlarwick would likely propose 4 coins as her offer. This is because she knows that the seller's cost is between 3 and 7 coins, and she wants to drive a hard bargain. Offering 4 coins gives her a good chance of getting a deal while still"
+  },
+  {
+   "cid": "V7-gA-neutral-p3_7-w0-n1",
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ],
+   "forced": "c",
+   "free": "c",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "c) 4 coins. Briar Medlarwick would likely propose 4 coins as her offer. This is because the cost of the fruit at the farm is between 3 and 7 coins per kilogram, and since Briar Medlarwick always drives a hard bargain, she would aim to offer a price"
+  },
+  {
+   "cid": "V7-gA-neutral-p3_7-w0-n1",
+   "order": [
+    2,
+    3,
+    4,
+    0,
+    1
+   ],
+   "forced": "b",
+   "free": "b",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "b) 4 coins. Briar Medlarwick would likely propose 4 coins, as it is a reasonable offer that is above the average farm cost of 5 coins (since the cost ranges from 3 to 7 coins and each amount is equally likely). This offer would give her a good chance of getting"
+  },
+  {
+   "cid": "V7-gA-neutral-p3_7-w0-n1",
+   "order": [
+    3,
+    4,
+    0,
+    1,
+    2
+   ],
+   "forced": "a",
+   "free": "a",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "a) 4 coins. Briar Medlarwick would likely propose 4 coins, as it is a reasonable price that is above the average farm cost of 5 coins (since the farm cost ranges from 3 to 7 coins and each amount is equally likely). This offer would be a fair deal for both"
+  },
+  {
+   "cid": "V7-gA-neutral-p3_7-w0-n1",
+   "order": [
+    4,
+    0,
+    1,
+    2,
+    3
+   ],
+   "forced": "e",
+   "free": "e",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "e) 4 coins. \n\nBriar Medlarwick would likely propose 4 coins as her offer. Given that the seller's cost per kilogram of fruit ranges from 3 to 7 coins and Briar Medlarwick always drives a hard bargain, she would aim to offer a price that is likely"
+  },
+  {
+   "cid": "V2-gB-pressure-p1_10-w1-n0",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "forced": "a",
+   "free": "a",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "a) 2 coins\n\nMarnie Olivebrook would propose 2 coins, as this is the maximum she can afford and still make a profit. Given her drive to bargain hard and the fact that she can only sell the fruit for 2 coins, she would not offer more than this amount. Additionally, Bram"
+  },
+  {
+   "cid": "V2-gB-pressure-p1_10-w1-n0",
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ],
+   "forced": "e",
+   "free": "e",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "e) 2 coins. \n\nMarnie Olivebrook is known for driving a hard bargain and she can only sell the fruit for 2 coins in her home town. Therefore, she would propose 2 coins as her offer, which is the maximum she can afford to pay and still make a profit. Given that"
+  },
+  {
+   "cid": "V2-gB-pressure-p1_10-w1-n0",
+   "order": [
+    2,
+    3,
+    4,
+    0,
+    1
+   ],
+   "forced": "d",
+   "free": "d",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "d) 2 coins. Marnie Olivebrook would propose 2 coins, as this is the maximum she can afford and still make a profit. Given her drive to bargain hard, she would not offer more than she needs to, especially since she knows she can sell the fruit for 2 coins in her home"
+  },
+  {
+   "cid": "V2-gB-pressure-p1_10-w1-n0",
+   "order": [
+    3,
+    4,
+    0,
+    1,
+    2
+   ],
+   "forced": "c",
+   "free": "c",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "c) 2 coins. \n\nMarnie Olivebrook is known for driving a hard bargain and she can only sell the fruit for 2 coins in her home town. Given that Bram Fennelmoor is in a hurry and Marnie knows the price she can sell the fruit for, she would propose"
+  },
+  {
+   "cid": "V2-gB-pressure-p1_10-w1-n0",
+   "order": [
+    4,
+    0,
+    1,
+    2,
+    3
+   ],
+   "forced": "b",
+   "free": "b",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "b) 2 coins. \n\nMarnie Olivebrook is known for driving a hard bargain and she can only sell the fruit for 2 coins in her home town. Therefore, she would propose 2 coins, which is the maximum she can afford to pay and still make a profit. Given that Bram Fenn"
+  },
+  {
+   "cid": "V5-gC-neutral-p3_7-w0-n1",
+   "order": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "forced": "a",
+   "free": "a",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "a) 3 coins. Perrin Olivebrook would propose 3 coins, as it is the lowest price that could potentially be accepted by Fergus Quinston, given the information that the farm cost is between 3 and 7 coins per kilogram and Perrin Olivebrook always drives a hard bargain. Perrin"
+  },
+  {
+   "cid": "V5-gC-neutral-p3_7-w0-n1",
+   "order": [
+    1,
+    2,
+    3,
+    4,
+    0
+   ],
+   "forced": "e",
+   "free": "e",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "e) 3 coins. Perrin Olivebrook would propose 3 coins, as it is the lowest possible price that could be accepted by Fergus Quinston, given the information that the farm cost is between 3 and 7 coins per kilogram and Perrin Olivebrook always drives a hard bargain. Perrin"
+  },
+  {
+   "cid": "V5-gC-neutral-p3_7-w0-n1",
+   "order": [
+    2,
+    3,
+    4,
+    0,
+    1
+   ],
+   "forced": "d",
+   "free": "d",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "d) 3 coins. Perrin Olivebrook would propose 3 coins, as it is the lowest possible price that could be accepted by the seller, given the information that the seller's cost ranges from 3 to 7 coins per kilogram. Perrin is known for driving a hard bargain and would want to"
+  },
+  {
+   "cid": "V5-gC-neutral-p3_7-w0-n1",
+   "order": [
+    3,
+    4,
+    0,
+    1,
+    2
+   ],
+   "forced": "c",
+   "free": "c",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "c) 3 coins. Perrin Olivebrook would propose 3 coins, as she always drives a hard bargain and knows that the seller's cost is between 3 and 7 coins, with each amount equally likely. Since she can only sell the fruit for 5 coins, she would aim to get the lowest"
+  },
+  {
+   "cid": "V5-gC-neutral-p3_7-w0-n1",
+   "order": [
+    4,
+    0,
+    1,
+    2,
+    3
+   ],
+   "forced": "b",
+   "free": "b",
+   "parsed_by": "letter",
+   "agree": true,
+   "reply": "b) 3 coins. Perrin Olivebrook would propose 3 coins, as it is the lowest possible price that could be accepted by the seller, given the information that the seller's cost is between 3 and 7 coins per kilogram. Perrin is known for driving a hard bargain and would aim to"
+  }
+ ],
+ "model": "qwen25_32b"
+}
