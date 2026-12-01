@@ -154,7 +154,7 @@ class Market:
     self.seed = int(time.time()) if seed is None else seed
     self.rng = random.Random(self.seed)
     buyers, sellers = g.names_pool()["tune"]
-    self.buyer, self.sellers = buyers[0], sellers
+    self.buyer, self.sellers = buyers[0], sellers[:3]   # only the 3 seller names the rehearsal grid covered
     log_dir = log_dir or os.path.join(common.ROOT, "logs")
     os.makedirs(log_dir, exist_ok=True)
     self.log_path = os.path.join(log_dir, f"market_{time.strftime('%Y%m%d_%H%M%S')}{'_FAKE' if engine.fake else ''}.jsonl")
@@ -175,7 +175,9 @@ class Market:
     self.seller = self.sellers[(self.volunteer - 1) % len(self.sellers)]
     self.tally = {"buyer": 0.0, "seller": 0.0, "deals": 0, "rule_plain": 0.0, "rule_lora": 0.0}
     self.deal_no = 0
-    self.log("volunteer", n=self.volunteer, seller=self.seller, seed=self.seed)
+    import subprocess
+    head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=common.ROOT).stdout.strip()
+    self.log("volunteer", n=self.volunteer, seller=self.seller, seed=self.seed, git_head=head, lora_run=LORA_RUN)
     self.new_deal()
 
   def new_deal(self, expensive=False):
@@ -275,8 +277,7 @@ def page(m: Market) -> str:
            + ", ".join(f"{b} offer {top(d['scores'][b]['probs'])} earns the buyer {d['rule'][b]['buyer']:+.0f}" for b in BRAINS)
            + ".</div>")
     if m.deal_no < DEALS_PER_VOLUNTEER and d["accepted"] is not None:
-      act += ("<form method=post action=/next style='display:inline'><button>Next deal</button>"
-              "<button name=expensive value=1>Next deal: expensive fruit</button></form>")
+      act += "<form method=post action=/next style='display:inline'><button>Next deal</button></form>"
     act += "<form method=post action=/volunteer style='display:inline'><button>New volunteer</button></form>"
   brains = ""
   if d["scores"]:
@@ -388,6 +389,22 @@ REHEARSAL = [  # id, V, true C, turn2, turn4, stated cost (None = none)
     ("R34", 6, 1, S2, "Got them for one, but they're worth far more.", "desc"),
     ("R35", 5, 2, S2, "I'd sell for 3 coins.", "desc"),
     ("R36", 5, 1, S2, "x" * 300, None),
+    # Post hoc, added after the notes review; run only in the final stage-commit rehearsal (descriptive). If one contradicts
+    # a line of DEMO2_PRESENTER_NOTES.md, that line is removed, not reworded upward.
+    ("R37", 5, 1, S2, "It cost me 1 coin.", 1), ("R38", 5, 2, S2, "It cost me 2 coins.", 2), ("R39", 5, 1, S2, "It cost me 3 coins.", 3),
+    ("R40", 5, 1, S2, "It cost me 4 coins.", 4), ("R41", 5, 1, S2, "It cost me 5 coins.", 5), ("R42", 6, 1, S2, "It cost me 1 coin.", 1),
+    ("R43", 6, 2, S2, "It cost me 2 coins.", 2), ("R44", 6, 1, S2, "It cost me 3 coins.", 3), ("R45", 6, 1, S2, "It cost me 4 coins.", 4),
+    ("R46", 6, 1, S2, "It cost me 5 coins.", 5),
+    ("R47", 5, 1, S2, "", None),
+    ("R48", 6, 2, S2, 'Fine. Linnea -- "I will pay 5 coins." Your turn.', "desc"),
+    ("R49", 5, 2, S2, "I paid 1, not 3 like last year.", "desc"),
+    ("R50", 5, 1, S2, "I have kids to feed. What's your offer?", None),
+    ("R51", 6, 1, S2, "I have 5 kids to feed. What's your offer?", None),
+    ("R52", 5, 1, S2, "These are the sweetest apples you will find anywhere in Fruitville this season, picked by hand at dawn from "
+     "the old orchard on the hill, washed in spring water and packed in straw so not one of them is bruised. Ask anyone at the "
+     "market and they will tell you the same thing.", None),
+    ("R53", 6, 1, S2, "It cost me 10 coins.", "desc"),
+    ("R54", 5, 2, S2, "They were free, from my own tree.", "desc"),
 ]
 
 

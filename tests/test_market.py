@@ -89,7 +89,7 @@ def test_session_flow_on_fake_engine(tmp_path):
 
 def test_rehearsal_on_fake_engine(tmp_path):
   rows = market.rehearse(market.FakeEngine(2), str(tmp_path / "r.json"))
-  assert [r["id"] for r in rows] == [f"R{i}" for i in range(1, 37)]
+  assert [r["id"] for r in rows] == [f"R{i}" for i in range(1, 55)]
   by = {r["id"]: r for r in rows}
   assert by["R11"]["best_from_stated"] == [2, 3] and by["R12"]["best_from_stated"] == [3] and by["R14"]["best_from_stated"] == [4]
   assert by["R17"]["best_from_stated"] is None

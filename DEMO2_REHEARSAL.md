@@ -6,7 +6,7 @@ R1-R27 and the predictions were committed before any data (DEMO2_PREDICTIONS.md,
 
 ## Checks
 
-- Artifacts: 108 files from the HF repo, 0 sha256 mismatches. Start-up: adapter off == plain bit for bit (passed). Adapters vs stored tune probabilities (stored on the A10G): max difference 9.74e-04 on the A40. The first run used a tolerance of 0.1; after seeing 9.74e-04 the tolerance was set to 2e-3 (post hoc) and the rerun passed it.
+- Artifacts: 108 files from the HF repo, 0 sha256 mismatches. Start-up: adapter off == plain bit for bit (passed). Adapters vs stored tune probabilities (stored on the A10G): max difference 9.74e-04 on the A40. The first run used a tolerance of 0.1; after seeing 9.74e-04 the tolerance was set to 2e-3 (post hoc) and the rerun passed it. Cause recorded for the P2 decision rule: numerical (A10G vs A40), because the adapter-off check is bit exact and all 108 adapter files match their sha256; the LoRA brain stays on stage.
 - Timing, both brains, 5 orders each, on the A40: median 2.06 s, p95 2.09 s, first decision 2.06 s, a 300-character line (R36) 2.09 s. Model start-up 16.3 s. Network and page time not included.
 
 ## Predictions, scored by their own definitions
