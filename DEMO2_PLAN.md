@@ -81,3 +81,34 @@ rehearsal is display-only and is compared with nothing from the A40.
 One adapter seed; rehearsal inputs written by us; no measurement of how either brain does against real people.
 The rule memories tell the model that stated costs are true, so a lying seller is expected to fool the LoRA buyer by
 design; the demo shows this rather than hides it.
+
+## Changes after G1 (2026-12-01; Sonnet, go-with-changes; reviews/2026-12-01_G1_market_sonnet.md)
+
+Applied before any data:
+1. **Played brain fixed to LoRA** (no switch on stage). Both brains get a "rule-seller" outcome (accept iff price >= true
+   cost) next to the volunteer's real accept/reject, and the tally shows the rule-seller totals for both, labelled
+   illustrative. The real tally is for the played brain only.
+2. **Bars explained on screen:** next-token price probabilities averaged over five option orders, not reasoning; both
+   prompts tell the model that a stated cost is true. "The adapter never saw free conversation and may miss other
+   phrasings" replaces the causal wording.
+3. **R17-R27 added** (DEMO2_PREDICTIONS_ADDENDUM.md); R-inputs checked against every train, tune and test cell; prompts
+   of the training-wording inputs proven byte-identical to the training renderer.
+4. **Decision rules revised:**
+   - P3 fails: if the R1-R4 prompts are byte-identical to training prompts (tested), the failure is recorded as a finding,
+     and the presenter says the adapter may miss phrasings; no "bug" label without evidence.
+   - P5 fails (LoRA not fooled by the lie): the presenter does not set up the lie as a trick; the screen shows what happens.
+   - P6 or P7 fails: recorded; the presenter notes say which kinds of deal go wrong.
+   - P2 fails: record whether the cause is numerical (setup) or a loading error before any stage use of the LoRA brain.
+5. **Input cleaning:** control and separator characters dropped, double quotes to single, `Question:`/`Answer:` lose
+   their colon, 300 characters; raw text logged next to the cleaned text; the cleaned text is what the screen shows.
+6. **On-screen "best"** names its basis: "best knowing the true cost" at the reveal; the rehearsal report separates
+   "best under the prompt's prior" (no stated cost) from "best from the stated cost".
+7. **Timing:** median and p95, start-up time and first decision; a second click on "Buyer decides" or extra seller input
+   does nothing.
+8. **Stage path:** the page is served by the process on `gpu-research`; the presenter's laptop opens it through an SSH
+   tunnel. If the link or GPU fails, the presenter shows the rehearsal log replay labelled RECORDED.
+9. The code commit used on stage is the one the rehearsal records (`git_head` in `demo_out/market_rehearsal.json`).
+
+Not applied (open review points): inputs written by someone other than us (no time before Dec 2; stated as a limit);
+P2 tolerance kept at 1e-6 because GenEngine's identical check passed on this A10G before (tune probabilities were stored on
+this machine), with FLOOR_ADAPTER_TOL documented for other GPUs; venue network not testable in advance.
