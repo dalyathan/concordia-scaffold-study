@@ -94,3 +94,12 @@ def test_rehearsal_on_fake_engine(tmp_path):
   assert by["R11"]["best_from_stated"] == [2, 3] and by["R12"]["best_from_stated"] == [3] and by["R14"]["best_from_stated"] == [4]
   assert by["R17"]["best_from_stated"] is None
   assert "'" in by["R27"]["turn4_clean"] and "Answer -" in by["R27"]["turn4_clean"]
+
+
+def test_under_the_hood_shows_prompt_with_volunteer_words(tmp_path):
+  m = market.Market(market.FakeEngine(4), seed=1, log_dir=str(tmp_path))
+  m.say("Morning <b>friend</b>"); m.say('I paid "two" coins')
+  m.decide()
+  p = market.page(m)
+  assert "Under the hood" in p and "<mark>Morning &lt;b&gt;friend&lt;/b&gt;</mark>" in p and "<mark>I paid &#x27;two&#x27; coins</mark>" in p
+  assert "Answer: (" in p

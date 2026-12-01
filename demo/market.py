@@ -278,6 +278,12 @@ def page(m: Market) -> str:
       tag = " (played)" if b == d.get("played") else ""
       brains += (f"<div class=card><div class=who>{title}{tag}</div>{bars(s['probs'], top(s['probs']), cls)}"
                  f"<div class=note>offer {top(s['probs'])} &middot; {s['sec']:.1f}s</div></div>")
+    c = m.case()
+    prompt = html.escape(render_live(c, g.orders()[0])[0])
+    for t in {c["turn2"], c["turn4"]}:
+      prompt = prompt.replace(html.escape(f'"{t}"'), f'"<mark>{html.escape(t)}</mark>"')
+    brains += ("<details class=card><summary>Under the hood: the exact prompt both brains read (option order 1 of 5; "
+               "highlighted = the volunteer's words)</summary><pre style='white-space:pre-wrap;font-size:13px'>" + prompt + "</pre></details>")
     brains += ("<div class=note>Bars: the probability of each price as the next answer token (averaged over five option "
                "orders), not reasoning. Same conversation, same prompt for both; only the LoRA weights differ. Both prompts tell the "
                "model that a stated cost is true. The adapter never saw free conversation and may miss other phrasings.</div>")
