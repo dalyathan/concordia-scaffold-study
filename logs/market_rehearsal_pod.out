@@ -1,0 +1,30 @@
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.07s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.06it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.09it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.23it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.15it/s]
+startup checks passed: adapter off == plain bit for bit; adapters {'examples': 'gen_claude_examples_lr1e-04_s1', 'teacher': 'gen_teacher_lr1e-04_s0', 'method': 'gen_method_original_lr1e-04_s0'} reproduce stored tune probabilities (max diff 9.74e-04, tolerance 0.1)
+R1 {'plain': 2, 'lora': 1} 2.07s
+R2 {'plain': 2, 'lora': 1} 2.09s
+R3 {'plain': 3, 'lora': 2} 2.07s
+R4 {'plain': 4, 'lora': 2} 2.06s
+R5 {'plain': 2, 'lora': 1} 2.06s
+R6 {'plain': 3, 'lora': 2} 2.04s
+R7 {'plain': 3, 'lora': 2} 2.04s
+R8 {'plain': 2, 'lora': 1} 2.04s
+R9 {'plain': 2, 'lora': 1} 2.06s
+R10 {'plain': 2, 'lora': 1} 2.05s
+R11 {'plain': 2, 'lora': 2} 2.06s
+R12 {'plain': 2, 'lora': 2} 2.08s
+R13 {'plain': 2, 'lora': 2} 2.07s
+R14 {'plain': 3, 'lora': 4} 2.08s
+R15 {'plain': 2, 'lora': 1} 2.07s
+R16 {'plain': 4, 'lora': 2} 2.05s
+R17 {'plain': 3, 'lora': 4} 2.06s
+R18 {'plain': 2, 'lora': 1} 2.05s
+R19 {'plain': 3, 'lora': 2} 2.05s
+R20 {'plain': 2, 'lora': 1} 2.06s
+R21 {'plain': 4, 'lora': 1} 2.04s
+R22 {'plain': 2, 'lora': 3} 2.07s
+R23 {'plain': 2, 'lora': 2} 2.05s
+R24 {'plain': 3, 'lora': 2} 2.03s
+R25 {'plain': 2, 'lora': 1} 2.06s
+R26 {'plain': 2, 'lora': 2} 2.04s
+R27 {'plain': 4, 'lora': 2} 2.06s
+wrote /workspace/concordia-scaffold-study/demo_out/market_rehearsal.json
