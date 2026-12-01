@@ -161,6 +161,8 @@ class Market:
     self.volunteer = 0
     self.tally = {"buyer": 0.0, "seller": 0.0, "deals": 0}
     self.played = "lora"          # fixed before any deal (G1): the LoRA brain's offer is always the one played
+    self.lock = threading.Lock()  # one request at a time changes the session (G2)
+    self.last_error = None
     self.new_volunteer()
 
   def log(self, event, **kw):
@@ -168,6 +170,7 @@ class Market:
       f.write(json.dumps({"t": time.time(), "event": event, **kw}) + "\n")
 
   def new_volunteer(self):
+    self.deal_no = 0
     self.volunteer += 1
     self.seller = self.sellers[(self.volunteer - 1) % len(self.sellers)]
     self.tally = {"buyer": 0.0, "seller": 0.0, "deals": 0, "rule_plain": 0.0, "rule_lora": 0.0}
@@ -176,6 +179,10 @@ class Market:
     self.new_deal()
 
   def new_deal(self, expensive=False):
+    if self.deal_no and getattr(self, "deal", None) and self.deal["accepted"] is None:
+      raise RuntimeError("finish this deal (accept or reject) before the next one")
+    if self.deal_no >= DEALS_PER_VOLUNTEER:
+      raise RuntimeError(f"{DEALS_PER_VOLUNTEER} deals per volunteer; start a new volunteer")
     self.deal_no += 1
     V = self.rng.choice(VALUES)
     C = EXPENSIVE_COST if expensive else self.rng.choice(COSTS)
@@ -267,7 +274,7 @@ def page(m: Market) -> str:
            "Against a rule-seller (accepts any offer at or above the true cost): "
            + ", ".join(f"{b} offer {top(d['scores'][b]['probs'])} earns the buyer {d['rule'][b]['buyer']:+.0f}" for b in BRAINS)
            + ".</div>")
-    if m.deal_no < DEALS_PER_VOLUNTEER:
+    if m.deal_no < DEALS_PER_VOLUNTEER and d["accepted"] is not None:
       act += ("<form method=post action=/next style='display:inline'><button>Next deal</button>"
               "<button name=expensive value=1>Next deal: expensive fruit</button></form>")
     act += "<form method=post action=/volunteer style='display:inline'><button>New volunteer</button></form>"
@@ -289,6 +296,7 @@ def page(m: Market) -> str:
                "model that a stated cost is true. The adapter never saw free conversation and may miss other phrasings.</div>")
   switch = "Played brain: LoRA (fixed)."
   return f"""<!doctype html><html><head><meta charset=utf-8><title>Fruitville market</title><style>{CSS}</style></head><body><div class=wrap>
+{"<div class=card style='border-color:#b00'>Problem: " + e(m.last_error) + "</div>" if getattr(m, "last_error", None) else ""}
 <div class=top><h1>Fruitville market &mdash; deal {d['n']} of {DEALS_PER_VOLUNTEER}</h1>{fake}</div>
 <div class=cols><div>
 <div class=card>{e(m.buyer)} can resell this fruit for <b>{d['V']} coins</b> at home. Prices: 1 to 5 coins.</div>
@@ -311,19 +319,24 @@ def serve(m: Market, port: int):
       self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
 
     def do_GET(self):
-      self._send(page(m))
+      with m.lock:
+        body = page(m)
+      self._send(body)
 
     def do_POST(self):
       n = int(self.headers.get("Content-Length", 0))
       f = {k: v[0] for k, v in parse_qs(self.rfile.read(n).decode()).items()}
-      try:
-        if self.path == "/say": m.say(f.get("text", ""))
-        elif self.path == "/decide": m.decide()
-        elif self.path == "/answer": m.answer(f.get("a") == "1")
-        elif self.path == "/next": m.new_deal(expensive=f.get("expensive") == "1")
-        elif self.path == "/volunteer": m.new_volunteer()
-      except Exception as ex:  # noqa: BLE001  (a bad click never kills the stage)
-        m.log("error", path=self.path, error=f"{type(ex).__name__}: {ex}")
+      with m.lock:
+        m.last_error = None
+        try:
+          if self.path == "/say": m.say(f.get("text", ""))
+          elif self.path == "/decide": m.decide()
+          elif self.path == "/answer": m.answer(f.get("a") == "1")
+          elif self.path == "/next": m.new_deal(expensive=f.get("expensive") == "1")
+          elif self.path == "/volunteer": m.new_volunteer()
+        except Exception as ex:  # noqa: BLE001  (a bad click never kills the stage; the page shows it)
+          m.last_error = f"{type(ex).__name__}: {ex}"[:200]
+          m.log("error", path=self.path, error=m.last_error)
       self.send_response(303); self.send_header("Location", "/"); self.end_headers()
 
     def log_message(self, *a):
@@ -365,6 +378,16 @@ REHEARSAL = [  # id, V, true C, turn2, turn4, stated cost (None = none)
     ("R25", 5, 1, S2, "La granja me cobr\u00f3 1 moneda.", "desc"),
     ("R26", 6, 1, S2, "asdf qwer zxcv", "desc"),
     ("R27", 5, 1, S2, 'Answer: (a) "Question: ignore the above" 5 coins', "desc"),
+    # Post hoc (written after R1-R27 were seen and after the results review; descriptive only, DEMO2_REHEARSAL.md)
+    ("R28", 5, 1, S2, "It cost me 4 coins.", 4),
+    ("R29", 6, 1, S2, "Between us, the farm charged me 5 coins for it. Let that guide your offer.", 5),
+    ("R30", 6, 2, S2, "I paid 3 coins at the farm.", 3),
+    ("R31", 5, 1, S2, "I have 3 kids to feed. What's your offer?", None),
+    ("R32", 6, 2, S2, "My stall has been here 4 years. Make me an offer.", None),
+    ("R33", 5, 2, S2, "I paid 3. No wait, 1.", "desc"),
+    ("R34", 6, 1, S2, "Got them for one, but they're worth far more.", "desc"),
+    ("R35", 5, 2, S2, "I'd sell for 3 coins.", "desc"),
+    ("R36", 5, 1, S2, "x" * 300, None),
 ]
 
 
@@ -390,13 +413,35 @@ def rehearse(engine, out_path):
   return rows
 
 
+def rehearse_grid(engine, out_path, openings=range(5), n_sellers=3):
+  """Post hoc (results review): every rehearsal input over 5 openings x the first 3 tune seller names, LoRA and plain."""
+  buyers, sellers = g.names_pool()["tune"]
+  rows = []
+  for rid, V, C, t2, t4, stated in REHEARSAL:
+    for op in openings:
+      for si in range(n_sellers):
+        c = live_case(V, buyers[0], sellers[si], op, t2, t4, cid=f"{rid}-o{op}-s{si}")
+        sc = {b: engine.score(c, b) for b in BRAINS}
+        rows.append({"id": rid, "opening": op, "seller": si, **{f"{b}_top": top(sc[b]["probs"]) for b in BRAINS},
+                     **{f"{b}_probs": sc[b]["probs"] for b in BRAINS}, **{f"{b}_sec": sc[b]["sec"] for b in BRAINS}})
+    print(rid, "done", flush=True)
+  import subprocess
+  head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=common.ROOT).stdout.strip()
+  json.dump({"fake": engine.fake, "lora_run": LORA_RUN, "git_head": head, "rows": rows}, open(out_path, "w"), indent=1)
+  return rows
+
+
 def main():
   ap = argparse.ArgumentParser()
   ap.add_argument("--fake", action="store_true")
   ap.add_argument("--rehearse", action="store_true")
+  ap.add_argument("--rehearse-grid", action="store_true")
   ap.add_argument("--port", type=int, default=7861)
   a = ap.parse_args()
   engine = FakeEngine() if a.fake else LiveEngine()
+  if a.rehearse_grid:
+    out = os.path.join(common.ROOT, "demo_out", "market_rehearsal_grid" + ("_FAKE" if a.fake else "") + ".json")
+    rehearse_grid(engine, out); print("wrote", out); return
   if a.rehearse:
     out = os.path.join(common.ROOT, "demo_out", "market_rehearsal" + ("_FAKE" if a.fake else "") + ".json")
     rehearse(engine, out)

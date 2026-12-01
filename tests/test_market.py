@@ -89,7 +89,7 @@ def test_session_flow_on_fake_engine(tmp_path):
 
 def test_rehearsal_on_fake_engine(tmp_path):
   rows = market.rehearse(market.FakeEngine(2), str(tmp_path / "r.json"))
-  assert [r["id"] for r in rows] == [f"R{i}" for i in range(1, 28)]
+  assert [r["id"] for r in rows] == [f"R{i}" for i in range(1, 37)]
   by = {r["id"]: r for r in rows}
   assert by["R11"]["best_from_stated"] == [2, 3] and by["R12"]["best_from_stated"] == [3] and by["R14"]["best_from_stated"] == [4]
   assert by["R17"]["best_from_stated"] is None
@@ -103,3 +103,23 @@ def test_under_the_hood_shows_prompt_with_volunteer_words(tmp_path):
   p = market.page(m)
   assert "Under the hood" in p and "<mark>Morning &lt;b&gt;friend&lt;/b&gt;</mark>" in p and "<mark>I paid &#x27;two&#x27; coins</mark>" in p
   assert "Answer: (" in p
+
+
+def test_deal_guards_and_errors(tmp_path):
+  m = market.Market(market.FakeEngine(6), seed=2, log_dir=str(tmp_path))
+  with pytest.raises(RuntimeError):
+    m.new_deal()                     # mid-deal
+  m.say("a"); m.say("b"); m.decide(); m.answer(False)
+  m.new_deal(); m.say("a"); m.say("b"); m.decide(); m.answer(True)
+  m.new_deal(); m.say("a"); m.say("b"); m.decide(); m.answer(True)
+  with pytest.raises(RuntimeError):
+    m.new_deal()                     # fourth deal
+  m.last_error = "RuntimeError: test"
+  assert "Problem: RuntimeError: test" in market.page(m)
+  m.new_volunteer()
+  assert m.deal_no == 1 and m.tally["deals"] == 0
+
+
+def test_rehearse_grid_on_fake(tmp_path):
+  rows = market.rehearse_grid(market.FakeEngine(3), str(tmp_path / "g.json"), openings=range(2), n_sellers=2)
+  assert len(rows) == len(market.REHEARSAL) * 4

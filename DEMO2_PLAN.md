@@ -112,3 +112,23 @@ Applied before any data:
 Not applied (open review points): inputs written by someone other than us (no time before Dec 2; stated as a limit);
 P2 tolerance kept at 1e-6 because GenEngine's identical check passed on this A10G before (tune probabilities were stored on
 this machine), with FLOOR_ADAPTER_TOL documented for other GPUs; venue network not testable in advance.
+
+## Changes after G2 on the rehearsal (2026-12-01; Sonnet and Opus both "partly justified"; reviews/2026-12-01_G2_market-rehearsal_{sonnet,opus}.md)
+
+1. **Stage machine frozen: the RunPod A40 pod** that ran the rehearsal (`gk1lbjd0rxkxpb`), not `gpu-research` (the owner moved
+   GPU work to RunPod). The stage commit is the `git_head` of the rerun rehearsal record, and the notes cite it.
+2. **P2 and P9** were written for the A10G; on the A40 they are scored "not tested as written". The A40 start-up tolerance
+   for the stored-probability check is set to 2e-3, chosen after the observed 9.74e-04 (post hoc; logged). The bit-exact
+   adapter-off check and the file hashes are unchanged.
+3. **Secret card:** visible to the audience on the one shared screen, so the room can see a lie happen (the code's
+   behaviour; the earlier "presenter laptop only" line is dropped). **No automatic lie flag:** the stated cost is not
+   parsed from free text; the reveal shows the true cost and the best offer knowing it.
+4. **Post-hoc probes R28-R36** (written after R1-R27 and the reviews; descriptive only): upward lies (stated 4 and 5 with
+   true cost 1), a plain stated 3, two numbers that are not costs, a reversed correction ("3. No wait, 1."), an informal
+   "got them for one", an asking price phrased as an offer, and a 300-character line (timing).
+5. **Prompt variation:** every input is rerun over the 5 scene openings x the first 3 tune seller names
+   (`market.py --rehearse-grid`), because the stage draws the opening and rotates seller names.
+6. **Code:** one request at a time (lock), next deal only after accept/reject and at most 3 deals per volunteer, errors
+   shown on the page.
+7. **Notes wording:** every claim cites its number of cases; no "believes", "trusts", "any phrasing" or mechanism claims;
+   no-cost results say "under the prompt's own assumption of costs 1-5; the demo's real costs are 1-2".
