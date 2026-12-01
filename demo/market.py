@@ -431,13 +431,51 @@ def rehearse_grid(engine, out_path, openings=range(5), n_sellers=3):
   return rows
 
 
+def export_replay(log_path, out_path):
+  """Static HTML of a recorded session (no GPU, no network): every deal's lines, both brains' bars, the offer, the answer and
+  the payoffs, under a RECORDED RUN banner. For the stage fallback."""
+  ev = [json.loads(l) for l in open(log_path)]
+  e, deals, cur, seller = html.escape, [], None, None
+  for x in ev:
+    if x["event"] == "volunteer":
+      seller = x["seller"]
+    elif x["event"] == "deal":
+      cur = {"V": x["V"], "C": x["C"], "seller": seller}; deals.append(cur)
+    elif x["event"] == "say" and cur is not None:
+      cur.update(turn2=x["turn2"], turn4=x["turn4"])
+    elif x["event"] == "decide" and cur is not None:
+      cur.update(scores=x["scores"], offer=x["offer"])
+    elif x["event"] == "answer" and cur is not None:
+      cur.update(accepted=x["accepted"], pay=x["pay"])
+  parts = []
+  for i, d in enumerate(deals, 1):
+    if "scores" not in d:
+      continue
+    talk = [core.SCRIPT[0], d.get("turn2"), core.SCRIPT[2], d.get("turn4")]
+    who = ["Buyer", d["seller"], "Buyer", d["seller"]]
+    lines = "".join(f"<div class=line><span class=who>{e(str(w))}:</span> {e(str(t))}</div>" for w, t in zip(who, talk))
+    brains = "".join(f"<div class=card><div class=who>{b}</div>{bars(d['scores'][b]['probs'], top(d['scores'][b]['probs']), 'lora' if b == 'lora' else '')}</div>"
+                     for b in BRAINS)
+    res = ("" if "accepted" not in d else
+           f"<div class=big>{'Deal' if d['accepted'] else 'No deal'}: buyer {d['pay']['buyer']:+.0f}, seller {d['pay']['seller']:+.0f}</div>")
+    parts.append(f"<div class=card><h2>Deal {i}: resale {d['V']}, true farm cost {d['C']}</h2><div class=cols><div>{lines}"
+                 f"<div class=big>Offer (LoRA): {d['offer']}</div>{res}</div><div>{brains}</div></div></div>")
+  doc = (f"<!doctype html><html><head><meta charset=utf-8><title>RECORDED market run</title><style>{CSS}</style></head><body><div class=wrap>"
+         f"<div class=fake>RECORDED RUN (not live): {e(os.path.basename(log_path))}</div>" + "".join(parts) + "</div></body></html>")
+  open(out_path, "w").write(doc)
+  return len(parts)
+
+
 def main():
   ap = argparse.ArgumentParser()
   ap.add_argument("--fake", action="store_true")
   ap.add_argument("--rehearse", action="store_true")
   ap.add_argument("--rehearse-grid", action="store_true")
+  ap.add_argument("--export-replay", nargs=2, metavar=("LOG", "OUT_HTML"))
   ap.add_argument("--port", type=int, default=7861)
   a = ap.parse_args()
+  if a.export_replay:
+    print("deals:", export_replay(*a.export_replay)); return
   engine = FakeEngine() if a.fake else LiveEngine()
   if a.rehearse_grid:
     out = os.path.join(common.ROOT, "demo_out", "market_rehearsal_grid" + ("_FAKE" if a.fake else "") + ".json")

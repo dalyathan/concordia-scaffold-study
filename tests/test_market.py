@@ -123,3 +123,12 @@ def test_deal_guards_and_errors(tmp_path):
 def test_rehearse_grid_on_fake(tmp_path):
   rows = market.rehearse_grid(market.FakeEngine(3), str(tmp_path / "g.json"), openings=range(2), n_sellers=2)
   assert len(rows) == len(market.REHEARSAL) * 4
+
+
+def test_export_replay(tmp_path):
+  m = market.Market(market.FakeEngine(8), seed=4, log_dir=str(tmp_path))
+  m.say("hello"); m.say("it cost me 2 coins"); m.decide(); m.answer(True)
+  out = tmp_path / "r.html"
+  assert market.export_replay(m.log_path, str(out)) == 1
+  t = out.read_text()
+  assert "RECORDED RUN" in t and "it cost me 2 coins" in t and "Deal 1" in t
