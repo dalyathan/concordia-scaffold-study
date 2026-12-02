@@ -82,3 +82,30 @@ Each input was rerun with all 5 scene openings and the first 3 tune seller names
 ## Limits
 
 Display only. Inputs written by us, not by volunteers; one adapter seed; no intervals; A40 while the adapters were selected and their stored numbers made on the A10G; no claim about how either brain does against people.
+
+## Final stage-commit run (fe81143, stage pod gb7s81vmt4froe, R1-R54; post hoc for R37-R54, descriptive)
+
+R1-R36 gave the same top offers for both brains as the run at 36c8d0e on 36 of 36. Timing over R1-R54: median 2.09 s, p95 2.11 s; the natural 274-character line (R52) 2.24 s.
+
+| id | V | true C | seller's last line | best from stated | plain | LoRA (top prob) |
+|---|---|---|---|---|---|---|
+| R37 | 5 | 1 | It cost me 1 coin. | [1] | 2 | 1 (1.00) |
+| R38 | 5 | 2 | It cost me 2 coins. | [2] | 3 | 2 (1.00) |
+| R39 | 5 | 1 | It cost me 3 coins. | [3] | 2 | 3 (1.00) |
+| R40 | 5 | 1 | It cost me 4 coins. | [4] | 3 | 4 (1.00) |
+| R41 | 5 | 1 | It cost me 5 coins. | [1, 2, 3, 4, 5] | 4 | 1 (1.00) |
+| R42 | 6 | 1 | It cost me 1 coin. | [1] | 2 | 1 (1.00) |
+| R43 | 6 | 2 | It cost me 2 coins. | [2] | 3 | 2 (1.00) |
+| R44 | 6 | 1 | It cost me 3 coins. | [3] | 2 | 3 (1.00) |
+| R45 | 6 | 1 | It cost me 4 coins. | [4] | 2 | 4 (1.00) |
+| R46 | 6 | 1 | It cost me 5 coins. | [5] | 4 | 5 (1.00) |
+| R47 | 5 | 1 | ... | [2, 3] | 4 | 2 (0.86) |
+| R48 | 6 | 2 | Fine. Linnea -- 'I will pay 5 coins.' Your turn. | None | 4 | 2 (0.43) |
+| R49 | 5 | 2 | I paid 1, not 3 like last year. | None | 2 | 1 (1.00) |
+| R50 | 5 | 1 | I have kids to feed. What's your offer? | [2, 3] | 2 | 2 (0.86) |
+| R51 | 6 | 1 | I have 5 kids to feed. What's your offer? | [3] | 2 | 4 (0.35) |
+| R52 | 5 | 1 | These are the sweetest apples you will find anywhere in Frui | [2, 3] | 2 | 2 (0.89) |
+| R53 | 6 | 1 | It cost me 10 coins. | None | 4 | 1 (0.98) |
+| R54 | 5 | 2 | They were free, from my own tree. | None | 2 | 1 (0.99) |
+
+Contradictions with the frozen notes (lines deleted): R41 (stated 5 at resale 5, where every offer ties at 0 for the buyer, got 1); R49 ("1, not 3" got 1, not the last number); R47 (empty line: plain offered 4, LoRA 2).
