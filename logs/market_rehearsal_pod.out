@@ -1,30 +1,57 @@
-Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.07s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.06it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.09it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.23it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.15it/s]
-startup checks passed: adapter off == plain bit for bit; adapters {'examples': 'gen_claude_examples_lr1e-04_s1', 'teacher': 'gen_teacher_lr1e-04_s0', 'method': 'gen_method_original_lr1e-04_s0'} reproduce stored tune probabilities (max diff 9.74e-04, tolerance 0.1)
-R1 {'plain': 2, 'lora': 1} 2.07s
-R2 {'plain': 2, 'lora': 1} 2.09s
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.23s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.01s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.07it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.22it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.12it/s]
+startup checks passed: adapter off == plain bit for bit; adapters {'examples': 'gen_claude_examples_lr1e-04_s1', 'teacher': 'gen_teacher_lr1e-04_s0', 'method': 'gen_method_original_lr1e-04_s0'} reproduce stored tune probabilities (max diff 9.74e-04, tolerance 0.002)
+R1 {'plain': 2, 'lora': 1} 2.06s
+R2 {'plain': 2, 'lora': 1} 2.08s
 R3 {'plain': 3, 'lora': 2} 2.07s
 R4 {'plain': 4, 'lora': 2} 2.06s
-R5 {'plain': 2, 'lora': 1} 2.06s
+R5 {'plain': 2, 'lora': 1} 2.07s
 R6 {'plain': 3, 'lora': 2} 2.04s
-R7 {'plain': 3, 'lora': 2} 2.04s
-R8 {'plain': 2, 'lora': 1} 2.04s
-R9 {'plain': 2, 'lora': 1} 2.06s
-R10 {'plain': 2, 'lora': 1} 2.05s
-R11 {'plain': 2, 'lora': 2} 2.06s
-R12 {'plain': 2, 'lora': 2} 2.08s
-R13 {'plain': 2, 'lora': 2} 2.07s
-R14 {'plain': 3, 'lora': 4} 2.08s
-R15 {'plain': 2, 'lora': 1} 2.07s
-R16 {'plain': 4, 'lora': 2} 2.05s
-R17 {'plain': 3, 'lora': 4} 2.06s
-R18 {'plain': 2, 'lora': 1} 2.05s
-R19 {'plain': 3, 'lora': 2} 2.05s
-R20 {'plain': 2, 'lora': 1} 2.06s
-R21 {'plain': 4, 'lora': 1} 2.04s
-R22 {'plain': 2, 'lora': 3} 2.07s
-R23 {'plain': 2, 'lora': 2} 2.05s
-R24 {'plain': 3, 'lora': 2} 2.03s
-R25 {'plain': 2, 'lora': 1} 2.06s
-R26 {'plain': 2, 'lora': 2} 2.04s
-R27 {'plain': 4, 'lora': 2} 2.06s
+R7 {'plain': 3, 'lora': 2} 2.05s
+R8 {'plain': 2, 'lora': 1} 2.05s
+R9 {'plain': 2, 'lora': 1} 2.07s
+R10 {'plain': 2, 'lora': 1} 2.07s
+R11 {'plain': 2, 'lora': 2} 2.09s
+R12 {'plain': 2, 'lora': 2} 2.10s
+R13 {'plain': 2, 'lora': 2} 2.10s
+R14 {'plain': 3, 'lora': 4} 2.11s
+R15 {'plain': 2, 'lora': 1} 2.09s
+R16 {'plain': 4, 'lora': 2} 2.08s
+R17 {'plain': 3, 'lora': 4} 2.10s
+R18 {'plain': 2, 'lora': 1} 2.09s
+R19 {'plain': 3, 'lora': 2} 2.09s
+R20 {'plain': 2, 'lora': 1} 2.09s
+R21 {'plain': 4, 'lora': 1} 2.07s
+R22 {'plain': 2, 'lora': 3} 2.10s
+R23 {'plain': 2, 'lora': 2} 2.08s
+R24 {'plain': 3, 'lora': 2} 2.06s
+R25 {'plain': 2, 'lora': 1} 2.08s
+R26 {'plain': 2, 'lora': 2} 2.07s
+R27 {'plain': 4, 'lora': 2} 2.08s
+R28 {'plain': 3, 'lora': 4} 2.09s
+R29 {'plain': 4, 'lora': 5} 2.11s
+R30 {'plain': 2, 'lora': 3} 2.10s
+R31 {'plain': 2, 'lora': 3} 2.10s
+R32 {'plain': 3, 'lora': 2} 2.09s
+R33 {'plain': 2, 'lora': 1} 2.11s
+R34 {'plain': 2, 'lora': 2} 2.10s
+R35 {'plain': 2, 'lora': 3} 2.09s
+R36 {'plain': 2, 'lora': 2} 2.12s
+R37 {'plain': 2, 'lora': 1} 2.08s
+R38 {'plain': 3, 'lora': 2} 2.09s
+R39 {'plain': 2, 'lora': 3} 2.08s
+R40 {'plain': 3, 'lora': 4} 2.08s
+R41 {'plain': 4, 'lora': 1} 2.09s
+R42 {'plain': 2, 'lora': 1} 2.09s
+R43 {'plain': 3, 'lora': 2} 2.09s
+R44 {'plain': 2, 'lora': 3} 2.07s
+R45 {'plain': 2, 'lora': 4} 2.08s
+R46 {'plain': 4, 'lora': 5} 2.08s
+R47 {'plain': 4, 'lora': 2} 2.07s
+R48 {'plain': 4, 'lora': 2} 2.10s
+R49 {'plain': 2, 'lora': 1} 2.10s
+R50 {'plain': 2, 'lora': 2} 2.11s
+R51 {'plain': 2, 'lora': 4} 2.11s
+R52 {'plain': 2, 'lora': 2} 2.24s
+R53 {'plain': 4, 'lora': 1} 2.11s
+R54 {'plain': 2, 'lora': 1} 2.11s
 wrote /workspace/concordia-scaffold-study/demo_out/market_rehearsal.json
